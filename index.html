@@ -320,6 +320,8 @@
     padding: 9px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px;
   }
   .range-row:last-child { border-bottom: none; }
+  .range-select-btn { flex: 0 0 auto; border: 2px solid #7fbc3f; background: #a8e063; color: #2f5410; font-family: inherit; font-size: 13px; font-weight: bold; border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+  .range-active-badge { flex: 0 0 auto; font-size: 13px; font-weight: bold; color: #33691e; background: #dff2d0; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
   .next-points { font-size: 13px; font-weight: bold; color: #8a6414; white-space: nowrap; }
 
   /* 写真 */
@@ -611,7 +613,7 @@
     <!-- ===== 練習 ===== -->
     <div class="tab-panel" id="tab-practice">
       <div class="card">
-        <h2>✏️ 言葉ナビ 四字熟語（意味から）</h2>
+        <h2 id="practice-title">✏️ 言葉ナビ 四字熟語（意味から）</h2>
         <div class="q-progress" id="q-progress">1／10問</div>
         <div class="session-points" id="session-points">今日ためたポイント：0点</div>
         <div style="text-align:center"><span class="q-points" id="q-points">+10点</span></div>
@@ -997,6 +999,9 @@ var sbClient = null;
 var sbRemoteLoaded = false;
 var sbRemoteItems = null; /* items の取得結果（生データ保持） */
 var sbPracticeQuestions = null; /* items を練習画面の形へ組み替えたもの（項目IDつき）。null／空のときは従来の QUESTIONS（スナップショット）を使う */
+var sbAllPracticeQuestions = null; /* items 全件を組み替えたもの（グループ選択とふくしゅう参照用） */
+var sbPracticeGroups = null; /* 教科・分類・週ごとのグループ一覧 [{key,subject,category,week_label,questions}] */
+var sbSelectedPracticeGroupKey = null; /* 現在選択中のグループのキー。null は既定（言葉ナビ42A-30範囲） */
 
 /* ===== 書き込み停止スイッチ（2026-11-29 ちひろさんの決定） =====
    切り替えまでの間、試作版から Supabase への書き込みは全て止める
@@ -1102,7 +1107,12 @@ function sbLoadRemoteData() {
       sbRemoteItems = itemsRes.data;
       var mappedItems = sbMapItemsToPractice(itemsRes.data);
       if (mappedItems.length > 0) {
-        sbPracticeQuestions = mappedItems;
+        sbAllPracticeQuestions = mappedItems;
+        sbPracticeGroups = sbBuildPracticeGroups(mappedItems);
+        var defaultKey = sbDefaultPracticeGroupKey(mappedItems);
+        var defaultQuestions = sbQuestionsForGroupKey(defaultKey, mappedItems);
+        sbSelectedPracticeGroupKey = defaultKey;
+        sbPracticeQuestions = defaultQuestions.length > 0 ? defaultQuestions : mappedItems;
         if (typeof qIndex !== "undefined" && qIndex >= sbPracticeQuestions.length) qIndex = 0;
         var appScreen = document.getElementById("screen-app");
         if (appScreen && appScreen.classList && appScreen.classList.contains("active")) renderApp();
@@ -1112,10 +1122,10 @@ function sbLoadRemoteData() {
 }
 /* items（スキーマ: id, subject, category, title, prompt, answer, explanation,
    choices, week_label, difficulty, sort_order）を練習画面の形へ組み替える。
-   練習の対象は、スナップショットと同じ範囲（国語・言葉ナビ・42A-30）が
-   取れた場合はその範囲に絞り（実データでは P.111〜114 の56件）、
-   取れなければ取得できた全件を使う。並びは sort_order→id の順で固定する。
-   ID・prompt が無い行は差し替えに使わない（推測で補わない）。 */
+   取得できた全件を対象にする（埋め込みはしない。あくまで読み取り結果を使う）。
+   並びは sort_order→id の順で固定する。
+   ID・prompt が無い行は差し替えに使わない（推測で補わない）。
+   答えは answer 列をそのまま保持し、「語（読み）」形式は word／reading へ分解する。 */
 function sbMapItemsToPractice(rows) {
   var valid = (rows || []).filter(function (r) {
     return r && r.id != null && String(r.prompt || "").length > 0;
@@ -1125,12 +1135,7 @@ function sbMapItemsToPractice(rows) {
     if (sa !== sb) return sa - sb;
     return Number(a.id) - Number(b.id);
   });
-  var scoped = valid.filter(function (r) {
-    return r.subject === "国語" && r.category === "言葉ナビ" &&
-      String(r.week_label || "").indexOf("42A-30") >= 0;
-  });
-  var use = scoped.length > 0 ? scoped : valid;
-  return use.map(function (r) {
+  return valid.map(function (r) {
     var answer = String(r.answer || "");
     var m = answer.match(/^(.+?)（(.+?)）$/);
     return {
@@ -1148,6 +1153,76 @@ function sbMapItemsToPractice(rows) {
     };
   });
 }
+function sbPracticeGroupKey(subject, category, weekLabel) {
+  return String(subject || "") + "｜" + String(category || "") + "｜" + String(weekLabel || "");
+}
+function sbGroupKeyOfQuestion(q) {
+  return sbPracticeGroupKey(q.subject, q.category, q.week_label);
+}
+function sbBuildPracticeGroups(list) {
+  var groups = [], byKey = {};
+  (list || []).forEach(function (q) {
+    var k = sbGroupKeyOfQuestion(q);
+    if (!byKey[k]) {
+      byKey[k] = { key: k, subject: q.subject || "", category: q.category || "", week_label: q.week_label || "", questions: [] };
+      groups.push(byKey[k]);
+    }
+    byKey[k].questions.push(q);
+  });
+  return groups;
+}
+/* 既定の練習範囲: スナップショットと同じ範囲（国語・言葉ナビ・週ラベルに
+   42A-30 を含むもの）。その範囲が複数グループにまたがる場合は専用キーで
+   1つの範囲として扱い、無ければ null（＝全件を1範囲として使う）。 */
+var SB_DEFAULT_GROUP_KEY = "__default_scoped__";
+function sbDefaultPracticeGroupKey(list) {
+  var scoped = (list || []).filter(function (q) {
+    return q.subject === "国語" && q.category === "言葉ナビ" &&
+      String(q.week_label || "").indexOf("42A-30") >= 0;
+  });
+  if (scoped.length === 0) return null;
+  var keys = {};
+  scoped.forEach(function (q) { keys[sbGroupKeyOfQuestion(q)] = true; });
+  var keyList = Object.keys(keys);
+  return keyList.length === 1 ? keyList[0] : SB_DEFAULT_GROUP_KEY;
+}
+function sbQuestionsForGroupKey(key, list) {
+  var all = list || sbAllPracticeQuestions || [];
+  if (key === null || key === undefined) return all.slice();
+  if (key === SB_DEFAULT_GROUP_KEY) {
+    return all.filter(function (q) {
+      return q.subject === "国語" && q.category === "言葉ナビ" &&
+        String(q.week_label || "").indexOf("42A-30") >= 0;
+    });
+  }
+  return all.filter(function (q) { return sbGroupKeyOfQuestion(q) === key; });
+}
+function sbPracticeGroupsList() {
+  if (sbPracticeGroups && sbPracticeGroups.length > 0) return sbPracticeGroups;
+  if (sbAllPracticeQuestions && sbAllPracticeQuestions.length > 0) {
+    sbPracticeGroups = sbBuildPracticeGroups(sbAllPracticeQuestions);
+    return sbPracticeGroups;
+  }
+  return [];
+}
+/* 範囲一覧からグループを選んで練習対象を切り替える。
+   記録は従来どおり item:<項目ID> で付く（renderQuestion／answerCurrent が
+   practiceQuestions() を使うため、切り替えだけで項目IDつき出題になる）。 */
+function sbSelectPracticeGroup(key) {
+  var questions = sbQuestionsForGroupKey(key, sbAllPracticeQuestions || []);
+  if (!questions || questions.length === 0) return false;
+  sbSelectedPracticeGroupKey = key;
+  sbPracticeQuestions = questions;
+  if (typeof qIndex !== "undefined") qIndex = 0;
+  if (typeof renderQuestion === "function") {
+    try { renderQuestion(); } catch (e) { /* 画面が無い環境では状態だけ切り替える */ }
+  }
+  if (typeof renderPracticeRanges === "function") {
+    try { renderPracticeRanges(); } catch (e) { /* 同上 */ }
+  }
+  return true;
+}
+function selectPracticeGroup(key) { return sbSelectPracticeGroup(key); }
 function practiceQuestions() {
   return (sbPracticeQuestions && sbPracticeQuestions.length > 0) ? sbPracticeQuestions : QUESTIONS;
 }
@@ -1156,6 +1231,10 @@ function practiceAnswerText(q) {
   return q.word + (q.reading ? "（" + q.reading + "）" : "");
 }
 function practiceQuestionById(id) {
+  var all = sbAllPracticeQuestions;
+  if (all && all.length > 0) {
+    for (var j = 0; j < all.length; j++) if (Number(all[j].id) === Number(id)) return all[j];
+  }
   var list = practiceQuestions();
   for (var i = 0; i < list.length; i++) if (Number(list[i].id) === Number(id)) return list[i];
   return questionById(id);
@@ -2198,6 +2277,16 @@ function renderQuestion() {
   if (qIndex >= list.length) qIndex = 0;
   var q = list[qIndex];
   qAnswered = false;
+  var titleEl = document.getElementById("practice-title");
+  if (titleEl) {
+    if (sbPracticeQuestions && sbPracticeQuestions.length > 0) {
+      titleEl.textContent = (q.category === "言葉ナビ")
+        ? "✏️ 言葉ナビ 四字熟語（意味から）"
+        : "✏️ " + (q.subject || "") + " " + (q.category || q.title || "練習") + (q.week_label ? "（" + q.week_label + "）" : "");
+    } else {
+      titleEl.textContent = "✏️ 言葉ナビ 四字熟語（意味から）";
+    }
+  }
   document.getElementById("q-progress").textContent = (qIndex + 1) + "／" + list.length + "問";
   document.getElementById("session-points").textContent = "今日ためたポイント：" + todayItemPoints() + "点";
   var pts = nextPointsFor(DB, "item:" + q.id, "correct");
@@ -2266,33 +2355,56 @@ document.getElementById("btn-next-q").addEventListener("click", function () {
 function renderPracticeRanges() {
   var box = document.getElementById("practice-ranges");
   if (!box) return;
-  if (sbPracticeQuestions && sbPracticeQuestions.length > 0) {
-    /* Supabase の items で差し替え: 練習対象は項目IDつきで並べ、
-       範囲の一覧は取得できた全グループ（教科・分類・週）の件数で示す */
-    var list = sbPracticeQuestions;
-    var head = list[0];
-    var headLabel = head.category === "言葉ナビ"
-      ? "📚 言葉ナビ 四字熟語（上巻 P.111〜114）"
-      : "📚 " + head.subject + " " + head.category + (head.week_label ? "（" + head.week_label + "）" : "");
-    var rhtml = "<div class='range-row'><span>" + headLabel + "</span><span class='next-points'>全" + list.length + "問</span></div>";
-    list.forEach(function (q, i) {
-      var pts = nextPointsFor(DB, "item:" + q.id, "correct");
-      rhtml += "<div class='range-row'><span>" + (i + 1) + ". " + (q.word || q.title) + "</span>" +
-        "<span class='next-points'>つぎに解くと +" + pts + "点</span></div>";
-    });
-    if (sbRemoteItems && sbRemoteItems.length > list.length) {
-      var groups = {}, order = [];
-      sbRemoteItems.forEach(function (r) {
-        var k = (r.subject || "") + "｜" + (r.category || "") + "｜" + (r.week_label || "");
-        if (!groups[k]) { groups[k] = 0; order.push(k); }
-        groups[k]++;
-      });
-      order.forEach(function (k) {
-        var parts = k.split("｜");
-        rhtml += "<div class='range-row'><span>📖 " + parts[0] + " " + parts[1] + (parts[2] ? "（" + parts[2] + "）" : "") + "</span><span class='next-points'>全" + groups[k] + "問</span></div>";
-      });
+  if (sbPracticeQuestions && sbPracticeQuestions.length > 0 && sbAllPracticeQuestions && sbAllPracticeQuestions.length > 0) {
+    /* Supabase の items で差し替え: 取得できた全グループ（教科・分類・週）を
+       範囲一覧に並べ、選んだグループの問題を項目IDつきで練習できる。
+       選択中のグループは問題一覧（つぎに解くと +○点つき）まで展開する。 */
+    var groups = sbPracticeGroupsList();
+    var activeKey = sbSelectedPracticeGroupKey;
+    /* 既定範囲が専用キーのときは、その範囲を先頭の仮想グループとして扱う */
+    var displayGroups = groups.slice();
+    if (activeKey === SB_DEFAULT_GROUP_KEY) {
+      var scopedQs = sbQuestionsForGroupKey(SB_DEFAULT_GROUP_KEY, sbAllPracticeQuestions);
+      if (scopedQs.length > 0) {
+        displayGroups = [{ key: SB_DEFAULT_GROUP_KEY, subject: "国語", category: "言葉ナビ", week_label: "42A-30", questions: scopedQs }].concat(
+          groups.filter(function (g) {
+            return !(g.subject === "国語" && g.category === "言葉ナビ" && String(g.week_label || "").indexOf("42A-30") >= 0);
+          })
+        );
+      }
     }
+    if (displayGroups.length === 0) displayGroups = [{ key: activeKey, subject: sbPracticeQuestions[0].subject || "", category: sbPracticeQuestions[0].category || "", week_label: sbPracticeQuestions[0].week_label || "", questions: sbPracticeQuestions }];
+    var rhtml = "";
+    displayGroups.forEach(function (g) {
+      var isActive = (g.key === activeKey) || (activeKey === null && displayGroups.length === 1);
+      var label = g.category === "言葉ナビ" && g.subject === "国語"
+        ? "📚 言葉ナビ 四字熟語（上巻 P.111〜114）"
+        : "📖 " + g.subject + " " + g.category + (g.week_label ? "（" + g.week_label + "）" : "");
+      if (isActive) {
+        rhtml += "<div class='range-row'><span>" + label + "</span><span class='range-active-badge'>練習中・全" + g.questions.length + "問</span></div>";
+        g.questions.forEach(function (q, i) {
+          var pts = nextPointsFor(DB, "item:" + q.id, "correct");
+          rhtml += "<div class='range-row'><span>" + (i + 1) + ". " + (q.word || q.title || q.prompt) + "</span>" +
+            "<span class='next-points'>つぎに解くと +" + pts + "点</span></div>";
+        });
+      } else {
+        rhtml += "<div class='range-row'><span>" + label + "</span>" +
+          "<span class='next-points'>全" + g.questions.length + "問</span>" +
+          "<button type='button' class='range-select-btn' data-group-key='" + g.key + "'>この範囲を練習する</button></div>";
+      }
+    });
     box.innerHTML = rhtml;
+    /* 範囲選択ボタンへイベントを付ける（DOMが実在する環境のみ） */
+    try {
+      if (box.querySelectorAll) {
+        var btns = box.querySelectorAll("[data-group-key]");
+        for (var bi = 0; bi < btns.length; bi++) {
+          (function (btn) {
+            btn.addEventListener("click", function () { sbSelectPracticeGroup(btn.getAttribute("data-group-key")); });
+          })(btns[bi]);
+        }
+      }
+    } catch (e) { /* スタブ環境では sbSelectPracticeGroup を直接呼べるので問題ない */ }
     return;
   }
   var html = "<div class='range-row'><span>📚 言葉ナビ 四字熟語（上巻 P.111〜114）</span><span class='next-points'>全" + QUESTIONS.length + "問</span></div>";
