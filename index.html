@@ -915,15 +915,15 @@ document.querySelectorAll("[data-logout]").forEach(function (b) {
 
 /* ===== Supabase接続レイヤー（フェーズ2） =====
    プロジェクト: sapix-app（参照ID ojuhkndnxwwjwlkxzirb、東京リージョン）。
-   anon key は未取得のためプレースホルダ（空文字）。キーが空の間は
+   anon key は設定済み（公開キー。保護はRLS前提）。キーが空の間は
    Supabase へ一切接続せず、従来のスナップショット表示＋端末内DBで動く。
-   キーを入れたら、ログインは Supabase Auth（signInWithPassword）になり、
+   ログインは Supabase Auth（signInWithPassword）になり、
    セッションはブラウザに保持される（次回は sbRestoreSession で自動で入る）。
    ログイン後は tests / scores / items を読み取り、データがあれば
    スナップショットより優先する（フェーズ3のデータ移行までの併用）。
    書き込み（RPC apply_client_op 等の接続）は次の作業単位で行う。 */
 var SUPABASE_URL = "https://ojuhkndnxwwjwlkxzirb.supabase.co";
-var SUPABASE_ANON_KEY = ""; /* TODO: anon key を取得したらここへ入れる */
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qdWhrbmRueHd3andsa3h6aXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTk1MjksImV4cCI6MjExMTQ5NTUyOX0.0v-mhnYZpIzwsoSvSRwCKmVtnv9AqEJO3W_IZLIKxIc"; /* anon public key（公開キー。保護はRLS前提） */
 var sbClient = null;
 var sbRemoteLoaded = false;
 var sbRemoteItems = null; /* items の取得結果（保持のみ。練習画面の差し替えは項目の形がそろう次段階で行う） */
@@ -954,8 +954,13 @@ function sbAttemptLogin(mode, secret, errorId) {
     if (tryLogin(okLocal, errorId)) enterApp(mode);
     return;
   }
-  var loginId = document.getElementById("login-id-input").value.trim();
-  client.auth.signInWithPassword({ email: sbEmailFor(loginId), password: secret }).then(function (res) {
+  /* おうちの人モードはログインID入力欄（虎太郎用）を使わず固定IDにする。
+     Auth のパスワードは、入力された PIN/パスワードに固定サフィックス
+     「##sapix」を付けた形で登録されている（Supabase の最小文字数対策）。 */
+  var loginId = mode === "parent"
+    ? "izumi-parent-5w8r3n6"
+    : document.getElementById("login-id-input").value.trim();
+  client.auth.signInWithPassword({ email: sbEmailFor(loginId), password: secret + "##sapix" }).then(function (res) {
     if (res && !res.error && res.data && res.data.user) {
       loginSuccess(errorId);
       enterApp(mode);
