@@ -153,6 +153,38 @@
   .quest-row:last-child { border-bottom: none; }
   .quest-count { font-weight: bold; color: #7a4a21; white-space: nowrap; }
   .quest-row.done { color: #4c9a2a; }
+
+  /* 今日やること一覧（現行アプリと同じ: 完了した行は緑になる） */
+  .todo-note { font-size: 12px; font-weight: bold; color: #5b6a8c; margin: 2px 0 8px; }
+  .todo-row {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px;
+    border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; text-align: left;
+    background: #fff7ed; border: 1px solid #fdba74; cursor: pointer;
+    font-family: inherit; color: #1f2a44;
+  }
+  .todo-row.done { background: #ecfdf5; border-color: #6ee7b7; }
+  .todo-icon { font-size: 20px; }
+  .todo-main { flex: 1; min-width: 0; }
+  .todo-label { display: block; font-size: 16px; font-weight: bold; line-height: 1.35; }
+  .todo-status { display: block; font-size: 12px; font-weight: bold; color: #5b6a8c; line-height: 1.35; }
+  .todo-progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .todo-bar { flex: 1; min-width: 64px; height: 8px; border-radius: 999px; background: rgba(0,0,0,.1); overflow: hidden; }
+  .todo-bar-inner { display: block; height: 100%; border-radius: 999px; background: #f97316; }
+  .todo-row.done .todo-bar-inner { background: #10b981; }
+  .todo-progress-text { font-size: 12px; font-weight: bold; white-space: nowrap; }
+  .todo-go { font-size: 14px; font-weight: bold; color: #f97316; white-space: nowrap; }
+  .todo-row.done .todo-go { color: #059669; }
+
+  /* クエストクリアのお祝い（現行アプリと同じ文面） */
+  .quest-clear-panel { display: none; text-align: center; }
+  .quest-clear-panel.show { display: block; }
+  .quest-clear-title { font-size: 26px; font-weight: bold; color: #ea580c; margin-bottom: 10px; }
+  .chest-box { background: #fef3c7; border: 2px solid #fcd34d; border-radius: 16px; padding: 12px; max-width: 420px; margin: 0 auto 10px; }
+  .chest-box .chest-big { font-size: 34px; }
+  .chest-box .chest-title { font-size: 19px; font-weight: bold; color: #92400e; }
+  .join-box { background: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 16px; padding: 12px; max-width: 420px; margin: 0 auto 10px; font-weight: bold; }
+  .clear-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+  .clear-chip { background: #d1fae5; color: #047857; border-radius: 999px; padding: 4px 10px; font-size: 14px; font-weight: bold; }
   .monster-name { text-align: center; font-size: 18px; font-weight: bold; margin-top: 2px; }
   .coin-line { font-size: 20px; font-weight: bold; color: #b8860b; text-align: center; }
   .companions { text-align: center; font-size: 16px; line-height: 1.9; }
@@ -240,6 +272,15 @@
     padding: 10px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 16px;
   }
   .hw-row:last-child { border-bottom: none; }
+  .hw-actions { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
+  .hw-check-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
+  .round-btn {
+    width: 44px; height: 44px; border-radius: 999px; border: 2px solid #e0cda3;
+    background: #fffdf7; font-size: 20px; cursor: pointer; line-height: 1; padding: 0;
+    display: flex; align-items: center; justify-content: center; font-family: inherit;
+  }
+  .round-btn.pending { background: #fef3c7; border-color: #f59e0b; cursor: default; }
+  .round-label { font-size: 10px; font-weight: bold; color: #b45309; line-height: 1.2; }
   .hw-name { line-height: 1.5; }
   .hw-reason { display: block; font-size: 13px; color: #c0392b; font-weight: bold; margin-top: 2px; }
   .hw-subject {
@@ -344,6 +385,13 @@
     font-size: 20px; font-weight: bold; padding: 15px; border-radius: 14px; box-shadow: 0 4px 0 #e07f24;
   }
   .file-label.disabled { background: #ccc; box-shadow: 0 4px 0 #aaa; }
+  .photo-guide {
+    display: none; background: #fdf0ec; border: 2px solid #e58f8f; color: #a33;
+    border-radius: 12px; font-size: 16px; font-weight: bold; text-align: center;
+    padding: 10px; margin-bottom: 12px; line-height: 1.6;
+  }
+  .photo-guide.show { display: block; }
+  .photo-items.need-select { outline: 3px solid #e58f8f; outline-offset: 4px; border-radius: 12px; }
   input[type="file"] { display: none; }
   .photo-note { font-size: 12px; color: #a08b6d; line-height: 1.6; margin-top: 12px; }
   .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
@@ -470,6 +518,7 @@
     <!-- ===== 毎日 ===== -->
     <div class="tab-panel" id="tab-today">
       <div id="new-problems-banner"></div>
+      <div id="queue-note" class="readonly-note" style="display:none"></div>
       <div class="card" id="support-card" style="display:none">
         <h2>💌 援軍メッセージ</h2>
         <div id="support-list"></div>
@@ -479,6 +528,13 @@
         <div class="attack-title">敵のこうげき！</div>
         <div class="attack-text" id="attack-text">おなじ問題をくり返しやっていたので、がんばりポイントが下がったよ。これからは、いろんな問題にチャレンジしてね。</div>
         <button class="ack-btn" id="btn-ack-attack">確認した</button>
+      </div>
+
+      <div class="card" data-todo-go="test" style="cursor:pointer" role="button" aria-label="次のテストの予定：12月度マンスリー確認テスト、12月15日。タップでテスト対策を見る">
+        <div style="font-size:12px; font-weight:bold; color:#ea580c;">📅 次のテストの予定</div>
+        <div class="test-line" style="text-align:left; font-size:20px;">12月度マンスリー確認テスト</div>
+        <div class="test-line" style="text-align:left; font-size:15px; color:#7a6a55;">12月15日（火）</div>
+        <div class="test-line" style="text-align:left; font-size:26px; margin-top:4px;" id="test-countdown-daily">あと16日</div>
       </div>
 
       <div class="hero-monster-row">
@@ -503,6 +559,12 @@
       </div>
       </div>
 
+      <div class="card" id="today-todo-card">
+        <h2>📋 今日やること</h2>
+        <p class="todo-note">今日の必須はこの中だけ。タップすると、その場所へ飛ぶよ</p>
+        <div id="today-todo-rows"></div>
+      </div>
+
       <div class="card">
         <h2>🎯 やりたいことを選ぶ</h2>
         <div class="photo-items" id="activity-picker"></div>
@@ -511,7 +573,7 @@
         <h2>💬 声かけのヒント</h2>
         <div id="coaching-hint-today" style="font-size:15px; line-height:1.8;"></div>
       </div>
-      <div class="card">
+      <div class="card" id="kiso-card">
         <h2>🏃 基礎トレ（今日の分）</h2>
         <div class="kiso-grid" id="kiso-grid"></div>
         <p class="kiso-help">はじめは全部○。まちがえた問題だけタップして×にしてね。もう一度タップすると○にもどるよ。★は長押しで付け外し（致命的なミス用）。</p>
@@ -521,6 +583,18 @@
         <h2>⚔️ 今日のクエスト</h2>
         <div id="quest-rows"></div>
         <div id="ds-pace-kid"></div>
+      </div>
+
+      <div class="card quest-clear-panel" id="quest-clear-panel">
+        <div class="quest-clear-title">🎉 クエストクリア！</div>
+        <div class="chest-box">
+          <div class="chest-big">🗝️✨</div>
+          <div class="chest-title">宝箱が開いた！</div>
+          <p style="font-size:14px; font-weight:bold; margin:4px 0 0;">宝箱の中身は… <span style="color:#b45309;">🪙 コインを 10まい てにいれた！</span></p>
+        </div>
+        <div class="join-box">きいろスライムが なかまになった！</div>
+        <p style="font-size:15px; font-weight:bold; margin:0;">今日のクエストは全部クリア！今日はもう課しません。よくがんばったね！</p>
+        <div class="clear-chips" id="quest-clear-chips"></div>
       </div>
 
 
@@ -689,7 +763,27 @@
         <p class="snapshot-note">偏差値が登録されていないテスト・教科は、点が飛んで線がつながりません。「合計偏差値」は教科の平均ではなく、各テストに登録されている4科（2科のみのテストは2科）合計の偏差値です。成績は11月29日時点のスナップショットです。</p>
       </div>
       <div id="scores-list"></div>
-      <p class="snapshot-note">成績の登録・編集はフェーズ2で接続します。</p>
+      <div class="card parent" id="score-form-card" style="display:none">
+        <h2>📝 成績の登録（おうちの人）</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px;">
+          <select id="score-test-select" style="font-size:14px; padding:6px;"></select>
+          <select id="score-subject" style="font-size:14px; padding:6px;">
+            <option>算数</option><option>国語</option><option>理科</option><option>社会</option>
+          </select>
+          <label>点数 <input id="score-value" type="number" step="0.5" style="width:80px; font-size:14px; padding:6px;"></label>
+          <label>満点 <input id="score-max" type="number" step="1" style="width:70px; font-size:14px; padding:6px;"></label>
+          <label>平均 <input id="score-avg" type="number" step="0.1" style="width:80px; font-size:14px; padding:6px;"></label>
+          <label>偏差値 <input id="score-dev" type="number" step="0.1" style="width:80px; font-size:14px; padding:6px;"></label>
+          <button class="ack-btn" id="btn-score-add" style="margin-top:0;">登録する</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px; margin-top:10px;">
+          <span>新しいテスト:</span>
+          <input id="score-newtest-name" type="text" placeholder="テスト名" style="font-size:14px; padding:6px; width:220px;">
+          <input id="score-newtest-date" type="date" style="font-size:14px; padding:6px;">
+          <button class="ack-btn" id="btn-test-add" style="margin-top:0;">テストを追加</button>
+        </div>
+        <p class="small-note" style="text-align:left;" id="score-form-status"></p>
+      </div>
 
     </div>
 
@@ -712,6 +806,11 @@
         <h2>✏️ 今日の記録</h2>
         <div id="records-today"></div>
       </div>
+      <div class="card">
+        <h2>📚 記録の一覧（タップで問題文）</h2>
+        <div id="records-all"></div>
+        <div id="record-sheet" style="margin-top:10px;"></div>
+      </div>
     </div>
 
     <!-- ===== 教材（おうちの人専用） ===== -->
@@ -720,6 +819,15 @@
         <h2>🗂️ 教材の枠</h2>
         <div id="slots-list"></div>
         <p class="snapshot-note">教材枠の状態は11月29日時点のスナップショットです。</p>
+      </div>
+      <div class="card parent">
+        <h2>📥 取り込みの依頼</h2>
+        <p style="font-size:14px; line-height:1.7; margin:0 0 8px;">新しいスキャンやメールが届いたら、取り込みを依頼できます。依頼はMuse側の見守りが受け取ります。</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="ack-btn" id="btn-scan-request" style="margin-top:0;">スキャン更新を依頼</button>
+          <button class="ack-btn" id="btn-mail-request" style="margin-top:0;">メール取り込みを依頼</button>
+        </div>
+        <p class="small-note" style="text-align:left;" id="slot-request-status"></p>
       </div>
     </div>
 
@@ -787,6 +895,22 @@
         <h2>📝 最近の記録</h2>
         <div id="progress-recent"></div>
       </div>
+      <div class="card parent">
+        <h2>🗄️ データの状態</h2>
+        <div id="progress-data-state"></div>
+      </div>
+      <div class="card parent">
+        <h2>📷 写真の確認状況</h2>
+        <div id="result-panel-parent"></div>
+      </div>
+      <div class="card parent">
+        <h2>🎯 苦手な問題トップ10</h2>
+        <div id="progress-weak-top10"></div>
+      </div>
+      <div class="card parent">
+        <h2>🧩 間違いの型</h2>
+        <div id="progress-mistake-types"></div>
+      </div>
     </div>
 
     <!-- ===== 教える（おうちの人専用） ===== -->
@@ -794,7 +918,11 @@
       <div class="card parent">
         <h2>🎓 教える（つまずきポイント16件）</h2>
         <div id="teach-list"></div>
-        <p class="snapshot-note">全文は現行アプリの登録内容（11月29日時点）です。メモと保留はこの端末に保存されます。教えた記録の台帳への反映はフェーズ2で接続します。並び順は登録順です。</p>
+        <p class="snapshot-note">全文は現行アプリの登録内容（11月29日時点）です。メモと保留はこの端末に保存されます。並び順は登録順です。</p>
+      </div>
+      <div class="card parent">
+        <h2>✏️ 教えた記録</h2>
+        <div id="teach-records"></div>
       </div>
     </div>
   </section>
@@ -805,7 +933,8 @@
       <h2>📷 写真をとる</h2>
       <p style="font-size:16px; margin:0 0 10px;">どの宿題の写真か、選んでね。</p>
       <div class="photo-items" id="photo-items"></div>
-      <label class="file-label disabled" id="file-label" for="photo-input">📸 カメラでとる／写真を選ぶ</label>
+      <p class="photo-guide" id="photo-guide">さきに、どの宿題の写真か選んでね</p>
+      <label class="file-label" id="file-label" for="photo-input">📸 カメラでとる／写真を選ぶ</label>
       <input type="file" id="photo-input" accept="image/*" capture="environment" disabled>
       <p class="photo-note">写真はクラウドに保存されて、おうちの人が確認できます。</p>
     </div>
@@ -1143,6 +1272,9 @@ function sbLoadRemoteData() {
    データセットごとに独立して適用し、取得に失敗した／空だった分は
    従来のスナップショットのままにする（画面は壊れない）。 */
 var sbGameSynced = false;
+var SB_HW_ITEM_IDS = {};       /* 「教科|項目名」-> homework_items.id（見出し行は除く） */
+var SB_HW_ITEMS_BY_ID = {};    /* homework_items.id -> { subject, name } */
+var SB_HW_CHECK_REQUESTS = []; /* homework_check_requests の取得分（うさぎボタンの表示用） */
 var sbResultPanelSynced = false;
 
 /* テーブルをページングしながら全件取得する（item_attempts は7,500件超の
@@ -1189,6 +1321,7 @@ function sbLoadGameData() {
     ["settings", "key,value", null],
     ["homework_items", "id,subject,name,step_no,is_heading,sort_order", ["sort_order", "id"]],
     ["homework_checks", "lesson_date,item_id,done", null],
+    ["homework_check_requests", "id,homework_item_id,lesson_date,requested_at,processed_at", ["id"]],
     ["read_quiz_attempts", "unit_key,passed", null],
     ["proof_photos", "id,unit_key,unit_label,status,marking_errors,wrong_problems,parent_ack_at,created_at", ["id"]],
     ["kiso_patterns", "period_start,label", ["period_start"]],
@@ -1199,6 +1332,7 @@ function sbLoadGameData() {
     .then(function (results) {
       var res = {};
       specs.forEach(function (s, i) { res[s[0]] = results[i]; });
+      try { localStorage.setItem("sapixSbLastSync", new Date().toISOString()); } catch (e) {}
       sbApplyGameData(res);
     }, function () { /* 全体が失敗したらスナップショット表示のまま */ });
 }
@@ -1220,6 +1354,7 @@ function sbApplyGameData(res) {
   var settingRows = rows("settings");
   var hwItemRows = rows("homework_items");
   var hwCheckRows = rows("homework_checks");
+  var hwReqRows = rows("homework_check_requests");
   var quizRows = rows("read_quiz_attempts");
   var photoRows = rows("proof_photos");
   var kisoPatternRows = rows("kiso_patterns");
@@ -1380,6 +1515,17 @@ function sbApplyGameData(res) {
   /* 宿題ボード: 宿題チェック（homework_checks）と写真判定の最新状態で、
      スナップショットの行の状態を上書きできる分だけ上書きする
      （信号が無い行はスナップショットのまま）。 */
+  if (hwItemRows) {
+    try {
+      hwItemRows.forEach(function (r) {
+        if (r.is_heading) return;
+        SB_HW_ITEM_IDS[r.subject + "|" + r.name] = Number(r.id);
+        SB_HW_ITEMS_BY_ID[Number(r.id)] = { subject: r.subject, name: r.name };
+      });
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+  if (hwReqRows) SB_HW_CHECK_REQUESTS = hwReqRows;
+
   if (hwItemRows && hwItemRows.length > 0 && typeof HOMEWORK_GROUPS !== "undefined") {
     try {
       var idBySubjectName = {};
@@ -2348,12 +2494,24 @@ function renderApp() {
   renderKisoGrid();
   document.getElementById("quest-rows").innerHTML = questRowsHtml(state);
   document.getElementById("quest-rows-parent").innerHTML = questRowsHtml(state);
+  if (typeof renderTodayTodo === "function") renderTodayTodo(state);
   document.getElementById("monster-hp-bar").style.width =
     (state.targetTotal > 0 ? Math.round(100 * state.hpLeft / state.targetTotal) : 0) + "%";
   document.getElementById("monster-hp-label").textContent =
     state.questCleared ? "やっつけた！🎉 きいろスライムが仲間になったよ" :
     "あと " + state.hpLeft + "／" + state.targetTotal + " 件";
   document.getElementById("coin-line").textContent = "🪙 コイン " + state.coins + "枚";
+
+  /* クエストクリアのお祝いパネル */
+  var qcp = document.getElementById("quest-clear-panel");
+  if (qcp) {
+    qcp.classList.toggle("show", !!state.questCleared);
+    if (state.questCleared) {
+      document.getElementById("quest-clear-chips").innerHTML = state.targets.map(function (t) {
+        return "<span class='clear-chip'>✓ " + t.label + " " + t.done + "／" + t.target + "</span>";
+      }).join("");
+    }
+  }
 
   /* モンスターずかん */
   var cg = document.getElementById("collection-grid");
@@ -2385,6 +2543,7 @@ function renderApp() {
   renderScores();
   renderPointsPanels(state);
   renderShop(state);
+  if (typeof renderExtras === "function") renderExtras(state);
   renderTitles(state);
   renderPicker();
   renderSupport();
@@ -2398,6 +2557,8 @@ function renderApp() {
   var cd = days >= 0 ? "あと" + days + "日" : "テスト当日・結果待ち";
   document.getElementById("test-countdown").textContent = cd;
   document.getElementById("test-countdown-parent").textContent = cd;
+  var cdDaily = document.getElementById("test-countdown-daily");
+  if (cdDaily) cdDaily.textContent = cd;
 
   /* ラスボス */
   document.getElementById("boss-hp-bar").style.width = state.bossHpPct + "%";
@@ -3635,6 +3796,92 @@ function renderDsPace() {
   }
 }
 
+/* ===== 今日やること一覧（毎日タブ。現行アプリと同じ行構成） =====
+   カテゴリごとに行を出し、終わった行から緑色になる。タップでその場所へ飛ぶ。
+   完了の判定は既存のデータ（宿題ボード・デイリーステップのペース・
+   基礎トレの記録・ふくしゅうの期限）のまま。 */
+function todoRowHtml(c) {
+  var pct = c.progress && c.progress.total > 0
+    ? Math.min(100, Math.round(100 * c.progress.done / c.progress.total)) : 0;
+  return "<button type='button' class='todo-row" + (c.done ? " done" : "") + "' data-todo-go='" + c.go + "'" +
+    " aria-label='" + c.label + "：" + c.status + (c.done ? "（完了）" : "") + "。タップで移動'>" +
+    "<span class='todo-icon'>" + (c.done ? "✅" : c.icon) + "</span>" +
+    "<span class='todo-main'><span class='todo-label'>" + c.label + "</span>" +
+    "<span class='todo-status'>" + c.status + "</span>" +
+    (c.progress && c.progress.total > 0
+      ? "<span class='todo-progress'><span class='todo-bar'><span class='todo-bar-inner' style='width:" + pct + "%'></span></span>" +
+        "<span class='todo-progress-text'>" + c.progress.done + "／" + c.progress.total + c.progress.unit + " 終わった</span></span>"
+      : "") +
+    "</span><span class='todo-go'>" + (c.done ? "できた！" : "→") + "</span></button>";
+}
+function renderTodayTodo(state) {
+  var box = document.getElementById("today-todo-rows");
+  if (!box) return;
+  var rows = [];
+  /* 宿題は締切（授業日）ごとに1行 */
+  HOMEWORK_GROUPS.forEach(function (g) {
+    var total = g.items.length;
+    if (total === 0) return;
+    var done = 0;
+    g.items.forEach(function (it) { if (hwItemDone(it)) done += 1; });
+    var remaining = total - done;
+    var behind = [];
+    var assignments = hwAssignments();
+    assignments.forEach(function (a) {
+      if (a.lessonDate === g.lessonDate && a.doneCount < a.totalCount &&
+          homeworkPaceOf(a, assignments, HW_TODAY) === "behind") behind.push(a.subject);
+    });
+    var status;
+    if (remaining === 0) status = "全部終わった！";
+    else {
+      status = "あと" + remaining + "件";
+      if (behind.length > 0) status += " ・ " + behind.join("・") + "が遅れ気味";
+      if (addDaysStr(g.lessonDate, -1) < HW_TODAY) status += " ・ 期限がすぎてるよ";
+    }
+    rows.push({ icon: "📚", label: fmtMd(g.lessonDate) + "までの宿題", status: status,
+      done: remaining === 0, progress: { done: done, total: total, unit: "件" }, go: "homework" });
+  });
+  /* 理科デイリーステップ */
+  if (DS_PACE.total > 0) {
+    var p = dailyStepPaceOf(DS_PACE.lessonDate, HW_TODAY, DS_PACE.done, DS_PACE.total);
+    var allDone = DS_PACE.done >= DS_PACE.total;
+    var stepDone = allDone || (p.planned > 0 && DS_PACE.done >= p.planned);
+    var stepStatus;
+    if (allDone) stepStatus = "全部できた！";
+    else if (stepDone) stepStatus = "今日の分はOK！残りは早めにやってもいいよ";
+    else if (p.inCycle && !p.onTrack) stepStatus = "遅れているよ。今日は" + p.needToday + "個やらなきゃいけない";
+    else if (p.inCycle && p.planned === 0) stepStatus = "ペースは順調だよ（明日から1日1個ずつ進めよう）";
+    else if (p.inCycle) stepStatus = "ペースは順調だよ（今日の分はあと" + p.needToday + "個）";
+    else stepStatus = "今日1個チェックすれば、今日の分はOKだよ";
+    rows.push({ icon: "🔬", label: "理科デイリーステップ", status: stepStatus,
+      done: stepDone, progress: { done: DS_PACE.done, total: DS_PACE.total, unit: "個" }, go: "homework" });
+  }
+  /* 基礎トレ */
+  var kiso = null;
+  state.targets.forEach(function (t) { if (t.id === "kiso") kiso = t; });
+  if (kiso) {
+    rows.push({ icon: "⭐", label: "基礎トレ",
+      status: kiso.done >= kiso.target ? "10問ぜんぶ記録した！" : "あと" + (kiso.target - kiso.done) + "問",
+      done: kiso.done >= kiso.target, progress: { done: kiso.done, total: kiso.target, unit: "問" }, go: "kiso" });
+  }
+  /* ふくしゅう */
+  rows.push({ icon: "⚔️", label: "ふくしゅう",
+    status: state.reviewDue > 0 ? "今日が期限のふくしゅう あと" + state.reviewDue + "問" : "今日のふくしゅうはないよ",
+    done: state.reviewDue === 0, progress: null, go: "revenge" });
+  box.innerHTML = rows.map(todoRowHtml).join("");
+}
+document.addEventListener("click", function (ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("[data-todo-go]") : null;
+  if (!btn) return;
+  var go = btn.getAttribute("data-todo-go");
+  if (go === "kiso") {
+    var el = document.getElementById("kiso-card");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (go === "homework") showTab("homework");
+  else if (go === "revenge") showTab("revenge");
+  else if (go === "test") showTab("test");
+});
+
 /* ===== 宿題タブ（上書き版: 未記録項目・読むクイズ導線つき） ===== */
 function renderHomework() {
   var box = document.getElementById("homework-list");
@@ -3648,11 +3895,22 @@ function renderHomework() {
         if (DB.readQuizDone[it.subject]) { chip = "done"; chipText = "✅ 完了（クイズ全問正解）"; }
         else quizBtn = "<button class='ack-btn quiz-btn' data-quiz='" + it.subject + "'>クイズを始める</button>";
       }
+      var poicheBtn = "";
+      if (it.subject === "理科" && it.name === "ポイントチェック" && chip !== "done") {
+        poicheBtn = "<button class='ack-btn quiz-btn' data-poiche='1'>終わったよ（問題へ）</button>";
+      }
+      var photoBtn = "";
+      var photoName = it.subject + " " + it.name;
+      if (chip !== "done" && PHOTO_ITEMS.indexOf(photoName) >= 0) {
+        photoBtn = "<button class='round-btn' data-hw-photo='" + photoName + "' title='写真をとる' aria-label='" + photoName + "の写真をとる'>📷</button>";
+      }
+      var checkBtn = hwCheckButtonHtml(g.lessonDate, it, chip === "done");
+      var actions = (photoBtn || checkBtn) ? "<span class='hw-actions'>" + photoBtn + checkBtn + "</span>" : "";
       html += "<div class='hw-row'><span class='hw-name'><span class='hw-subject subj-" + it.subject + "'>" +
         it.subject + "</span>" + it.name +
         (it.reason ? "<span class='hw-reason'>" + it.reason + "</span>" : "") +
         (it.missing ? "<span class='hw-missing'>まだの項目：" + it.missing + "</span>" : "") +
-        "</span>" + quizBtn + "<span class='status-chip " + chip + "'>" + chipText + "</span></div>";
+        "</span>" + quizBtn + poicheBtn + actions + "<span class='status-chip " + chip + "'>" + chipText + "</span></div>";
     });
   });
   box.innerHTML = html;
@@ -3663,6 +3921,72 @@ var readQuizState = null;
 document.addEventListener("click", function (ev) {
   var btn = ev.target && ev.target.closest ? ev.target.closest("[data-quiz]") : null;
   if (btn) startReadQuiz(btn.getAttribute("data-quiz"));
+});
+/* 宿題ボードの「📷 写真をとる」: 結果パネルの「丸付けを行う」と同じ遷移 */
+document.addEventListener("click", function (ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("[data-hw-photo]") : null;
+  if (!btn) return;
+  var name = btn.getAttribute("data-hw-photo");
+  if (PHOTO_ITEMS.indexOf(name) >= 0) selectedPhotoItem = name;
+  renderPhotoItems();
+  renderPhotos();
+  showScreen("screen-photo");
+});
+
+/* ===== 「🐰 Museに確認してもらう」うさぎボタン（現行アプリと同じ仕様） =====
+   宿題項目ごとに置き、押すと依頼を homework_check_requests へ記録する。
+   未処理の間は「確認中」表示で重ねて押せない。その項目が完了したら、
+   未処理の依頼があっても依頼中表示は出さない（依頼は用済み）。
+   項目IDは初期同期で取得した homework_items から引く（引けない項目には
+   ボタンを出さない）。受け取り側（Muse の見守り）の処理は対象外。 */
+function hwCheckPending(lessonDate, itemId) {
+  return SB_HW_CHECK_REQUESTS.some(function (r) {
+    return Number(r.homework_item_id) === Number(itemId) &&
+      String(r.lesson_date) === String(lessonDate) && !r.processed_at;
+  });
+}
+function hwCheckButtonHtml(lessonDate, it, done) {
+  var itemId = SB_HW_ITEM_IDS[it.subject + "|" + it.name];
+  if (itemId == null) return "";
+  if (!done && hwCheckPending(lessonDate, itemId)) {
+    return "<span class='hw-check-wrap'><button class='round-btn pending' disabled title='Museに確認をお願い済み'>🐰</button><span class='round-label'>確認中</span></span>";
+  }
+  return "<span class='hw-check-wrap'><button class='round-btn' data-hw-check='" + itemId + "' data-lesson='" + lessonDate + "' title='Museに確認してもらう' aria-label='宿題「" + it.name + "」についてMuseに確認してもらう'>🐰</button></span>";
+}
+function sbRequestHwCheck(itemId, lessonDate, btn) {
+  var item = SB_HW_ITEMS_BY_ID[itemId];
+  if (!item) return;
+  if (hwCheckPending(lessonDate, itemId)) { renderHomework(); return; }
+  if (!sbWritesEnabled() || !sbInit()) {
+    alert("いまは確認のお願いを送れないよ。オンラインに戻ってから、もう一度押してね。");
+    return;
+  }
+  var client = sbInit();
+  btn.disabled = true;
+  btn.textContent = "⏳";
+  function fail() {
+    btn.disabled = false;
+    btn.textContent = "🐰";
+    alert("確認のお願いを送れなかったよ。オンラインに戻ってから、もう一度押してね。");
+  }
+  client.from("homework_check_requests").insert({
+    homework_item_id: itemId,
+    item_name: item.name,
+    subject: item.subject,
+    lesson_date: lessonDate
+  }).then(function (res) {
+    if (res && res.error) { fail(); return; }
+    SB_HW_CHECK_REQUESTS.push({
+      homework_item_id: itemId, lesson_date: lessonDate,
+      requested_at: new Date().toISOString(), processed_at: null
+    });
+    renderHomework();
+  }, fail);
+}
+document.addEventListener("click", function (ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("[data-hw-check]") : null;
+  if (!btn || btn.disabled) return;
+  sbRequestHwCheck(Number(btn.getAttribute("data-hw-check")), btn.getAttribute("data-lesson"), btn);
 });
 function startReadQuiz(subject) {
   var quiz = null;
@@ -3877,8 +4201,12 @@ function renderResultPanel() {
 var PHOTO_ITEMS = [
   "理科 デイリーステップ1", "理科 デイリーステップ2", "理科 デイリーステップ3",
   "理科 デイリーステップ4", "理科 デイリーステップ5", "理科 デイリーステップ6",
+  "理科 確認問題を解く",
   "社会 確認問題を解く", "社会 残っているページ",
-  "国語 読解メソッド", "国語 読解演習", "算数 B教材の復習ページ", "基礎トレ"
+  "国語 デイリーチェックの直し", "国語 読解メソッド", "国語 読解演習", "国語 漢字の学習",
+  "算数 B教材の復習ページ", "算数 B教材のステップ①②③",
+  "算数 A教材の復習ページ", "算数 A教材の計算力コンテスト",
+  "基礎トレ"
 ];
 var PHOTO_KEY = "sapixProtoPhotosV1";
 var selectedPhotoItem = null;
@@ -3896,6 +4224,32 @@ function savePhotos(list) {
     memoryPhotos = list;
   }
 }
+/* 写真の入力可否は「宿題が選ばれているか」だけで決める。ラベルは
+   未選択でも押せる見た目に保ち（disabled 表示にしない）、未選択で
+   押されたら案内を出す。選択はチップ・結果パネル・宿題ボードの
+   どこから来ても renderPhotoItems 経由でここに集約する。 */
+function syncPhotoInputState() {
+  var input = document.getElementById("photo-input");
+  var label = document.getElementById("file-label");
+  input.disabled = !selectedPhotoItem;
+  label.classList.remove("disabled");
+  if (selectedPhotoItem) hidePhotoGuide();
+}
+function showPhotoGuide() {
+  var g = document.getElementById("photo-guide");
+  if (g) g.classList.add("show");
+  var box = document.getElementById("photo-items");
+  if (box) {
+    box.classList.add("need-select");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+function hidePhotoGuide() {
+  var g = document.getElementById("photo-guide");
+  if (g) g.classList.remove("show");
+  var box = document.getElementById("photo-items");
+  if (box) box.classList.remove("need-select");
+}
 function renderPhotoItems() {
   var box = document.getElementById("photo-items");
   box.innerHTML = "";
@@ -3906,12 +4260,10 @@ function renderPhotoItems() {
     b.addEventListener("click", function () {
       selectedPhotoItem = name;
       renderPhotoItems();
-      var input = document.getElementById("photo-input");
-      input.disabled = false;
-      document.getElementById("file-label").classList.remove("disabled");
     });
     box.appendChild(b);
   });
+  syncPhotoInputState();
 }
 function renderPhotos() {
   var list = loadPhotos();
@@ -4040,6 +4392,13 @@ function photoCanvas(src, max) {
   return canvas;
 }
 
+/* 未選択でラベルを押したら、写真選択は開かずに案内だけ出す */
+document.getElementById("file-label").addEventListener("click", function (ev) {
+  if (!selectedPhotoItem) {
+    ev.preventDefault();
+    showPhotoGuide();
+  }
+});
 document.getElementById("photo-input").addEventListener("change", function (ev) {
   var file = ev.target.files && ev.target.files[0];
   if (!file || !selectedPhotoItem) return;
@@ -4101,6 +4460,251 @@ document.getElementById("btn-to-photo").addEventListener("click", function () {
 document.getElementById("btn-photo-back").addEventListener("click", function () {
   showScreen("screen-app");
 });
+
+/* ===== 第3弾の差分対応（おうちの人向けカード・導線の追加） ===== */
+function sbQueuePendingCount() {
+  try {
+    var q = JSON.parse(localStorage.getItem(SB_QUEUE_KEY) || "null");
+    return q && q.pending ? q.pending.length : 0;
+  } catch (e) { return 0; }
+}
+function sbAttemptLabel(k) {
+  if (k.indexOf("item:") === 0) {
+    var q = practiceQuestionById(+k.slice(5));
+    if (q) return (q.subject ? q.subject + " " : "") + (q.prompt || q.word || k);
+    return k;
+  }
+  if (k.indexOf("kiso:") === 0) return "基礎トレ " + k.slice(5) + "問";
+  if (k.indexOf("label:") === 0) {
+    for (var i = 0; i < REVIEW_SEED.length; i++) if (REVIEW_SEED[i].key === k && REVIEW_SEED[i].label) return REVIEW_SEED[i].label;
+    return k;
+  }
+  if (k.indexOf("material:") === 0) return "教材の問題（" + k.slice(9) + "）";
+  return k;
+}
+function renderExtras(state) {
+  /* 送信待ち表示（毎日タブ） */
+  var qn = document.getElementById("queue-note");
+  if (qn) {
+    var pending = sbQueuePendingCount();
+    if (pending > 0) {
+      qn.style.display = "block";
+      qn.textContent = "📤 送信待ちの記録が " + pending + "件あります。オンラインに戻ると自動で送られます。";
+    } else qn.style.display = "none";
+  }
+  if (MODE !== "parent") return;
+  /* データの状態 */
+  var ds = document.getElementById("progress-data-state");
+  if (ds) {
+    var lastSync = null;
+    try { lastSync = localStorage.getItem("sapixSbLastSync"); } catch (e) {}
+    var syncText = lastSync ? new Date(lastSync).toLocaleString("ja-JP") : "まだ同期していません（表示はスナップショット）";
+    ds.innerHTML =
+      "<div class='log-row'>サーバーとの最終同期：" + syncText + "</div>" +
+      "<div class='log-row'>この端末の記録：" + DB.attempts.length + "件</div>" +
+      "<div class='log-row'>送信待ちの記録：" + sbQueuePendingCount() + "件</div>" +
+      "<div class='log-row'>とった写真（この端末）：" + loadPhotos().length + "件</div>";
+  }
+  /* 写真の確認状況（結果パネルの集計をそのまま表示） */
+  var rp = document.getElementById("result-panel-parent");
+  if (rp) {
+    var html = "";
+    if (RESULT_OK_COUNT > 0) html += "<div class='result-ok-line'><span>✅ " + RESULT_OK_COUNT + "件の確認が完了しました</span></div>";
+    RESULT_WARNS.forEach(function (w) {
+      html += "<div class='result-warn'><div class='warn-title'>⚠️ 答え合わせミスあり</div>" +
+        "<div class='warn-detail'>" + w.subject + "「" + w.name + "」</div>" +
+        "<div class='warn-problems'>間違えた問題：" + w.problems + "</div></div>";
+    });
+    RESULT_TODOS.forEach(function (t) {
+      html += "<div class='result-todo'><div class='todo-title'>⚠️ まだ完了していません</div>" + t.subject + "「" + t.name + "」：" + t.text + "</div>";
+    });
+    rp.innerHTML = html || "<p class='small-note' style='text-align:left;'>確認待ちの写真はありません。</p>";
+  }
+  /* 苦手な問題トップ10（端末内の記録から集計） */
+  var wk = document.getElementById("progress-weak-top10");
+  if (wk) {
+    var counts = {};
+    DB.attempts.forEach(function (a) {
+      if (a.status !== "wrong") return;
+      if (a.k.indexOf("seed") === 0) return;
+      counts[a.k] = (counts[a.k] || 0) + 1;
+    });
+    var keys = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; }).slice(0, 10);
+    wk.innerHTML = keys.length === 0
+      ? "<p class='small-note' style='text-align:left;'>間違いの記録がまだありません。</p>"
+      : keys.map(function (k, i) {
+          return "<div class='log-row'>" + (i + 1) + ". " + escHtml(sbAttemptLabel(k)) + "（×" + counts[k] + "回）</div>";
+        }).join("");
+  }
+  /* 記録の一覧（直近50件、タップで問題文シート） */
+  var ra = document.getElementById("records-all");
+  if (ra) {
+    var recent = DB.attempts.slice().sort(function (a, b) { return b.seq - a.seq; }).slice(0, 50);
+    ra.innerHTML = recent.map(function (a) {
+      return "<div class='log-row' data-record-key='" + escHtml(a.k) + "' style='cursor:pointer;'>" +
+        a.date + " " + (a.status === "correct" ? "○" : "×") + " " + escHtml(sbAttemptLabel(a.k)) + "</div>";
+    }).join("") || "<p class='small-note' style='text-align:left;'>記録がまだありません。</p>";
+  }
+}
+document.addEventListener("click", function (ev) {
+  var row = ev.target && ev.target.closest ? ev.target.closest("[data-record-key]") : null;
+  if (!row) return;
+  var k = row.getAttribute("data-record-key");
+  var sheet = document.getElementById("record-sheet");
+  if (!sheet) return;
+  if (k.indexOf("item:") === 0) {
+    var q = practiceQuestionById(+k.slice(5));
+    if (q) {
+      sheet.innerHTML = "<div class='result-todo'><div class='todo-title'>問題文</div>" +
+        escHtml(q.prompt || "") + "<div style='margin-top:6px;'>答え：" + escHtml(practiceAnswerText(q)) + "</div>" +
+        (q.explanation || q.explain ? "<div style='margin-top:4px;'>" + escHtml(q.explanation || q.explain) + "</div>" : "") + "</div>";
+      return;
+    }
+  }
+  sheet.innerHTML = "<div class='result-todo'><div class='todo-title'>" + escHtml(sbAttemptLabel(k)) + "</div>この記録の問題文は、テキストで確認してください。</div>";
+});
+/* 理科ポイントチェック「終わったよ」→ その回の問題を練習で直接出す */
+document.addEventListener("click", function (ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("[data-poiche]") : null;
+  if (!btn) return;
+  var picked = null;
+  if (typeof sbPracticeGroups !== "undefined" && sbPracticeGroups) {
+    sbPracticeGroups.forEach(function (g) {
+      if (g.subject === "理科" && (g.category || "").indexOf("ポイントチェック") >= 0) picked = g.key;
+    });
+  }
+  if (picked && typeof sbSelectPracticeGroup === "function") sbSelectPracticeGroup(picked);
+  showTab("practice");
+});
+/* 間違いの型（material_records をサーバーから集計） */
+var sbMistakeLoaded = false;
+function sbLoadMistakeTypes() {
+  var box = document.getElementById("progress-mistake-types");
+  if (!box || sbMistakeLoaded) return;
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { box.innerHTML = "<p class='small-note' style='text-align:left;'>オンラインでログインすると表示されます。</p>"; return; }
+  sbMistakeLoaded = true;
+  client.from("material_records").select("mistake_type,status").not("mistake_type", "is", null).then(function (res) {
+    if (res.error || !res.data) { box.innerHTML = "<p class='small-note' style='text-align:left;'>取得できませんでした。</p>"; return; }
+    var counts = {};
+    res.data.forEach(function (r) { counts[r.mistake_type] = (counts[r.mistake_type] || 0) + 1; });
+    var keys = Object.keys(counts);
+    box.innerHTML = keys.length === 0
+      ? "<p class='small-note' style='text-align:left;'>間違いの型の記録はまだありません（教材の記録で型を選ぶと、ここに集計されます）。</p>"
+      : keys.map(function (k) { return "<div class='log-row'>" + escHtml(k) + "：" + counts[k] + "件</div>"; }).join("");
+  }, function () { box.innerHTML = "<p class='small-note' style='text-align:left;'>取得できませんでした。</p>"; });
+}
+/* 成績の登録フォーム */
+var sbScoreFormLoaded = false;
+function sbLoadScoreForm() {
+  var card = document.getElementById("score-form-card");
+  if (!card) return;
+  card.style.display = MODE === "parent" ? "block" : "none";
+  if (MODE !== "parent" || sbScoreFormLoaded) return;
+  var client = sbInit();
+  if (!client) return;
+  sbScoreFormLoaded = true;
+  client.from("tests").select("id,name,test_date").order("test_date", { ascending: false }).then(function (res) {
+    var sel = document.getElementById("score-test-select");
+    if (!sel || res.error || !res.data) return;
+    sel.innerHTML = res.data.map(function (t) {
+      return "<option value='" + t.id + "'>" + escHtml(t.name) + "（" + t.test_date + "）</option>";
+    }).join("");
+  });
+}
+document.addEventListener("click", function (ev) {
+  var t = ev.target;
+  if (!t || !t.id) return;
+  var status = document.getElementById("score-form-status");
+  if (t.id === "btn-test-add") {
+    var name = document.getElementById("score-newtest-name").value.trim();
+    var date = document.getElementById("score-newtest-date").value;
+    if (!name || !date) { if (status) status.textContent = "テスト名と日付を入れてください。"; return; }
+    sbInit().from("tests").insert({ name: name, test_date: date }).select("id").then(function (res) {
+      if (res.error) { if (status) status.textContent = "追加できませんでした：" + res.error.message; return; }
+      if (status) status.textContent = "テストを追加しました。上の選択肢から選んで成績を登録してください。";
+      sbScoreFormLoaded = false; sbLoadScoreForm();
+    });
+  }
+  if (t.id === "btn-score-add") {
+    var testId = +document.getElementById("score-test-select").value;
+    var row = {
+      test_id: testId,
+      subject: document.getElementById("score-subject").value,
+      score: parseFloat(document.getElementById("score-value").value),
+      max_score: parseFloat(document.getElementById("score-max").value) || null,
+      average_score: parseFloat(document.getElementById("score-avg").value) || null,
+      deviation: parseFloat(document.getElementById("score-dev").value) || null
+    };
+    if (!testId || isNaN(row.score)) { if (status) status.textContent = "テストと点数を入れてください。"; return; }
+    sbInit().from("scores").insert(row).then(function (res) {
+      if (res.error) { if (status) status.textContent = "登録できませんでした：" + res.error.message; return; }
+      if (status) status.textContent = "成績を登録しました。次回ログイン時に一覧へ反映されます。";
+    });
+  }
+  if (t.id === "btn-scan-request" || t.id === "btn-mail-request") {
+    var table = t.id === "btn-scan-request" ? "scan_update_requests" : "mail_import_requests";
+    var st = document.getElementById("slot-request-status");
+    var client = sbInit();
+    if (!client || !sbWritesEnabled()) { if (st) st.textContent = "オンラインでログインしてから依頼してください。"; return; }
+    client.from(table).insert({}).then(function (res) {
+      if (st) st.textContent = res.error ? "依頼できませんでした：" + res.error.message : "依頼しました。Muse側の見守りが受け取ります。";
+    });
+  }
+});
+/* 教えた記録（teach_records） */
+var sbTeachLoaded = false;
+function sbLoadTeachRecords() {
+  var box = document.getElementById("teach-records");
+  if (!box || sbTeachLoaded || MODE !== "parent") return;
+  var client = sbInit();
+  if (!client) { box.innerHTML = "<p class='small-note' style='text-align:left;'>オンラインでログインすると表示されます。</p>"; return; }
+  sbTeachLoaded = true;
+  Promise.all([
+    client.from("stumbling_notes").select("id,legacy_id"),
+    client.from("teach_records").select("note_id,teacher,taught_on").order("taught_on", { ascending: false })
+  ]).then(function (rs) {
+    var idByLegacy = {}, legacyById = {};
+    (rs[0].data || []).forEach(function (n) { idByLegacy[n.legacy_id] = n.id; legacyById[n.id] = n.legacy_id; });
+    window.SB_TEACH_ID_BY_LEGACY = idByLegacy;
+    var byLegacy = {};
+    (rs[1].data || []).forEach(function (r) {
+      var lg = legacyById[r.note_id];
+      if (lg == null) return;
+      (byLegacy[lg] = byLegacy[lg] || []).push(r);
+    });
+    box.innerHTML = TEACH_FULL.map(function (n) {
+      var recs = byLegacy[n.id] || [];
+      var recText = recs.length === 0 ? "まだ教えていません" :
+        recs.map(function (r) { return r.taught_on + " " + r.teacher; }).join("、");
+      return "<div class='log-row'><span>" + escHtml(n.subject + " " + n.title) + "</span><br>" +
+        "<span class='small-note' style='text-align:left;'>" + escHtml(recText) + "</span> " +
+        "<button class='ack-btn' data-teach-note='" + n.id + "' data-teacher='父' style='margin-top:0;'>父が教えた</button> " +
+        "<button class='ack-btn' data-teach-note='" + n.id + "' data-teacher='母' style='margin-top:0;'>母が教えた</button></div>";
+    }).join("");
+  }, function () { box.innerHTML = "<p class='small-note' style='text-align:left;'>取得できませんでした。</p>"; });
+}
+document.addEventListener("click", function (ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("[data-teach-note]") : null;
+  if (!btn) return;
+  var legacy = +btn.getAttribute("data-teach-note");
+  var sbId = window.SB_TEACH_ID_BY_LEGACY && window.SB_TEACH_ID_BY_LEGACY[legacy];
+  if (!sbId) { alert("サーバー側の対応づけがまだ読み込めていません。"); return; }
+  sbInit().from("teach_records").insert({ note_id: sbId, teacher: btn.getAttribute("data-teacher"), taught_on: todayStr() }).then(function (res) {
+    if (res.error) { alert("記録できませんでした：" + res.error.message); return; }
+    sbTeachLoaded = false;
+    document.getElementById("teach-records").innerHTML = "";
+    sbLoadTeachRecords();
+  });
+});
+/* タブを開いたときに追加カードを読み込む */
+var sbOrigShowTab = showTab;
+showTab = function (id) {
+  sbOrigShowTab(id);
+  if (id === "progress") { sbLoadMistakeTypes(); }
+  if (id === "scores") { sbLoadScoreForm(); }
+  if (id === "teach") { sbLoadTeachRecords(); }
+};
 
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
