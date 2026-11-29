@@ -1243,7 +1243,7 @@ function sbLoadRemoteData() {
   Promise.all([
     client.from("tests").select("id,name,test_date,range_text,note").order("test_date", { ascending: true }),
     client.from("scores").select("id,test_id,subject,score,max_score,average_score,deviation,note"),
-    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty,sort_order").limit(2000)
+    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty,sort_order,test_id").limit(2000)
   ]).then(function (results) {
     var testsRes = results[0], scoresRes = results[1], itemsRes = results[2];
     if (testsRes && !testsRes.error && scoresRes && !scoresRes.error &&
@@ -1283,6 +1283,18 @@ var SB_HW_ITEM_IDS = {};       /* 「教科|項目名」-> homework_items.id（�
 var SB_HW_ITEMS_BY_ID = {};    /* homework_items.id -> { subject, name } */
 var SB_HW_CHECK_REQUESTS = []; /* homework_check_requests の取得分（うさぎボタンの表示用） */
 var sbResultPanelSynced = false;
+/* ===== 初期同期の追加取得（フェーズ1残差分の前提整備） =====
+   既存の初期同期と同じ方式（ページング取得・データセット単位の
+   フォールバック）で追加取得した分の保持先。取得できた場合だけ
+   表示へ反映し、失敗・空の分は従来のスナップショット表示のままにする。
+   すべて読み取りのみで、書き込み経路は追加しない。 */
+var SB_TEST_ADVICES = null;        /* test_advices の行 [{test_id,title,body}] */
+var SB_MATERIALS = null;           /* materials の行（教材ユニット） */
+var SB_MATERIAL_RECORDS = null;    /* material_records の行（教材の○×） */
+var SB_MATERIAL_DIFFS = null;      /* material_problem_difficulties の行 */
+var SB_ITEM_FIGURES = null;        /* item_id -> [storage_path,...]（item_figures） */
+var SB_GRADUATED_COUNT = null;     /* review_states.graduated_on／graduated から数えた卒業数 */
+var SB_ITEMS_TEST_ID_COUNT = 0;    /* test_id を持つ items の件数（取得確認用） */
 
 /* テーブルをページングしながら全件取得する（item_attempts は7,500件超の
    ため、PostgREST の1回上限に当たらないよう range で刻む）。
@@ -1322,7 +1334,7 @@ function sbLoadGameData() {
   var specs = [
     ["item_attempts", "id,item_id,status,attempted_on", ["id"]],
     ["kiso_records", "record_date,problem_no,status,critical", ["record_date", "problem_no"]],
-    ["review_states", "problem_key,stage,last_date,streak,graduated", ["id"]],
+    ["review_states", "problem_key,stage,last_date,streak,graduated,graduated_on", ["id"]],
     ["coin_events", "amount,kind,ref_key,created_at", ["id"]],
     ["owned_accessories", "item_key", null],
     ["settings", "key,value", null],
@@ -1334,7 +1346,12 @@ function sbLoadGameData() {
     ["kiso_patterns", "period_start,label", ["period_start"]],
     ["monster_companions", "monster_color,date", ["date"]],
     ["quest_day_snapshots", "date,cleared", ["date"]],
-    ["support_messages", "message,created_at", ["created_at"]]
+    ["support_messages", "message,created_at", ["created_at"]],
+    ["test_advices", "test_id,title,body", ["test_id"]],
+    ["materials", "id,week_label,subject,material_type,title,problem_count,difficulty,note", ["id"]],
+    ["material_records", "material_id,problem_no,status,critical,mistake_type,recorded_on", ["material_id", "problem_no"]],
+    ["material_problem_difficulties", "material_id,problem_no,difficulty", ["material_id", "problem_no"]],
+    ["item_figures", "item_id,storage_path,sort_order", ["item_id", "sort_order"]]
   ];
   Promise.all(specs.map(function (s) { return sbFetchTable(client, s[0], s[1], s[2]); }))
     .then(function (results) {
@@ -1369,6 +1386,11 @@ function sbApplyGameData(res) {
   var companionRows = rows("monster_companions");
   var questRows = rows("quest_day_snapshots");
   var supportRows = rows("support_messages");
+  var adviceRows = rows("test_advices");
+  var materialRows = rows("materials");
+  var materialRecordRows = rows("material_records");
+  var materialDiffRows = rows("material_problem_difficulties");
+  var figureRows = rows("item_figures");
 
   var settingsMap = {};
   if (settingRows) settingRows.forEach(function (r) { settingsMap[r.key] = r.value; });
@@ -1425,7 +1447,8 @@ function sbApplyGameData(res) {
           streak: Number(r.streak) || 0,
           last: last,
           due: last ? addDaysStr(last, REVIEW_INTERVALS[stage]) : todayStr(),
-          graduated: !!r.graduated
+          graduated: !!r.graduated || !!r.graduated_on,
+          graduatedOn: r.graduated_on ? String(r.graduated_on) : null
         };
         var seed = { key: r.problem_key };
         if (String(r.problem_key).indexOf("item:") !== 0) seed.label = String(r.problem_key);
@@ -1434,6 +1457,9 @@ function sbApplyGameData(res) {
       DB.review = nr;
       REVIEW_SEED = seeds;
       DB.bossRecoveredExtra = 0;
+      /* 卒業数は graduated_on（卒業日）が入っている行を正として数え直す。
+         graduated フラグだけでは移行時の取りこぼしがあり得るため。 */
+      SB_GRADUATED_COUNT = reviewRows.filter(function (r) { return !!r.graduated || !!r.graduated_on; }).length;
       applied = true;
     } catch (e) { /* この部分だけ失敗として他は続ける */ }
   }
@@ -1646,6 +1672,71 @@ function sbApplyGameData(res) {
     } catch (e) { /* この部分だけ失敗として他は続ける */ }
   }
 
+  /* 作戦の書（test_advices）: データ形がそのまま合うため、取得できたら
+     ADVICE_FULL を差し替えて再描画する。対象は SCORES_DATA の直近の
+     テスト（今日以降で一番近いもの、無ければ一番新しいもの）に
+     紐づく文書。取れなければスナップショットの全文のまま。 */
+  if (adviceRows && adviceRows.length > 0) {
+    try {
+      SB_TEST_ADVICES = adviceRows;
+      var byTestId = {};
+      adviceRows.forEach(function (r) { byTestId[Number(r.test_id)] = r; });
+      var pick = null;
+      if (typeof SCORES_DATA !== "undefined" && SCORES_DATA.length > 0) {
+        var sortedTests = SCORES_DATA.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        var upcoming = sortedTests.filter(function (t) { return t.date >= todayStr() && byTestId[Number(t.id)]; });
+        var past = sortedTests.filter(function (t) { return byTestId[Number(t.id)]; });
+        var target = upcoming.length > 0 ? upcoming[0] : (past.length > 0 ? past[past.length - 1] : null);
+        if (target) pick = byTestId[Number(target.id)];
+      }
+      if (!pick) pick = adviceRows[adviceRows.length - 1];
+      if (pick && String(pick.body || "").length > 0) {
+        ADVICE_FULL = String(pick.body);
+        var adviceBox = document.getElementById("advice-full");
+        if (adviceBox) adviceBox.innerHTML = "";
+        if (typeof renderAdvice === "function") renderAdvice();
+      }
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 教材まわり（materials／material_records／
+     material_problem_difficulties）: 取得して保持する。表示への
+     差し替えは宿題ボードの動的生成・教材表の作り替えと一体のため
+     今回は行わず、残差分として進捗ファイルに残す。 */
+  if (materialRows && materialRows.length > 0) { SB_MATERIALS = materialRows; applied = true; }
+  if (materialRecordRows) { SB_MATERIAL_RECORDS = materialRecordRows; applied = true; }
+  if (materialDiffRows) { SB_MATERIAL_DIFFS = materialDiffRows; applied = true; }
+
+  /* 図（item_figures）: item_id ごとの storage_path 一覧として保持し、
+     練習問題（項目IDつき）へ figures として付ける。実体の表示は
+     Storage の署名付きURL発行が前提のため今回は行わない。 */
+  if (figureRows && figureRows.length > 0) {
+    try {
+      var figMap = {};
+      figureRows.forEach(function (r) {
+        var k = Number(r.item_id);
+        if (!figMap[k]) figMap[k] = [];
+        figMap[k].push(String(r.storage_path || ""));
+      });
+      SB_ITEM_FIGURES = figMap;
+      [sbPracticeQuestions, sbAllPracticeQuestions].forEach(function (list) {
+        if (!list) return;
+        list.forEach(function (q) { if (figMap[q.id]) q.figures = figMap[q.id].slice(); });
+      });
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* items.test_id の取得確認: 保持済みの items に test_id が付いている
+     件数を数える（表示の差し替え先は過去テスト振り返り等で、今回は
+     取得と保持まで）。 */
+  try {
+    if (typeof sbRemoteItems !== "undefined" && sbRemoteItems) {
+      SB_ITEMS_TEST_ID_COUNT = sbRemoteItems.filter(function (r) { return r && r.test_id != null; }).length;
+    }
+  } catch (e) {}
+
   if (supportRows && supportRows.length > 0) {
     try {
       var msgs = supportRows.slice().sort(function (a, b) { return String(b.created_at || "") < String(a.created_at || "") ? -1 : 1; })
@@ -1694,7 +1785,9 @@ function sbMapItemsToPractice(rows) {
       subject: String(r.subject || ""),
       category: String(r.category || ""),
       week_label: String(r.week_label || ""),
-      choices: r.choices || null
+      choices: r.choices || null,
+      test_id: r.test_id == null ? null : Number(r.test_id),
+      figures: (typeof SB_ITEM_FIGURES !== "undefined" && SB_ITEM_FIGURES && SB_ITEM_FIGURES[r.id]) ? SB_ITEM_FIGURES[r.id].slice() : []
     };
   });
 }
@@ -3535,7 +3628,7 @@ function renderNewBanner() {
 /* ===== 作戦の書（全文） ===== */
 function renderAdvice() {
   var box = document.getElementById("advice-full");
-  if (!box || box.innerHTML) return;
+  if (!box) return;
   var html = "";
   ADVICE_FULL.split("\n").forEach(function (line) {
     line = line.trim();
@@ -3586,7 +3679,9 @@ function renderProgressExtras(state) {
   /* ふくしゅうの状況 */
   var rv = document.getElementById("progress-review-status");
   if (rv) {
-    var graduated = Object.keys(DB.review).filter(function (k) { return DB.review[k].graduated; }).length;
+    var graduated = (typeof SB_GRADUATED_COUNT !== "undefined" && SB_GRADUATED_COUNT != null)
+      ? SB_GRADUATED_COUNT
+      : Object.keys(DB.review).filter(function (k) { return DB.review[k].graduated; }).length;
     rv.innerHTML = "<div class='log-row'>今日の分：" + state.reviewDue + "件</div>" +
       "<div class='log-row'>卒業した問題：" + graduated + "件</div>" +
       "<div class='log-row'>登録されている間違い問題：" + REVIEW_SEED.length + "件（卒業するとラスボスにダメージ）</div>";
