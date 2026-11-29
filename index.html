@@ -998,6 +998,105 @@
 .hw2-mapbtn{display:block;width:100%;min-height:44px;border:none;border-radius:16px;background:#1f2a44;color:#fff;font-size:14px;font-weight:800;margin-top:12px;cursor:pointer}
 
 
+
+  /* ===== ふくしゅう（旧 RevengeView の見た目を再現） ===== */
+  .rv-wrap { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .rv-h1 { font-size: 19px; font-weight: 800; margin: 0; color: #4a3728; }
+  .rv-desc { margin-top: 4px; font-size: 12px; line-height: 1.65; color: #9a7b5f; }
+  .rv-coin-pill { display: inline-block; margin-top: 8px; border-radius: 999px; background: #fef3c7; padding: 4px 12px; font-size: 12px; font-weight: 800; color: #92400e; box-shadow: inset 0 0 0 1px #fcd34d; }
+  .rv-parent-note { margin-top: 4px; border-radius: 12px; background: #fffbeb; padding: 8px 12px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #92400e; }
+  .rv-summary { border-radius: 16px; background: #fffdf7; padding: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.08), inset 0 0 0 2px #f87171; }
+  .rv-summary-title { font-size: 16px; font-weight: 800; color: #4a3728; }
+  .rv-summary-sub { margin-top: 2px; font-size: 12px; font-weight: 700; color: #9a7b5f; }
+  .rv-bar { margin-top: 8px; height: 8px; overflow: hidden; border-radius: 999px; background: #f1f5f9; }
+  .rv-bar > span { display: block; height: 100%; border-radius: 999px; background: #10b981; }
+  .rv-bar.red > span { background: #ef4444; }
+  .rv-bar.thin { height: 6px; margin-top: 8px; }
+  .rv-progress-text { margin-top: 4px; font-size: 12px; font-weight: 800; color: #059669; }
+  .rv-cheer { border-radius: 16px; background: #ecfdf5; padding: 12px 16px; text-align: center; box-shadow: inset 0 0 0 2px #6ee7b7; animation: rv-pop .35s ease; }
+  .rv-cheer-main { font-size: 15px; font-weight: 800; color: #047857; }
+  .rv-cheer-sub { font-size: 12px; font-weight: 700; color: #1f2a44; }
+  @keyframes rv-pop { 0% { transform: scale(.96); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+  .rv-done-hero { border-radius: 24px; background: #059669; padding: 20px; text-align: center; color: #fff; box-shadow: 0 4px 14px rgba(5,150,105,.35); animation: rv-pop .35s ease; }
+  .rv-done-hero .big1 { font-size: 24px; font-weight: 800; line-height: 1.4; }
+  .rv-done-hero .big2 { margin-top: 4px; font-size: 19px; font-weight: 800; }
+  .rv-done-hero .sub { margin-top: 8px; font-size: 12px; font-weight: 700; line-height: 1.65; opacity: .92; }
+  .rv-empty-title { font-size: 16px; font-weight: 800; color: #4a3728; }
+  .rv-empty-text { margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.65; color: #9a7b5f; }
+  .rv-empty-grad { margin-top: 8px; font-size: 13px; font-weight: 800; color: #4a3728; }
+  .rv-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-mode-toggle { display: flex; overflow: hidden; border-radius: 999px; border: 1px solid #eee0c3; background: #fff; }
+  .rv-mode-toggle button { min-height: 34px; padding: 0 14px; font-size: 12px; font-weight: 800; background: transparent; border: none; color: #4a3728; cursor: pointer; }
+  .rv-mode-toggle button.on { background: #1f2a44; color: #fff; }
+  .rv-showall { min-height: 30px; border-radius: 999px; padding: 0 12px; font-size: 11px; font-weight: 800; border: 1px solid #eee0c3; background: #fff; color: #4a3728; cursor: pointer; }
+  .rv-showall.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+  .rv-list { display: flex; flex-direction: column; gap: 8px; }
+  .rv-row { border-radius: 16px; border: 1px solid #eee0c3; background: #fffdf7; padding: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+  .rv-row.wrongmarked { border-color: #fca5a5; background: #fef2f2; }
+  .rv-row-top { display: flex; align-items: flex-start; gap: 8px; }
+  .rv-num { flex: 0 0 auto; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #f1f5f9; color: #9a7b5f; font-size: 11px; font-weight: 800; }
+  .rv-row.wrongmarked .rv-num { background: rgba(255,255,255,.8); color: #1f2a44; }
+  .rv-row-main { min-width: 0; flex: 1; }
+  .rv-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .rv-subj { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; color: #fff; }
+  .rv-chip-crit { border-radius: 999px; background: #f97316; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #fff; }
+  .rv-chip-type { border-radius: 999px; background: #fef3c7; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #92400e; }
+  .rv-chip-stage { border-radius: 999px; background: #e0f2fe; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #075985; }
+  .rv-chip-next { border-radius: 999px; background: #fef3c7; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #92400e; box-shadow: inset 0 0 0 1px #fcd34d; }
+  .rv-chip-next.zero { background: #dc2626; color: #fff; box-shadow: none; }
+  .rv-wrongcount { font-size: 11px; font-weight: 700; color: #dc2626; }
+  .rv-title { margin-top: 4px; font-size: 13px; font-weight: 800; line-height: 1.45; color: #4a3728; }
+  .rv-prompt { margin-top: 4px; white-space: pre-wrap; font-size: 13px; font-weight: 700; line-height: 1.6; color: #4a3728; }
+  .rv-prompt.big { font-size: 19px; font-weight: 800; line-height: 1.45; }
+  .rv-title.big { font-size: 19px; }
+  .rv-prompt-sub { margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.6; color: #4a3728; white-space: pre-wrap; }
+  .rv-meta { margin-top: 4px; font-size: 11px; font-weight: 700; color: #9a7b5f; }
+  .rv-side-btns { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .rv-btn-answer { min-height: 30px; border-radius: 999px; padding: 0 12px; font-size: 11px; font-weight: 800; border: 1px solid #eee0c3; background: #fff; color: #4a3728; cursor: pointer; }
+  .rv-btn-answer.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+  .rv-btn-ok { min-height: 30px; border-radius: 999px; padding: 0 10px; font-size: 11px; font-weight: 800; border: 2px solid #10b981; background: #fff; color: #047857; cursor: pointer; }
+  .rv-btn-ng { min-height: 30px; border-radius: 999px; padding: 0 10px; font-size: 11px; font-weight: 800; border: 1px solid #fca5a5; background: #fff; color: #dc2626; cursor: pointer; }
+  .rv-btn-ng.on { background: #ef4444; color: #fff; border-color: #ef4444; box-shadow: 0 1px 3px rgba(239,68,68,.4); }
+  .rv-answer-box { margin-top: 8px; border-radius: 12px; background: #f8fafc; padding: 9px; }
+  .rv-answer-text { white-space: pre-wrap; font-size: 12px; font-weight: 700; line-height: 1.65; color: #4a3728; }
+  .rv-explain-text { margin-top: 2px; white-space: pre-wrap; font-size: 12px; line-height: 1.65; color: #9a7b5f; }
+  .rv-wrongflow { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .rv-wrongflow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .rv-btn-crit { min-height: 30px; border-radius: 999px; padding: 0 10px; font-size: 11px; font-weight: 800; border: 2px solid #fb923c; background: #fff; color: #ea580c; cursor: pointer; }
+  .rv-btn-crit.on { background: #f97316; color: #fff; border-color: #f97316; }
+  .rv-crit-hint { font-size: 11px; font-weight: 700; color: #9a7b5f; }
+  .rv-type-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .rv-type-label { font-size: 11px; font-weight: 700; color: #9a7b5f; }
+  .rv-type-btn { min-height: 28px; border-radius: 999px; padding: 0 10px; font-size: 11px; font-weight: 800; border: 1px solid #eee0c3; background: #fff; color: #4a3728; cursor: pointer; }
+  .rv-type-btn.on { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+  .rv-btn-confirm-wrong { margin-top: 4px; min-height: 38px; width: 100%; border-radius: 12px; background: #ef4444; border: none; padding: 0 14px; font-size: 13px; font-weight: 800; color: #fff; box-shadow: 0 1px 3px rgba(239,68,68,.4); cursor: pointer; }
+  .rv-choices { margin-top: 8px; }
+  .rv-choice-row { display: flex; gap: 8px; }
+  .rv-choice-btn { min-height: 40px; flex: 1; border-radius: 12px; padding: 8px 10px; font-size: 16px; font-weight: 800; border: 2px solid #eee0c3; background: #fff; color: #4a3728; cursor: pointer; }
+  .rv-choice-btn.picked-correct { background: #10b981; border-color: #10b981; color: #fff; box-shadow: 0 1px 3px rgba(16,185,129,.4); }
+  .rv-choice-btn.picked-wrong { background: #ef4444; border-color: #ef4444; color: #fff; box-shadow: 0 1px 3px rgba(239,68,68,.4); }
+  .rv-choice-btn.answer-shown { background: #d1fae5; border-color: #d1fae5; color: #064e3b; box-shadow: inset 0 0 0 2px #10b981; }
+  .rv-choice-btn.dim { border-width: 1px; opacity: .6; color: #9a7b5f; }
+  .rv-choice-btn:disabled { cursor: default; }
+  .rv-choice-result { margin-top: 8px; border-radius: 12px; background: #f8fafc; padding: 9px; }
+  .rv-choice-verdict { font-size: 13px; font-weight: 800; }
+  .rv-choice-verdict.ok { color: #059669; }
+  .rv-choice-verdict.ng { color: #ef4444; }
+  .rv-choice-correct { margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #4a3728; }
+  .rv-choice-explain { margin-top: 2px; white-space: pre-wrap; font-size: 12px; line-height: 1.6; color: #9a7b5f; }
+  .rv-choice-reveal { margin-top: 6px; min-height: 30px; border-radius: 999px; border: 1px solid #eee0c3; background: #fff; padding: 0 12px; font-size: 11px; font-weight: 800; color: #4a3728; cursor: pointer; }
+  .rv-choice-foot { margin-top: 2px; font-size: 11px; font-weight: 700; color: #9a7b5f; }
+  .rv-choice-points { margin-top: 2px; font-size: 11px; font-weight: 800; line-height: 1.6; color: #ea580c; }
+  .rv-btn-retry { margin-top: 8px; min-height: 34px; border-radius: 999px; background: #dc2626; border: none; padding: 0 14px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; }
+  .rv-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-nav-btn { min-height: 38px; flex: 0 0 auto; border-radius: 999px; border: 1px solid #eee0c3; background: #fff; padding: 0 14px; font-size: 12px; font-weight: 800; color: #4a3728; cursor: pointer; }
+  .rv-nav-btn:disabled { opacity: .4; }
+  .rv-nav-pos { font-size: 12px; font-weight: 800; color: #4a3728; }
+  .rv-recovered-row { display: flex; min-height: 38px; width: 100%; align-items: center; gap: 8px; border-radius: 12px; background: #ecfdf5; padding: 7px 10px; text-align: left; box-shadow: inset 0 0 0 1px #a7f3d0; border: none; cursor: pointer; }
+  .rv-recovered-main { min-width: 0; flex: 1; }
+  .rv-recovered-prompt { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; color: #4a3728; }
+  .rv-recovered-sub { display: block; font-size: 11px; color: #9a7b5f; }
+  .rv-recovered-badge { flex: 0 0 auto; border-radius: 999px; background: #10b981; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #fff; }
 </style>
 </head>
 <body>
@@ -1313,11 +1412,7 @@
 
     <!-- ===== ふくしゅう ===== -->
     <div class="tab-panel" id="tab-revenge">
-      <div class="card">
-        <h2>🔁 ふくしゅう（今日の分 <span id="review-due-count">16</span>件）</h2>
-        <p style="font-size: 12px; line-height:1.7; margin:0 0 10px;">前に間違えた問題が、間隔を空けて出てきます。正解するとコイン+1枚。間隔を空けて2回続けて正解すると🎓卒業でボーナス+5枚です。</p>
-        <div id="review-area"></div>
-      </div>
+      <div id="revenge-root"></div>
     </div>
 
     <!-- ===== 練習 ===== -->
@@ -3195,6 +3290,57 @@ if (!DB.teachLocal) DB.teachLocal = {};
 if (DB.newAcked === undefined) DB.newAcked = false;
 if (!DB.readQuizDone) DB.readQuizDone = {};
 
+/* ふくしゅう階段遷移の端末内適用（旧サーバー transitionReview と同じ意味論）。
+   wrong: キュー外・卒業済みなら階段0で新規開始、同日の再実施は連続正解だけ
+   リセット、それ以外は階段を1つ戻す。
+   correct: キュー外・卒業済み・前回実施日以前なら無変化。連続正解+1し、
+   2回連続で卒業（階段は不変）、それ以外は階段+1（上限は最終階段）。
+   コインは「実際に遷移した正解」に +1枚、卒業でさらに +5枚。 */
+function sbApplyReviewLocal(db, key, status, date) {
+  var prev = db.review[key] || null;
+  var p = prev ? {
+    stage: prev.stage, streak: prev.streak, last: prev.last,
+    graduated: !!prev.graduated, graduatedOn: prev.graduatedOn || null
+  } : null;
+  var next = null, created = false;
+  if (status === "wrong") {
+    if (!p || p.graduated) {
+      next = { stage: 0, streak: 0, last: date, graduated: false, graduatedOn: null };
+      created = !p;
+    } else if (p.last && date === p.last) {
+      next = { stage: p.stage, streak: 0, last: p.last, graduated: false, graduatedOn: null };
+    } else {
+      next = { stage: Math.max(0, p.stage - 1), streak: 0, last: date, graduated: false, graduatedOn: null };
+    }
+  } else {
+    if (!p || p.graduated) return { awarded: 0, graduatedNow: false };
+    if (p.last && date <= p.last) return { awarded: 0, graduatedNow: false };
+    var streak = p.streak + 1;
+    if (streak >= 2) next = { stage: p.stage, streak: streak, last: date, graduated: true, graduatedOn: date };
+    else next = { stage: Math.min(p.stage + 1, REVIEW_INTERVALS.length - 1), streak: streak, last: date, graduated: false, graduatedOn: null };
+  }
+  if (!next) return { awarded: 0, graduatedNow: false };
+  var changed = !p || next.stage !== p.stage || next.streak !== p.streak ||
+    next.last !== p.last || next.graduated !== p.graduated;
+  if (!changed) return { awarded: 0, graduatedNow: false };
+  db.review[key] = {
+    stage: next.stage, streak: next.streak, last: next.last,
+    due: addDaysStr(next.last, REVIEW_INTERVALS[next.stage]),
+    graduated: next.graduated, graduatedOn: next.graduatedOn
+  };
+  if (created) {
+    var exists = REVIEW_SEED.some(function (s) { return s.key === key; });
+    if (!exists) {
+      var seed = { key: key };
+      if (key.indexOf("item:") !== 0) seed.label = key;
+      REVIEW_SEED.push(seed);
+    }
+  }
+  return {
+    awarded: status === "correct" ? 1 : 0,
+    graduatedNow: !!(next.graduated && !(p && p.graduated))
+  };
+}
 /* 記録の再生: 日ごとのがんばりポイントと、逓減で0点になった記録の有無を返す */
 function replayAttempts(attempts) {
   var sorted = attempts.slice().sort(function (a, b) { return a.seq - b.seq; });
@@ -3235,12 +3381,27 @@ function nextPointsFor(db, k, status) {
   var n = countAttempts(db, k, todayStr(), status);
   return effortAttemptPoints(status, n + 1);
 }
-function recordAttempt(db, k, kind, status) {
+function recordAttempt(db, k, kind, status, opts) {
   var pts = kind === "kiso" ? (status === "correct" ? 2 : 1) : nextPointsFor(db, k, status);
   var att = { k: k, kind: kind, date: todayStr(), status: status, seq: db.seq++ };
+  if (opts && opts.critical) att.critical = true;
+  if (opts && opts.mistakeType) att.mistakeType = opts.mistakeType;
   /* 「もどす」用に、適用前の状態の控えを取ってから記録する */
   var undoEntry = sbUndoMakeEntry(db, att);
   db.attempts.push(att);
+  /* 項目・教材の記録は、ふくしゅうの階段遷移もその場で適用する
+     （旧サーバーの record_item_attempt / set_material_record と同じ意味論）。
+     コイン付与（正解+1枚・卒業+5枚）もここで行い、もどすときは
+     undoEntry.ledgerTo で台帳を切り戻せるようにする。 */
+  if (/^(item:\d+|material:\d+:\d+)$/.test(k)) {
+    var tr = sbApplyReviewLocal(db, k, status, att.date);
+    if (tr.awarded > 0) db.coins.ledger.push({ date: att.date, kind: "review", amount: tr.awarded, note: "ふくしゅう正解" });
+    if (tr.graduatedNow) {
+      db.coins.ledger.push({ date: att.date, kind: "graduate", amount: 5, note: "卒業ボーナス" });
+      db.bossRecoveredExtra = (db.bossRecoveredExtra || 0) + 1;
+    }
+    if (tr.awarded > 0 || tr.graduatedNow) undoEntry.ledgerTo = db.coins.ledger.length;
+  }
   saveDb(db);
   /* Supabase接続時はサーバー反映もキューへ積む（端末内記録は従来どおり） */
   undoEntry.ops = sbSyncAttempt(att);
@@ -3679,8 +3840,10 @@ function renderApp() {
   document.getElementById("boss-hp-bar").style.width = state.bossHpPct + "%";
   document.getElementById("boss-hp-label").textContent = "HP あと" + state.bossHpPct + "%";
   document.getElementById("boss-recovered").textContent = state.bossRecovered;
-  document.getElementById("review-due-count").textContent = state.reviewDue;
-  document.getElementById("review-due-count-parent").textContent = state.reviewDue + "件";
+  var rdc = document.getElementById("review-due-count");
+  if (rdc) rdc.textContent = state.reviewDue;
+  var rdcp = document.getElementById("review-due-count-parent");
+  if (rdcp) rdcp.textContent = state.reviewDue + "件";
 
   document.getElementById("session-points").textContent =
     "今日ためたポイント：" + todayItemPoints() + "点";
@@ -3866,103 +4029,478 @@ function renderHomework() {
   box.innerHTML = html;
 }
 
-/* ===== ふくしゅう ===== */
-var reviewIndex = 0;
-var reviewAnswered = false;
-function reviewItemDef(seed) {
-  if (seed.key.indexOf("item:") === 0) {
-    var q = practiceQuestionById(+seed.key.slice(5));
-    if (q) return { title: q.title || "言葉ナビ 四字熟語", prompt: q.prompt, answer: practiceAnswerText(q), explain: q.explain };
-    return { title: "言葉ナビ 四字熟語", prompt: "この問題は、まだ読み込めていません。テキストで確認してみよう。", answer: null, explain: "こたえはテキストの解答で確認してね。" };
+/* ===== ふくしゅう（旧 RevengeView の作り替え） =====
+   旧アプリの RevengeView と同じ構成: 見出しと説明、進捗サマリー、
+   称賛バナー、表示モード切替（リスト／1つずつ）、行は番号バッジ・
+   教科チップ・難易度・★クリティカル・×N回・型・階段チップ・
+   次回ポイントチップ・問題文・答えトグル・○できた／×だった。
+   ×は印を付けてから ★と型（算数のみ）を選んで確定する。
+   2択問題は ChoiceButtons と同じ見た目で、その場で答える。
+   階段遷移とコイン付与は recordAttempt 側（sbApplyReviewLocal）に
+   一元化してあるので、ここでは記録を呼ぶだけ。 */
+var RV_PRAISE = ["やったね！できた！ ⭐", "その調子！バッチリだね！ ⭐", "すごい！よくできたね！ ⭐"];
+var RV_MISTAKE_TYPES = ["計算ミス", "式が立てられない", "知識不足", "読み違い"];
+var rvMode = "list";
+var rvSingleIndex = 0;
+var rvShowAll = false;
+var rvOpenIds = {};
+var rvWrongMarks = {};
+var rvCriticalMarks = {};
+var rvMistakeTypes = {};
+var rvChoiceAnswers = {};
+var rvChoicePoints = {};
+var rvChoiceRevealed = {};
+var rvChoiceOrder = {};
+var rvCheer = null;
+var rvStartedWith = null;
+var rvSessionRecovered = 0;
+var rvCurrentEntries = [];
+
+function rvFmtDate(s) {
+  if (!s) return "";
+  var d = strToDate(s);
+  var wd = ["日", "月", "火", "水", "木", "金", "土"];
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + wd[d.getDay()] + "）";
+}
+function rvSubjectChip(subject) {
+  var c = SUBJECT_COLORS[subject] || "#64748b";
+  return "<span class='rv-subj' style='background:" + c + "'>" + escHtml(subject) + "</span>";
+}
+function rvDifficultyRank(d) {
+  var order = ["基礎", "標準", "★★★"];
+  var i = order.indexOf(d);
+  return i < 0 ? 0 : i;
+}
+/* 卒業数のサイクル開始日: 直近で終わったテストの翌日（旧 currentCycleStartDate） */
+function rvCycleStart() {
+  var past = (typeof SCORES_DATA !== "undefined" && SCORES_DATA ? SCORES_DATA : [])
+    .filter(function (t) { return t.date < todayStr(); })
+    .slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  return past.length ? addDaysStr(past[0].date, 1) : "0000-01-01";
+}
+function rvSummary() {
+  var today = todayStr();
+  var cycleStart = rvCycleStart();
+  var queueTotal = 0, graduatedTotal = 0, nextDueOn = null;
+  REVIEW_SEED.forEach(function (seed) {
+    var st = DB.review[seed.key];
+    if (!st) return;
+    if (st.graduated) {
+      var g = st.graduatedOn || st.last;
+      if (g && g >= cycleStart) graduatedTotal += 1;
+      return;
+    }
+    queueTotal += 1;
+    var due = st.due || today;
+    if (due > today && (!nextDueOn || due < nextDueOn)) nextDueOn = due;
+  });
+  return { queueTotal: queueTotal, graduatedTotal: graduatedTotal, nextDueOn: nextDueOn };
+}
+function rvLatestMaterialRecord(materialId, problemNo) {
+  var best = null;
+  (SB_MATERIAL_RECORDS || []).forEach(function (r) {
+    if (r.material_id === materialId && r.problem_no === problemNo) {
+      if (!best || String(r.recorded_on || "") >= String(best.recorded_on || "")) best = r;
+    }
+  });
+  return best;
+}
+function rvEntries() {
+  var stats = sbItemStatsMap();
+  var numbers = sbItemNumbersMap();
+  var diffMap = {};
+  (SB_MATERIAL_DIFFS || []).forEach(function (df) { diffMap[df.material_id + "|" + df.problem_no] = df.difficulty || ""; });
+  var matMap = {};
+  (SB_MATERIALS || []).forEach(function (m) { matMap[m.id] = m; });
+  var list = [];
+  reviewDueList(DB).forEach(function (seed) {
+    var st = DB.review[seed.key] || { stage: 0, streak: 0, last: null, due: todayStr() };
+    if (seed.key.indexOf("item:") === 0) {
+      var id = +seed.key.slice(5);
+      var q = practiceQuestionById(id);
+      if (!q) return;
+      var s = stats[id] || null;
+      list.push({
+        kind: "item", key: "item-" + id, pkey: seed.key, item: q,
+        subject: q.subject, difficulty: q.difficulty || "基礎",
+        critical: !!(s && s.criticals > 0), wrongs: s ? s.wrongs : 0,
+        mistakeType: s ? s.lastMistakeType : null, stat: s,
+        stage: st.stage, streak: st.streak,
+        number: numbers[id] != null ? numbers[id] : null
+      });
+    } else if (seed.key.indexOf("material:") === 0) {
+      var parts = seed.key.split(":");
+      var mid = +parts[1], no = +parts[2];
+      var mat = matMap[mid];
+      if (!mat) return;
+      var rec = rvLatestMaterialRecord(mid, no);
+      list.push({
+        kind: "material", key: "mat-" + mid + "-" + no, pkey: seed.key,
+        materialId: mid, problemNo: no,
+        materialTitle: mat.title || "", materialType: mat.material_type || "",
+        subject: mat.subject || "", difficulty: diffMap[mid + "|" + no] || mat.difficulty || "基礎",
+        critical: !!(rec && rec.critical), wrongs: 0,
+        mistakeType: rec && rec.status === "wrong" ? (rec.mistake_type || null) : null,
+        recordStatus: rec ? rec.status : null,
+        recordedOn: rec ? rec.recorded_on : (st.last || null),
+        stage: st.stage, streak: st.streak
+      });
+    }
+  });
+  /* ★クリティカルを先に、次に×の回数が多い順、基礎→標準→★★★の順（旧 RevengeView と同じ） */
+  list.sort(function (a, b) {
+    return (b.critical ? 1 : 0) - (a.critical ? 1 : 0) ||
+      b.wrongs - a.wrongs ||
+      rvDifficultyRank(a.difficulty) - rvDifficultyRank(b.difficulty) ||
+      (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  });
+  return list;
+}
+function rvEntryByKey(key) {
+  for (var i = 0; i < rvCurrentEntries.length; i++) {
+    if (rvCurrentEntries[i].key === key) return rvCurrentEntries[i];
   }
-  return { title: seed.label, prompt: seed.label + "を、もう一度解いてみよう。", answer: null, explain: "こたえはテキストの解答で確認してね。" };
+  return null;
+}
+function rvNextPointsChip(points) {
+  if (points === 0) return "<span class='rv-chip-next zero'>+0点（ポイントは入らないよ）</span>";
+  return "<span class='rv-chip-next'>正解で +" + points + "点</span>";
+}
+function rvMatNextPoints(e) {
+  var status = e.recordStatus, recordedOn = e.recordedOn;
+  var latest = null;
+  DB.attempts.forEach(function (a) {
+    if (a.k === e.pkey && (!latest || (a.seq || 0) > (latest.seq || 0))) latest = a;
+  });
+  if (latest && (!recordedOn || latest.date >= recordedOn)) { status = latest.status; recordedOn = latest.date; }
+  if (status !== "correct" || !recordedOn) return 10;
+  return recordedOn >= addDaysStr(todayStr(), -6) ? 0 : 10;
+}
+function rvPraiseFor(e) {
+  if (e.kind === "item") return RV_PRAISE[e.item.id % 3];
+  return "やったね！";
+}
+function rvSetCheerAfterCorrect(e, pts) {
+  rvSessionRecovered += 1;
+  var base = e.streak >= 1
+    ? (e.kind === "item" ? rvPraiseFor(e) + " 🎓 卒業だ！" : "やったね！ 🎓 卒業だ！")
+    : (e.kind === "item" ? rvPraiseFor(e) + " できた！次は間隔を空けて出るよ" : "やったね！できた！次は間隔を空けて出るよ ⭐");
+  if (pts != null && pts < 10) {
+    base += "（がんばりポイント +" + pts + "点" +
+      (pts === 0 ? "：おなじ問題を今日何度も解いたので、ポイントは入らなかったよ" : "：おなじ問題をくり返し解いたので少しだけだよ") + "）";
+  }
+  rvCheer = base;
+}
+function rvMarkCorrect(key) {
+  var e = rvEntryByKey(key);
+  if (!e) return;
+  rvCheer = null;
+  var pts = recordAttempt(DB, e.pkey, "review", "correct");
+  rvSetCheerAfterCorrect(e, pts);
+  renderApp();
+}
+function rvToggleWrong(key) {
+  var e = rvEntryByKey(key);
+  if (!e) return;
+  rvCheer = null;
+  if (rvWrongMarks[key]) delete rvWrongMarks[key];
+  else {
+    rvWrongMarks[key] = true;
+    if (e.critical) rvCriticalMarks[key] = true;
+  }
+  renderApp();
+}
+function rvToggleCritical(key) {
+  if (rvCriticalMarks[key]) delete rvCriticalMarks[key];
+  else rvCriticalMarks[key] = true;
+  renderApp();
+}
+function rvSetMistakeType(key, t) {
+  if (rvMistakeTypes[key] === t) delete rvMistakeTypes[key];
+  else rvMistakeTypes[key] = t;
+  renderApp();
+}
+function rvConfirmWrong(key) {
+  var e = rvEntryByKey(key);
+  if (!e) return;
+  recordAttempt(DB, e.pkey, "review", "wrong", {
+    critical: !!rvCriticalMarks[key],
+    mistakeType: rvMistakeTypes[key] || null
+  });
+  delete rvWrongMarks[key];
+  renderApp();
+}
+function rvToggleAnswer(id) {
+  if (rvOpenIds[id]) delete rvOpenIds[id];
+  else rvOpenIds[id] = true;
+  renderApp();
+}
+function rvToggleShowAll() {
+  rvShowAll = !rvShowAll;
+  renderApp();
+}
+function rvSetMode(m) {
+  rvMode = m;
+  renderApp();
+}
+function rvNav(d) {
+  var n = rvCurrentEntries.length;
+  rvSingleIndex = Math.max(0, Math.min(n - 1, rvSingleIndex + d));
+  renderApp();
+}
+function rvChoiceOrderFor(q) {
+  if (!rvChoiceOrder[q.id]) {
+    var flip = ((q.id * 1103515245 + 12345) >> 16) % 2 === 0;
+    rvChoiceOrder[q.id] = flip ? [q.choices[1], q.choices[0]] : q.choices.slice();
+  }
+  return rvChoiceOrder[q.id];
+}
+function rvPickChoice(key, idx) {
+  var e = rvEntryByKey(key);
+  if (!e || e.kind !== "item") return;
+  if (rvChoiceAnswers[e.item.id]) return;
+  var ordered = rvChoiceOrderFor(e.item);
+  var word = ordered[idx];
+  var correct = word === e.item.choices[0];
+  rvChoiceAnswers[e.item.id] = { picked: word, correct: correct };
+  rvCheer = null;
+  var pts = recordAttempt(DB, e.pkey, "review", correct ? "correct" : "wrong");
+  rvChoicePoints[e.item.id] = pts;
+  if (correct) rvSetCheerAfterCorrect(e, pts);
+  renderApp();
+}
+function rvRetryChoice(id) {
+  delete rvChoiceAnswers[id];
+  renderApp();
+}
+function rvRevealChoice(id) {
+  rvChoiceRevealed[id] = true;
+  renderApp();
+}
+function rvChoiceHtml(e, parent) {
+  var q = e.item;
+  var ordered = rvChoiceOrderFor(q);
+  var ans = rvChoiceAnswers[q.id] || null;
+  var picked = ans ? ans.picked : null;
+  var correctWord = q.choices[0];
+  var revealed = !!rvChoiceRevealed[q.id];
+  var html = "<div class='rv-choices'><div class='rv-choice-row'>";
+  ordered.forEach(function (word, i) {
+    var isPicked = picked != null && word === picked;
+    var isAnswer = word === correctWord;
+    var showAnswer = picked != null && revealed && isAnswer;
+    var cls = "rv-choice-btn";
+    if (picked != null && isPicked && isAnswer) cls += " picked-correct";
+    else if (picked != null && isPicked) cls += " picked-wrong";
+    else if (showAnswer) cls += " answer-shown";
+    else if (picked != null) cls += " dim";
+    html += "<button type='button' class='" + cls + "'" +
+      (picked != null || parent ? " disabled" : "") +
+      " onclick='rvPickChoice(\"" + e.key + "\"," + i + ")'>" + escHtml(word) +
+      (showAnswer ? " ○" : "") +
+      (picked != null && isPicked && !isAnswer ? " ×" : "") +
+      "</button>";
+  });
+  html += "</div>";
+  if (picked != null) {
+    var isCorrect = picked === correctWord;
+    html += "<div class='rv-choice-result'>" +
+      "<p class='rv-choice-verdict " + (isCorrect ? "ok" : "ng") + "'>" + (isCorrect ? "○ せいかい！" : "× ざんねん…") + "</p>";
+    if (revealed) {
+      if (!isCorrect) html += "<p class='rv-choice-correct'>せいかいは「" + escHtml(correctWord) + "」だよ</p>";
+      if (q.explain) html += "<p class='rv-choice-explain'>" + escHtml(q.explain) + "</p>";
+    } else {
+      html += "<button type='button' class='rv-choice-reveal' onclick='rvRevealChoice(" + q.id + ")'>答え・解説を見る</button>";
+    }
+    html += "<p class='rv-choice-foot'>" + (isCorrect ? "記録したよ。この調子！" : "記録したよ。×の問題はリベンジ戦（復習リスト）に入るよ。") + "</p>";
+    var pts = rvChoicePoints[q.id];
+    if (pts != null && pts < (isCorrect ? 10 : 3)) {
+      html += "<p class='rv-choice-points'>" + (pts === 0
+        ? "がんばりポイント +0点（おなじ問題を今日何度も解いたので、ポイントは入らなかったよ）"
+        : "がんばりポイント +" + pts + "点（おなじ問題をくり返し解いたので、少しだけだよ）") + "</p>";
+    }
+    html += "</div>";
+    if (!parent && !isCorrect) {
+      html += "<button type='button' class='rv-btn-retry' onclick='rvRetryChoice(" + q.id + ")'>もう一度ちょうせんする</button>";
+    }
+  }
+  html += "</div>";
+  return html;
+}
+function rvEntryHtml(e, idx, big, parent) {
+  var wrongMarked = !!rvWrongMarks[e.key];
+  var isChoice = e.kind === "item" && e.item.choices && e.item.choices.length === 2;
+  var picked = isChoice && rvChoiceAnswers[e.item.id] ? rvChoiceAnswers[e.item.id].picked : null;
+  var answerOpen = e.kind === "item" && !isChoice && (rvShowAll || !!rvOpenIds[e.item.id]);
+  var name = e.kind === "item"
+    ? (parent ? (e.item.title || "問題") : (e.number != null ? "範囲の" + e.number + "番" : (idx + 1) + "番"))
+    : e.materialTitle + " " + e.problemNo + "番";
+  var html = "<div class='rv-row" + (wrongMarked ? " wrongmarked" : "") + "'>" +
+    "<div class='rv-row-top'>" +
+    "<span class='rv-num'>" + (idx + 1) + "</span>" +
+    "<div class='rv-row-main'><div class='rv-chips'>" +
+    rvSubjectChip(e.subject) +
+    sbDifficultyBadge(e.difficulty) +
+    (e.critical ? "<span class='rv-chip-crit'>★クリティカル</span>" : "") +
+    (e.kind === "item" && e.wrongs > 0 ? "<span class='rv-wrongcount'>×" + e.wrongs + "回</span>" : "") +
+    (e.mistakeType ? "<span class='rv-chip-type'>型：" + escHtml(e.mistakeType) + "</span>" : "") +
+    "<span class='rv-chip-stage'>階段" + (e.stage + 1) + (e.streak >= 1 ? "・あと1回○で卒業" : "") + "</span>" +
+    (!parent && !(isChoice && picked != null)
+      ? rvNextPointsChip(e.kind === "item" ? nextPointsFor(DB, e.pkey, "correct") : rvMatNextPoints(e))
+      : "") +
+    "</div>";
+  if (e.kind === "item") {
+    if (parent) html += "<p class='rv-title" + (big ? " big" : "") + "'>" + escHtml(e.item.title || "") + "</p>";
+    html += "<p class='rv-prompt" + (big ? " big" : "") + (parent ? " rv-prompt-sub" : "") + "'>" + escHtml(e.item.prompt) + "</p>" +
+      "<p class='rv-meta'>" + escHtml(e.item.category) +
+      (e.item.week_label ? " ・ " + escHtml(e.item.week_label) : "") +
+      (!parent && e.number != null ? " ・ 範囲の" + e.number + "番" : "") +
+      "</p>";
+  } else {
+    html += "<p class='rv-title" + (big ? " big" : "") + "'>" + escHtml(e.materialTitle) + "（" + escHtml(e.materialType) + "）" + e.problemNo + "番</p>";
+  }
+  html += "</div>";
+  if (!parent && !isChoice) {
+    html += "<div class='rv-side-btns'>";
+    if (e.kind === "item") {
+      html += "<button type='button' class='rv-btn-answer" + (answerOpen ? " on" : "") + "' onclick='rvToggleAnswer(" + e.item.id + ")'>答え</button>";
+    }
+    html += "<button type='button' class='rv-btn-ok' onclick='rvMarkCorrect(\"" + e.key + "\")'>○ できた</button>" +
+      "<button type='button' class='rv-btn-ng" + (wrongMarked ? " on" : "") + "' onclick='rvToggleWrong(\"" + e.key + "\")'>" + (wrongMarked ? "× できなかった" : "×だった") + "</button>" +
+      "</div>";
+  }
+  html += "</div>";
+  if (isChoice) html += rvChoiceHtml(e, parent);
+  if (answerOpen && e.kind === "item") {
+    html += "<div class='rv-answer-box'>";
+    if (e.item.answer) html += "<p class='rv-answer-text'>こたえ：" + escHtml(practiceAnswerText(e.item)) + "</p>";
+    if (e.item.explain) html += "<p class='rv-explain-text'>" + escHtml(e.item.explain) + "</p>";
+    if (!e.item.answer && !e.item.explain) html += "<p class='rv-explain-text'>答えはまだ登録されていません。</p>";
+    html += "</div>";
+  }
+  if (!parent && wrongMarked) {
+    html += "<div class='rv-wrongflow'><div class='rv-wrongflow-row'>" +
+      "<button type='button' class='rv-btn-crit" + (rvCriticalMarks[e.key] ? " on" : "") + "' onclick='rvToggleCritical(\"" + e.key + "\")'>★クリティカル" + (rvCriticalMarks[e.key] ? " ON" : "") + "</button>" +
+      "<span class='rv-crit-hint'>テスト前に絶対復習したい間違いには★を付けよう</span></div>";
+    if (e.subject === "算数") {
+      html += "<div class='rv-type-picker'><span class='rv-type-label'>間違いの型も選ぼう（任意）</span>";
+      RV_MISTAKE_TYPES.forEach(function (t) {
+        html += "<button type='button' class='rv-type-btn" + (rvMistakeTypes[e.key] === t ? " on" : "") + "' onclick='rvSetMistakeType(\"" + e.key + "\",\"" + t + "\")'>" + t + "</button>";
+      });
+      html += "</div>";
+    }
+    html += "<button type='button' class='rv-btn-confirm-wrong' onclick='rvConfirmWrong(\"" + e.key + "\")'>×で記録する（階段が1つ戻って、また出てくるよ）</button></div>";
+  }
+  html += "</div>";
+  return html;
+}
+function rvRecoveredHtml() {
+  var recs = sbRecoveredItems();
+  if (!recs.length) return "";
+  var numbers = sbItemNumbersMap();
+  var stats = sbItemStatsMap();
+  var html = "<div class='card'><h2>🏆 リベンジで取り戻した問題</h2>" +
+    "<p class='rv-empty-text'>前は間違えたけれど、今はできるようになった問題です。これが成長の証拠だよ。</p>" +
+    "<div class='rv-list' style='margin-top:8px'>";
+  recs.forEach(function (r) {
+    var q = practiceQuestionById(r.id);
+    if (!q) return;
+    var st = stats[r.id] || null;
+    html += "<button type='button' class='rv-recovered-row' onclick='goPracticeItem(" + r.id + ")'>" +
+      rvSubjectChip(q.subject) +
+      "<span class='rv-recovered-main'>" +
+      "<span class='rv-recovered-prompt'>" + escHtml(q.prompt || "問題") + "</span>" +
+      "<span class='rv-recovered-sub'>" +
+      (numbers[r.id] != null ? "範囲の" + numbers[r.id] + "番 ・ " : "") +
+      rvFmtDate(r.recoveredOn) + "に取り戻した" +
+      (st && st.lastMistakeType ? " ・ 型：" + escHtml(st.lastMistakeType) : "") +
+      "</span></span>" +
+      "<span class='rv-recovered-badge'>取り戻した！</span></button>";
+  });
+  html += "</div></div>";
+  return html;
 }
 function renderReview(state) {
-  var area = document.getElementById("review-area");
-  var due = reviewDueList(DB);
-  if (MODE !== "kid") {
-    area.innerHTML = "<p style='font-size: 13px;'>今日の分は " + due.length + "件です。おうちの人モードでは回答できません。</p>";
-    return;
-  }
-  if (due.length === 0) {
-    area.innerHTML = "<p style='font-size: 14px; text-align:center;'>🎉 今日のふくしゅうは全部終わったよ！</p>";
-    return;
-  }
-  if (reviewIndex >= due.length) reviewIndex = 0;
-  var seed = due[reviewIndex];
-  var def = reviewItemDef(seed);
-  var st = DB.review[seed.key];
-  area.innerHTML =
-    "<div class='q-progress'>" + (reviewIndex + 1) + "／" + due.length + "件" +
-    (st.streak > 0 ? "（間隔を空けて " + st.streak + "回正解中）" : "") + "</div>" +
-    "<div class='q-prompt' style='font-size: 15px;'>" + def.prompt + "</div>" +
-    "<button class='go-btn' id='btn-review-answer'>こたえを見る</button>" +
-    "<div class='q-answer' id='review-answer'></div>" +
-    "<div class='ox-row' id='review-ox'>" +
-    "<button class='ox-btn ox-o' id='btn-review-o'>○</button>" +
-    "<button class='ox-btn ox-x' id='btn-review-x'>×</button></div>" +
-    "<div class='q-feedback' id='review-feedback'></div>" +
-    "<button class='go-btn' id='btn-review-next' style='display:none'>つぎへ ▶</button>";
-  reviewAnswered = false;
-  document.getElementById("btn-review-answer").addEventListener("click", function () {
-    var ans = document.getElementById("review-answer");
-    ans.innerHTML = def.answer
-      ? def.answer + "<div class='q-explain'>" + def.explain + "</div>"
-      : "<div class='q-explain'>" + def.explain + "</div>";
-    ans.classList.add("show");
-    document.getElementById("btn-review-answer").style.display = "none";
-    document.getElementById("review-ox").classList.add("show");
-  });
-  function answerReview(result) {
-    if (reviewAnswered) return;
-    reviewAnswered = true;
-    var fb = document.getElementById("review-feedback");
-    var reviewPts = recordAttempt(DB, seed.key, "review", result === "correct" ? "correct" : "wrong");
-    if (result === "correct") {
-      DB.coins.ledger.push({ date: todayStr(), kind: "review", amount: 1, note: "ふくしゅう正解" });
-      var spaced = st.last === null || diffDays(st.last, todayStr()) >= 1;
-      if (spaced) st.streak += 1;
-      st.last = todayStr();
-      if (st.streak >= 2) {
-        st.graduated = true;
-        DB.coins.ledger.push({ date: todayStr(), kind: "graduate", amount: 5, note: "卒業ボーナス" });
-        DB.bossRecoveredExtra += 1;
-        fb.textContent = "🎓 卒業！コイン+1枚と卒業ボーナス+5枚。ラスボスにもダメージ！（がんばりポイント +" + reviewPts + "点）";
-      } else {
-        st.stage = Math.min(st.stage + 1, REVIEW_INTERVALS.length - 1);
-        st.due = addDaysStr(todayStr(), REVIEW_INTERVALS[st.stage]);
-        fb.textContent = "○ 正解！コイン+1枚。次は" + REVIEW_INTERVALS[st.stage] + "日後に出るよ。（がんばりポイント +" + reviewPts + "点）";
-      }
+  var root = document.getElementById("revenge-root");
+  if (!root) return;
+  var parent = state.mode === "parent";
+  var entries = rvEntries();
+  rvCurrentEntries = entries;
+  var waiting = entries.length;
+  if (rvStartedWith === null) rvStartedWith = waiting;
+  var summary = rvSummary();
+  var itemsWaiting = entries.filter(function (e) { return e.kind === "item"; }).length;
+  var materialsWaiting = waiting - itemsWaiting;
+  var criticalWaiting = entries.filter(function (e) { return e.critical; }).length;
+  var completed = waiting === 0 && (rvStartedWith > 0 || rvSessionRecovered > 0);
+  var html = "<div class='rv-wrap'><div>" +
+    "<h1 class='rv-h1'>⚔️ ふくしゅうモード</h1>" +
+    "<p class='rv-desc'>間違えた問題は、忘れたころにもう一度出てくるよ（次の日→3日後→7日後→14日後→30日後）。今日ここに出ているのは、今日が期限の問題だけ。間隔を空けて2回続けて○にできたら、その問題は「🎓卒業」で復習から外れるよ。×だと階段が1つ戻ります。★クリティカルの問題が先に出ます。🎓卒業した問題の数は、テストごとに0から数え直すよ（卒業した問題が復習に戻ることはないよ）。ふくしゅうの回答も、ほかの勉強と同じようにがんばりポイント（できた+10点・できなかった+3点）になって、勇者の段階アップに効くよ。</p>" +
+    "<span class='rv-coin-pill'>🪙 コイン " + coinBalance(DB) + "まい（ふくしゅうで正解すると1まい、🎓卒業するとボーナス5まい。がんばりポイント100点ごとにも1まい）</span>" +
+    (parent ? "<p class='rv-parent-note'>おうちの人モードでは問題に答えることはできません。ふくしゅう待ちの状況だけ確認できます。記録は虎太郎モードで付けます。</p>" : "") +
+    "</div>";
+  if (waiting === 0) {
+    if (completed) {
+      html += "<div class='rv-done-hero'>" +
+        "<p class='big1'>🎉 今日のふくしゅう完了！</p>" +
+        "<p class='big2'>今日の分は全部終わった！</p>" +
+        "<p class='sub'>今日が期限だった問題を全部やったよ。" +
+        (rvSessionRecovered > 0 ? "この画面で " + rvSessionRecovered + "問 できた！ " : "") +
+        "🎓 卒業した問題はこのテストのサイクルで " + summary.graduatedTotal + "問だよ。</p></div>" +
+        rvRecoveredHtml();
     } else {
-      st.streak = 0;
-      st.stage = 0;
-      st.last = todayStr();
-      st.due = addDaysStr(todayStr(), 1);
-      fb.textContent = "× また明日出るよ。あきらめないで！（がんばりポイント +" + reviewPts + "点）";
+      html += "<div class='card'><p class='rv-empty-title'>今日のふくしゅうはないよ</p>" +
+        "<p class='rv-empty-text'>" +
+        (summary.queueTotal > 0
+          ? "今日が期限の問題はありません。復習キューには " + summary.queueTotal + "問が待っていて、" +
+            (summary.nextDueOn ? "次は " + rvFmtDate(summary.nextDueOn) + " から出てくるよ。" : "期限が来たらまた出てくるよ。")
+          : "いまは復習キューに問題はありません。×になった問題が出たら、間隔を空けてここに出てくるよ。") +
+        "</p>" +
+        "<p class='rv-empty-grad'>🎓 卒業した問題 " + summary.graduatedTotal + "問</p></div>" +
+        rvRecoveredHtml();
     }
-    /* 「もどす」用: この回答で増えたコイン台帳の範囲を控えへ書き足す */
-    sbUndoAmendTop({ ledgerTo: DB.coins.ledger.length });
-    saveDb(DB);
-    fb.classList.add("show");
-    document.getElementById("review-ox").classList.remove("show");
-    var nextBtn = document.getElementById("btn-review-next");
-    nextBtn.style.display = "block";
-    nextBtn.addEventListener("click", function () {
-      /* 答えた問題は今日の分から外れるので、同じ位置のまま次が出る */
-      renderApp();
-    });
-    /* コイン・段階などの表示を裏で更新（ふくしゅう画面自体は維持） */
-    var st2 = computeGameState(DB);
-    sbSetCoinLine(st2.coins);
-    document.getElementById("review-due-count").textContent = st2.reviewDue;
+  } else {
+    html += "<div class='rv-summary'>" +
+      "<p class='rv-summary-title'>今日のふくしゅう " + waiting + "問</p>" +
+      "<p class='rv-summary-sub'>問題 " + itemsWaiting + "問・教材 " + materialsWaiting + "問" +
+      (criticalWaiting > 0 ? "・★クリティカル " + criticalWaiting + "問が先に出ているよ" : "") + "</p>" +
+      "<p class='rv-summary-sub'>🎓 卒業した問題 " + summary.graduatedTotal + "問</p>";
+    if (rvStartedWith != null && rvStartedWith > waiting) {
+      var pct = Math.round(((rvStartedWith - waiting) / rvStartedWith) * 100);
+      html += "<div class='rv-bar'><span style='width:" + pct + "%'></span></div>" +
+        "<p class='rv-progress-text'>はじめ " + rvStartedWith + "問中 " + (rvStartedWith - waiting) + "問終わった！あと " + waiting + "問！</p>";
+    }
+    html += "</div>";
+    if (rvCheer) {
+      html += "<div class='rv-cheer'><p class='rv-cheer-main'>" + escHtml(rvCheer) + "</p>" +
+        "<p class='rv-cheer-sub'>あと " + waiting + "問。今日の分を全部終わらせるまでがんばろう！</p></div>";
+    }
+    html += "<div class='rv-toolbar'><div class='rv-mode-toggle'>" +
+      "<button type='button' class='" + (rvMode === "list" ? "on" : "") + "' onclick='rvSetMode(\"list\")'>一気に見る</button>" +
+      "<button type='button' class='" + (rvMode === "single" ? "on" : "") + "' onclick='rvSetMode(\"single\")'>1つずつ見る</button></div>" +
+      (rvMode === "list" ? "<button type='button' class='rv-showall" + (rvShowAll ? " on" : "") + "' onclick='rvToggleShowAll()'>" + (rvShowAll ? "全部の答えを隠す" : "全部の答えを見る") + "</button>" : "") +
+      "</div>";
+    if (rvMode === "list") {
+      html += "<div class='rv-list'>";
+      entries.forEach(function (e, idx) { html += rvEntryHtml(e, idx, false, parent); });
+      html += "</div>";
+    } else {
+      var safeIndex = Math.min(rvSingleIndex, Math.max(0, entries.length - 1));
+      var single = entries[safeIndex];
+      if (single) {
+        html += "<div><div class='rv-nav'>" +
+          "<button type='button' class='rv-nav-btn'" + (safeIndex === 0 ? " disabled" : "") + " onclick='rvNav(-1)'>← まえへ</button>" +
+          "<p class='rv-nav-pos'>" + (safeIndex + 1) + "／" + entries.length + "問目</p>" +
+          "<button type='button' class='rv-nav-btn'" + (safeIndex >= entries.length - 1 ? " disabled" : "") + " onclick='rvNav(1)'>つぎへ →</button></div>" +
+          "<div class='rv-bar red thin'><span style='width:" + Math.round(((safeIndex + 1) / entries.length) * 100) + "%'></span></div>" +
+          "<div style='margin-top:8px'>" + rvEntryHtml(single, safeIndex, true, parent) + "</div></div>";
+      }
+    }
   }
-  document.getElementById("btn-review-o").addEventListener("click", function () { answerReview("correct"); });
-  document.getElementById("btn-review-x").addEventListener("click", function () { answerReview("wrong"); });
+  html += "</div>";
+  root.innerHTML = html;
 }
 
-/* ===== 練習（言葉ナビ） ===== */
-var qIndex = 0;
-var qAnswered = false;
 function renderQuestion() {
   var list = practiceQuestions();
   if (qIndex >= list.length) qIndex = 0;
