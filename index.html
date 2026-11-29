@@ -969,6 +969,34 @@
 .hw2-digest-steps{font-size:13px;font-weight:700;margin:6px 0 0}
 .hw2-digest-missing{font-size:12px;color:#52607a}
 .hw2-digest-pace{font-size:12px;color:#52607a}
+.hw2-quest-title{font-size:16px;font-weight:800;margin:14px 0 6px}
+.hw2-quest-box{background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hw2-quest-head{font-size:14px;font-weight:800;margin:2px 2px 6px}
+.hw2-quest-note{font-size:13px;font-weight:700;color:#5b6a8c;padding:6px 2px}
+.hw2-steps-title{font-size:14px;font-weight:800;margin:2px 0 6px}
+.hw2-steps-date{font-size:12px;font-weight:700;color:#5b6a8c;margin-left:8px}
+.hw2-steps-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hw2-dots{font-size:15px;letter-spacing:2px;line-height:1}
+.hw2-dots .on{color:#10b981}
+.hw2-dots .off{color:#cbd5e1}
+.hw2-steps-count{font-size:13px;font-weight:800}
+.hw2-steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media (min-width:640px){.hw2-steps-grid{grid-template-columns:1fr 1fr 1fr}}
+.hw2-step-cell{display:flex;align-items:flex-start;gap:4px}
+.hw2-step{flex:1;min-height:48px;border:2px solid #d7deeb;background:#fff;border-radius:12px;padding:6px 8px;font-size:13px;font-weight:800;color:#1f2a44;cursor:pointer;text-align:left}
+.hw2-step.done{background:#10b981;border-color:#10b981;color:#fff}
+.hw2-step.suggested{border-color:#fb923c;box-shadow:0 0 0 1px #fb923c}
+.hw2-step-sug{display:block;font-size:11px;font-weight:700;color:#ea580c}
+.hw2-step.done .hw2-step-sug{color:#fff}
+.hw2-step-reason{display:block;font-size:11px;font-weight:800;color:#dc2626;line-height:1.3}
+.hw2-step.done .hw2-step-reason{color:#fff}
+.hw2-steps-note{font-size:11px;font-weight:700;color:#5b6a8c;margin:8px 0 0;line-height:1.6}
+.hw2-revenge{display:block;width:100%;text-align:left;border:none;border-radius:16px;padding:12px;margin-top:12px;background:#fff;color:#1f2a44;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer}
+.hw2-revenge.hot{background:#dc2626;color:#fff}
+.hw2-revenge-title{display:block;font-size:18px;font-weight:800}
+.hw2-revenge-sub{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px;line-height:1.6}
+.hw2-mapbtn{display:block;width:100%;min-height:44px;border:none;border-radius:16px;background:#1f2a44;color:#fff;font-size:14px;font-weight:800;margin-top:12px;cursor:pointer}
+
 
 </style>
 </head>
@@ -1103,6 +1131,9 @@
         <div id="ds-pace-kid"></div>
       </div>
 
+      <div id="quest-homework-box"></div>
+      <div id="quest-steps-box"></div>
+      <div id="quest-revenge-box"></div>
       <div class="card quest-clear-panel" id="quest-clear-panel">
         <div class="quest-clear-title">🎉 クエストクリア！</div>
         <div class="chest-box">
@@ -3612,6 +3643,7 @@ function renderApp() {
   renderResultPanel();
   renderHomework();
   renderHomeworkSummaryBoard();
+  renderQuestHomework();
   renderDsPace();
   renderConquestMap();
   renderReview(state);
@@ -6916,6 +6948,156 @@ function hw2SubmitQuiz() {
     renderHomeworkBoard();
   });
 }
+
+
+/* ===== クエスト内の宿題ボックス・理科DS・ふくしゅう導線（毎日タブ） =====
+   宿題ボックスは宿題タブとまったく同じ部品（hw2GroupHtml）・同じボード
+   データ・同じ判定で出す（クエスト側で独自の宿題行は作らない）。
+   理科デイリーステップのステップは、完了が写真ベース認定のみで、手動の
+   完了付与はサーバー側で拒否される（チェックを外す操作は常時可）。 */
+function hw2GroupsHtml(board) {
+  var groups = hwDeadlineGroups(board.assignments, HW_TODAY);
+  var html = "";
+  groups.forEach(function (g) {
+    html += "<div id='quest-homework-" + g.lessonDate + "'>";
+    if (g.overdue) {
+      html += "<div class='hw2-overdue'><p class='hw2-dl-title'>" + escHtml(hwDeadlineHeading(g.lessonDate)) + "</p>" +
+        "<p class='hw2-dl-warn'>⏰ まだ終わっていない宿題があるよ。今日やっちゃおう！</p>";
+      g.assignments.forEach(function (a) { html += hw2GroupHtml(a); });
+      html += "</div>";
+    } else {
+      html += "<p class='hw2-deadline-head'>" + escHtml(hwDeadlineHeading(g.lessonDate)) +
+        (g.dueToday ? " <span class='hw2-today'>今日まで</span>" : "") + "</p>";
+      g.assignments.forEach(function (a) { html += hw2GroupHtml(a); });
+    }
+    html += "</div>";
+  });
+  return html;
+}
+function questStepsHtml(board) {
+  var cand = board.assignments.filter(function (a) {
+    return a.subject === "理科" && hwStepItems(a).length > 0 && a.lessonDate >= HW_TODAY;
+  });
+  if (cand.length === 0) return "";
+  var a = cand[0];
+  var steps = hwStepItems(a);
+  var doneCount = steps.filter(function (i) { return i.done; }).length;
+  var suggested = null;
+  steps.forEach(function (i) { if (!suggested && !i.done) suggested = i; });
+  var allDone = doneCount === steps.length;
+  var html = "<p class='hw2-quest-title'>🔬 理科デイリーステップ（毎日の勉強）</p><div class='hw2-quest-box'>";
+  html += "<p class='hw2-steps-title'>🔬 理科デイリーステップ 1〜" + steps.length +
+    "<span class='hw2-steps-date'>" + hwFormatDate(a.lessonDate) + "の授業の分" +
+    (a.dueDate < HW_TODAY && !allDone ? " ・ ⏰ 期限がすぎてるよ" : "") + "</span></p>";
+  html += "<div class='hw2-steps-head'><span class='hw2-dots'>" +
+    steps.map(function (i) { return "<span class='" + (i.done ? "on" : "off") + "'>●</span>"; }).join("") +
+    "</span><span class='hw2-steps-count'>" + doneCount + "／" + steps.length + "個終わった</span>" +
+    (allDone ? "<span class='hw2-badge done'>🎉 全部できた！</span>" : "") + "</div>";
+  html += hw2DsPaceLineHtml(a.lessonDate, doneCount, steps.length);
+  html += "<div class='hw2-steps-grid'>";
+  steps.forEach(function (item) {
+    var reason = hwPhotoReason(item);
+    var isSug = suggested && suggested.itemId === item.itemId && !item.done;
+    html += "<div class='hw2-step-cell'><button type='button' class='hw2-step" + (item.done ? " done" : "") +
+      (isSug ? " suggested" : "") + "' data-hw2-step data-lesson='" + escHtml(a.lessonDate) + "' data-item='" + item.itemId +
+      "' data-done='" + (item.done ? "1" : "") + "'>" + escHtml(item.name) + (item.done ? " ✓" : "") +
+      (isSug ? "<span class='hw2-step-sug'>今日のおすすめ</span>" : "") +
+      (reason ? "<span class='hw2-step-reason'>⚠️ " + escHtml(reason) + "</span>" : "") + "</button>" +
+      hw2CameraButtonHtml(hwPhotoUnitKey(a.lessonDate, item.itemId),
+        "理科 " + item.name + "（" + hwFormatDate(a.lessonDate) + "の授業に向けた分）", false) + "</div>";
+  });
+  html += "</div><p class='hw2-steps-note'>どれからやってもOK。1日に2個以上やってもいいよ。終わったステップは、右のカメラマークから写真をとってね。写真の確認が終わると、自動で「終わった」になるよ（自分でチェックを付けても終わったことにはならないよ）。写真で解いたことが分かれば、丸付けがなくても終わったことになるよ。</p></div>";
+  return html;
+}
+function questRevengeHtml() {
+  var due = reviewDueList(DB);
+  var dueItems = due.filter(function (r) { return String(r.key).indexOf("item:") === 0; }).length;
+  var dueMaterials = due.filter(function (r) { return String(r.key).indexOf("material:") === 0; }).length;
+  var graduated = (typeof SB_GRADUATED_COUNT !== "undefined" && SB_GRADUATED_COUNT != null)
+    ? SB_GRADUATED_COUNT
+    : Object.keys(DB.review || {}).filter(function (k) { return DB.review[k] && DB.review[k].graduated; }).length;
+  var queueTotal = REVIEW_SEED.filter(function (r) { var s = DB.review[r.key]; return s && !s.graduated; }).length;
+  var dueN = due.length;
+  var html = "<button type='button' class='hw2-revenge" + (dueN > 0 ? " hot" : "") + "' data-hw2-goto='revenge'>" +
+    "<span class='hw2-revenge-title'>" + (dueN > 0 ? "⚔️ ふくしゅうする" : "⚔️ ふくしゅう") + "</span>" +
+    "<span class='hw2-revenge-sub'>" +
+    (dueN > 0
+      ? "今日が期限のふくしゅう " + dueN + "問（問題 " + dueItems + "問・教材 " + dueMaterials + "問）。間隔を空けて思い出す練習だよ。🎓卒業した問題 " + graduated + "問 →"
+      : "今日のふくしゅうはないよ。🎓卒業した問題 " + graduated + "問" + (queueTotal > 0 ? "・復習キューにあと" + queueTotal + "問が待っているよ" : "") + " →") +
+    "</span></button>";
+  html += "<button type='button' class='hw2-mapbtn' data-hw2-goto='test'>🗺️ 冒険の地図とボス戦を見る</button>";
+  return html;
+}
+function renderQuestHomework() {
+  var box = document.getElementById("quest-homework-box");
+  var sbox = document.getElementById("quest-steps-box");
+  var rbox = document.getElementById("quest-revenge-box");
+  if (!box && !sbox && !rbox) return;
+  if (MODE === "parent") {
+    if (box) box.innerHTML = "";
+    if (sbox) sbox.innerHTML = "";
+    if (rbox) rbox.innerHTML = "";
+    return;
+  }
+  if (rbox) rbox.innerHTML = questRevengeHtml();
+  if (!hwBoardReady()) {
+    if (box) box.innerHTML = "<p class='hw2-quest-title'>📚 宿題</p><div class='hw2-quest-box'><p class='hw2-quest-head'>読み込み中…</p></div>";
+    if (sbox) sbox.innerHTML = "";
+    return;
+  }
+  var board = hwGetBoard();
+  var summaries = hwSummarizeBySubject(board.assignments, HW_TODAY);
+  var totalRemaining = summaries.reduce(function (n, s) { return n + s.remaining; }, 0);
+  var behind = summaries.filter(function (s) { return s.pace === "behind"; }).map(function (s) { return s.subject; });
+  var head = totalRemaining === 0
+    ? "🎉 宿題は全部終わっているよ！"
+    : "宿題があと" + totalRemaining + "件あるよ" + (behind.length > 0 ? "（" + behind.join("・") + "は遅れ気味）" : "");
+  var setsEmpty = board.sets.every(function (s) { return s.items.length === 0; });
+  var groups = hwDeadlineGroups(board.assignments, HW_TODAY);
+  var inner;
+  if (setsEmpty) inner = "<p class='hw2-quest-note'>宿題セットがまだ登録されていません。おうちの人モードの「スケジュール」タブで登録してもらおう。</p>";
+  else if (groups.length === 0) inner = "<p class='hw2-quest-note'>いま出ている宿題のグループはないよ。</p>";
+  else inner = hw2GroupsHtml(board);
+  if (box) box.innerHTML = "<p class='hw2-quest-title'>📚 宿題</p><div class='hw2-quest-box'><p class='hw2-quest-head'>" + escHtml(head) + "</p>" + inner + "</div>";
+  if (sbox) sbox.innerHTML = questStepsHtml(board);
+}
+document.addEventListener("click", function (ev) {
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  var el;
+  if ((el = t.closest("[data-hw2-goto]"))) {
+    showTab(el.getAttribute("data-hw2-goto"));
+    return;
+  }
+  if ((el = t.closest("[data-hw2-step]"))) {
+    var itemId = Number(el.getAttribute("data-item"));
+    var lesson = el.getAttribute("data-lesson");
+    var done = el.getAttribute("data-done") === "1";
+    if (typeof SB_HW_ITEMS_BY_ID === "undefined" || !SB_HW_ITEMS_BY_ID[itemId]) return;
+    if (!done) {
+      /* 完了付与は写真確認済みのときだけ（サーバー規則）。それ以外は
+         カメラからの写真が要るため、ここでは何もしない。 */
+      var board = hwGetBoard();
+      var stepItem = null;
+      board.assignments.forEach(function (a) {
+        if (a.lessonDate !== lesson) return;
+        a.items.forEach(function (i) { if (i.itemId === itemId) stepItem = i; });
+      });
+      var v = stepItem ? stepItem.photoVerdict : null;
+      if (!(v && v.status === "verified" && !v.hasMarkingErrors)) return;
+    }
+    sbQueueOp({ action: "set_homework_check", lesson_date: lesson, item_id: itemId, done: !done });
+    var cRows = (typeof SB_HW_CHECKS !== "undefined" && SB_HW_CHECKS) ? SB_HW_CHECKS : null;
+    if (cRows) {
+      var fr = null;
+      cRows.forEach(function (c) { if (String(c.lesson_date) === lesson && Number(c.item_id) === itemId) fr = c; });
+      if (fr) fr.done = !done; else cRows.push({ lesson_date: lesson, item_id: itemId, done: !done });
+    }
+    sbFlushQueue();
+    renderApp();
+    return;
+  }
+});
 
 function renderHomework() { renderHomeworkBoard(); }
 
