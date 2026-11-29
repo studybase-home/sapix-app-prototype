@@ -66,6 +66,14 @@
   .login-id-input {
     letter-spacing: .05em !important; font-size: 16px !important; text-align: left !important;
   }
+  .login-id-area { display: none; }
+  .login-id-area.open { display: block; }
+  .login-id-toggle {
+    display: block; width: 100%; border: 2px solid #d9c39a; background: #fff8e6;
+    color: #7a4a21; border-radius: 12px; padding: 9px 12px; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: bold; margin-top: 4px;
+  }
+  .login-id-saved-note { font-size: 13px; color: #9a7b5f; text-align: center; margin: 8px 0 0; }
   .field-label { font-size: 13px; color: #9a7b5f; margin: 10px 0 4px; }
   .lock-msg {
     display: none; background: #fdecea; border: 2px solid #e58f8f; color: #a33;
@@ -407,9 +415,13 @@
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
-      <div class="field-label">ログインID（家の人だけの合言葉）</div>
-      <input type="text" id="login-id-input" class="login-id-input" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ログインID">
-      <p class="hint">試作用のログインID：izumi-kotaro-7f3k9x2</p>
+      <button type="button" class="login-id-toggle" id="login-id-toggle" aria-expanded="true" aria-controls="login-id-area">ログインIDを かくす</button>
+      <p class="login-id-saved-note" id="login-id-saved-note" style="display:none">ログインIDは この機械に おぼえさせてあるよ</p>
+      <div class="login-id-area open" id="login-id-area">
+        <div class="field-label">ログインID（家の人だけの合言葉）</div>
+        <input type="text" id="login-id-input" class="login-id-input" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ログインID">
+        <p class="hint">試作用のログインID：izumi-kotaro-7f3k9x2</p>
+      </div>
     </div>
 
     <button class="mode-btn mode-kid" id="btn-mode-kid">
@@ -807,7 +819,9 @@ function showScreen(id) {
 
 /* ===== ログイン =====
    設計: ログインID（長く複雑な文字列）自体が実質の秘密。
-   IDはブラウザに記憶し、2回目以降は入力済みで出す。
+   IDはブラウザに記憶し、記憶済みのときはID欄を折りたたんで見せない
+   （普段はパスワードだけを打つ）。初回だけID欄を開いて出す。
+   IDの確認・変更はトグルで開いて行い、変更は端末内に記憶される。
    実際に打つパスワードは短いもの（虎太郎=4桁PIN、おうちの人=短いパスワード）。
    5回続けて失敗したら30秒ロックする（試行回数制限）。 */
 var LOGIN_ID = "izumi-kotaro-7f3k9x2";
@@ -818,10 +832,59 @@ var LOCK_KEY = "sapixProtoLoginLockV1";
 var MAX_FAILS = 5;
 var LOCK_SECONDS = 30;
 
-(function initLoginId() {
+/* ログインIDの端末内記憶（Supabaseへは送らない・書かない）。
+   記憶済みのIDがあるときはID欄を折りたたみ、普段はパスワードだけを打つ。
+   記憶が無い初回だけID欄を開いて表示し、入力を求める。
+   IDの確認・変更はトグルで開いて行い、変更は端末内に記憶される。
+   おうちの人モードは固定IDで認証するため、この記憶とは別に扱う。 */
+function savedLoginId() {
   var saved = null;
   try { saved = localStorage.getItem(ID_KEY); } catch (e) { saved = null; }
-  document.getElementById("login-id-input").value = saved || LOGIN_ID;
+  saved = saved ? String(saved).trim() : "";
+  return saved || null;
+}
+function rememberLoginId(id) {
+  var v = id ? String(id).trim() : "";
+  if (!v) return;
+  try { localStorage.setItem(ID_KEY, v); } catch (e) { /* 記憶できなくてもログインは通す */ }
+}
+function currentKidLoginId() {
+  var el = document.getElementById("login-id-input");
+  var v = el && el.value ? String(el.value).trim() : "";
+  return v || savedLoginId() || LOGIN_ID;
+}
+function setLoginIdOpen(open) {
+  var area = document.getElementById("login-id-area");
+  var toggle = document.getElementById("login-id-toggle");
+  var note = document.getElementById("login-id-saved-note");
+  if (area) area.classList.toggle("open", !!open);
+  if (toggle) {
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "ログインIDを かくす" : "ログインIDを みる・かえる";
+  }
+  if (note) note.style.display = open ? "none" : "";
+}
+function isLoginIdOpen() {
+  var area = document.getElementById("login-id-area");
+  return !!(area && area.classList.contains("open"));
+}
+(function initLoginId() {
+  var saved = savedLoginId();
+  var input = document.getElementById("login-id-input");
+  if (input) {
+    input.value = saved || LOGIN_ID;
+    input.addEventListener("change", function () { rememberLoginId(input.value); });
+  }
+  setLoginIdOpen(!saved);
+  var toggle = document.getElementById("login-id-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var open = !isLoginIdOpen();
+      if (!open && input) rememberLoginId(input.value);
+      setLoginIdOpen(open);
+      if (open && input) input.focus();
+    });
+  }
 })();
 
 function loginLockState() {
@@ -853,8 +916,10 @@ function refreshLockMessages() {
 setInterval(refreshLockMessages, 500);
 refreshLockMessages();
 
-function loginSuccess(errorId) {
-  try { localStorage.setItem(ID_KEY, LOGIN_ID); } catch (e) { /* 記憶できなくてもログインは通す */ }
+function loginSuccess(errorId, mode, loginId) {
+  /* 虎太郎モードのときだけ、使ったログインIDを端末内に記憶する。
+     おうちの人モードの固定IDは記憶しない（虎太郎のIDと競合させない）。 */
+  if (mode !== "parent") rememberLoginId(loginId || currentKidLoginId());
   saveLoginLockState({});
   document.getElementById(errorId).classList.remove("show");
   refreshLockMessages();
@@ -870,11 +935,12 @@ function loginFailure(errorId) {
   document.getElementById(errorId).classList.add("show");
   refreshLockMessages();
 }
-function tryLogin(secretOk, errorId) {
+function tryLogin(secretOk, errorId, mode) {
   if (refreshLockMessages() > 0) return false;
-  var idOk = document.getElementById("login-id-input").value.trim() === LOGIN_ID;
+  /* 端末内チェック（接続無効時）でも、おうちの人モードはID欄に依存しない */
+  var idOk = mode === "parent" ? true : currentKidLoginId() === LOGIN_ID;
   if (idOk && secretOk) {
-    loginSuccess(errorId);
+    loginSuccess(errorId, mode);
     return true;
   }
   loginFailure(errorId);
@@ -887,7 +953,7 @@ function tryLogin(secretOk, errorId) {
 function attemptLogin(mode, secret, errorId) {
   if (sbEnabled()) { sbAttemptLogin(mode, secret, errorId); return; }
   var ok = mode === "kid" ? secret === KID_PIN : secret === PARENT_PW;
-  if (tryLogin(ok, errorId)) enterApp(mode);
+  if (tryLogin(ok, errorId, mode)) enterApp(mode);
 }
 
 document.getElementById("btn-mode-kid").addEventListener("click", function () {
@@ -970,18 +1036,19 @@ function sbAttemptLogin(mode, secret, errorId) {
   var client = sbInit();
   if (!client) { /* クライアントを作れなければ端末内チェックへ落とす */
     var okLocal = mode === "kid" ? secret === KID_PIN : secret === PARENT_PW;
-    if (tryLogin(okLocal, errorId)) enterApp(mode);
+    if (tryLogin(okLocal, errorId, mode)) enterApp(mode);
     return;
   }
   /* おうちの人モードはログインID入力欄（虎太郎用）を使わず固定IDにする。
+     虎太郎モードは、折りたたまれていても入力欄（＝記憶済みID）の値を使う。
      Auth のパスワードは、入力された PIN/パスワードに固定サフィックス
      「##sapix」を付けた形で登録されている（Supabase の最小文字数対策）。 */
   var loginId = mode === "parent"
     ? "izumi-parent-5w8r3n6"
-    : document.getElementById("login-id-input").value.trim();
+    : currentKidLoginId();
   client.auth.signInWithPassword({ email: sbEmailFor(loginId), password: secret + "##sapix" }).then(function (res) {
     if (res && !res.error && res.data && res.data.user) {
-      loginSuccess(errorId);
+      loginSuccess(errorId, mode, loginId);
       enterApp(mode);
       sbLoadRemoteData();
       sbFlushQueue();
