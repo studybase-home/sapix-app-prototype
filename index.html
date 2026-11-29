@@ -921,7 +921,8 @@ document.querySelectorAll("[data-logout]").forEach(function (b) {
    セッションはブラウザに保持される（次回は sbRestoreSession で自動で入る）。
    ログイン後は tests / scores / items を読み取り、データがあれば
    スナップショットより優先する（フェーズ3のデータ移行までの併用）。
-   書き込み（RPC apply_client_op 等の接続）は次の作業単位で行う。 */
+   書き込みは RPC 経由（apply_client_op への後送キュー、submit_read_quiz、
+   exchange_coin_item）。詳しくは「Supabase書き込みレイヤー」の節。 */
 var SUPABASE_URL = "https://ojuhkndnxwwjwlkxzirb.supabase.co";
 var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qdWhrbmRueHd3andsa3h6aXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTk1MjksImV4cCI6MjExMTQ5NTUyOX0.0v-mhnYZpIzwsoSvSRwCKmVtnv9AqEJO3W_IZLIKxIc"; /* anon public key（公開キー。保護はRLS前提） */
 var sbClient = null;
@@ -965,6 +966,7 @@ function sbAttemptLogin(mode, secret, errorId) {
       loginSuccess(errorId);
       enterApp(mode);
       sbLoadRemoteData();
+      sbFlushQueue();
     } else {
       loginFailure(errorId);
     }
@@ -983,9 +985,11 @@ function sbRestoreSession() {
       var role = pr && pr.data ? pr.data.role : null;
       enterApp(role === "parent" ? "parent" : "kid");
       sbLoadRemoteData();
+      sbFlushQueue();
     }, function () {
       enterApp("kid");
       sbLoadRemoteData();
+      sbFlushQueue();
     });
   }, function () { /* セッションが無ければログイン画面のまま */ });
 }
@@ -1039,6 +1043,204 @@ function sbMapScores(tests, scores) {
       range: t.range_text || "", scores: byTest[t.id] || [], short: sbShortName(t.name)
     };
   });
+}
+
+/* ===== Supabase書き込みレイヤー（フェーズ2第5弾） =====
+   記録系の書き込みは、接続が有効なとき RPC apply_client_op 経由にする。
+   端末内DBへの即時反映（従来動作）はそのままで、サーバー反映は
+   後送キュー（localStorage の sapixStandaloneQueueV1）へ積み、
+   ログイン成功・オンライン復帰・記録直後に client_seq 順へ送る。
+   op_id は再送でも同じものを使い、RPC側の冪等（applied_client_ops）で
+   二重適用を防ぐ。送信に失敗したら原則として先頭で止めてキューに残す
+   （形が明らかに不正な検証エラーだけ dead へ隔離し、後続を止めない）。
+   設計書第5章の本番形は IndexedDB だが、試作版の端末内DBが localStorage
+   基盤のため、キューも localStorage でそろえる（移行時の判断として記録）。 */
+var SB_QUEUE_KEY = "sapixStandaloneQueueV1";
+var sbQueueState = null;
+var sbFlushing = false;
+
+function sbQueueLoad() {
+  if (sbQueueState) return sbQueueState;
+  try { sbQueueState = JSON.parse(localStorage.getItem(SB_QUEUE_KEY) || "null"); } catch (e) { sbQueueState = null; }
+  if (!sbQueueState || !(sbQueueState.ops instanceof Array)) {
+    sbQueueState = { seq: 0, ops: [], dead: [] };
+  }
+  if (!(sbQueueState.dead instanceof Array)) sbQueueState.dead = [];
+  return sbQueueState;
+}
+function sbQueueSave() {
+  try { localStorage.setItem(SB_QUEUE_KEY, JSON.stringify(sbQueueState)); } catch (e) { /* 保存できなくても動作は続ける */ }
+}
+function sbNewOpId() {
+  var st = sbQueueLoad();
+  if (typeof window !== "undefined" && window.crypto && typeof window.crypto.randomUUID === "function") {
+    try { return window.crypto.randomUUID(); } catch (e) { /* 下の代替へ */ }
+  }
+  return "op-" + Date.now() + "-" + (st.seq + 1) + "-" + Math.floor(Math.random() * 1000000000);
+}
+function sbPendingCount() { return sbQueueLoad().ops.length; }
+
+/* op をキューへ積み、送信を試みる。接続が無効なときは何もしない。 */
+function sbQueueOp(action, payload) {
+  if (!sbEnabled()) return null;
+  var st = sbQueueLoad();
+  var op = {
+    op_id: sbNewOpId(), action: action, payload: payload,
+    client_seq: ++st.seq, queued_at: new Date().toISOString(), retry_count: 0
+  };
+  st.ops.push(op);
+  sbQueueSave();
+  sbFlushQueue();
+  return op;
+}
+
+/* 形が明らかに不正な検証エラー（サーバーのデータ状態に依らず直らないもの）か。
+   これだけは dead へ隔離し、それ以外（通信・権限・未移行データ等）は
+   先頭で止めてキューに残す。 */
+function sbIsPermanentOpError(message) {
+  return /未知の action|の形が不正です|status が不正です|problem_no は|payload は JSON|answers は JSON/.test(String(message || ""));
+}
+
+function sbFlushQueue() {
+  if (!sbEnabled() || sbFlushing) return Promise.resolve(false);
+  var client = sbInit();
+  if (!client) return Promise.resolve(false);
+  var st = sbQueueLoad();
+  if (st.ops.length === 0) return Promise.resolve(true);
+  sbFlushing = true;
+  function step() {
+    if (st.ops.length === 0) { sbFlushing = false; sbQueueSave(); return true; }
+    var op = st.ops[0];
+    return client.rpc("apply_client_op", {
+      p_op_id: op.op_id, p_action: op.action, p_payload: op.payload
+    }).then(function (res) {
+      if (res && !res.error) {
+        st.ops.shift();
+        sbQueueSave();
+        return step();
+      }
+      var msg = res && res.error ? (res.error.message || "") : "unknown error";
+      op.retry_count = (op.retry_count || 0) + 1;
+      if (sbIsPermanentOpError(msg)) {
+        st.ops.shift();
+        op.dead_reason = msg;
+        st.dead.push(op);
+        sbQueueSave();
+        return step();
+      }
+      sbQueueSave();
+      sbFlushing = false;
+      return false;
+    }, function () {
+      op.retry_count = (op.retry_count || 0) + 1;
+      sbQueueSave();
+      sbFlushing = false;
+      return false;
+    });
+  }
+  return step();
+}
+
+/* 記録1件（端末内DBの attempts の要素）をサーバー反映用 op へ変換する。
+   recordAttempt から呼ばれる。接続が無効なときは何もしない。
+   ふくしゅうは、item: / material: の両キーを problem_key として使えるため
+   練習記録とふくしゅう結果の両方を送る（RPC側で二重送信が安全な設計）。
+   label: キーはサーバー側の problem_key（item:/material:）へ解決できないため送らない。 */
+function sbSyncAttempt(a) {
+  if (!sbEnabled() || !a) return;
+  var date = a.date;
+  var m;
+  if (a.kind === "kiso") {
+    var n = parseInt(String(a.k).split(":")[1], 10);
+    if (!(n >= 1 && n <= 10)) return;
+    sbQueueOp("set_kiso_record", {
+      record_date: date, problem_no: n, status: a.status,
+      critical: !!(typeof DB !== "undefined" && DB.kisoCritical && DB.kisoCritical[date + ":" + n])
+    });
+  } else if (a.kind === "item") {
+    m = String(a.k).match(/^item:(\d+)$/);
+    if (m) sbQueueOp("record_item_attempt", { item_id: +m[1], status: a.status, attempted_on: date });
+  } else if (a.kind === "review") {
+    if ((m = String(a.k).match(/^item:(\d+)$/))) {
+      sbQueueOp("record_item_attempt", { item_id: +m[1], status: a.status, attempted_on: date });
+      sbQueueOp("record_review_result", { problem_key: a.k, status: a.status, date: date });
+    } else if ((m = String(a.k).match(/^material:(\d+):(\d+)$/))) {
+      sbQueueOp("set_material_record", { material_id: +m[1], problem_no: +m[2], status: a.status, recorded_on: date });
+      sbQueueOp("record_review_result", { problem_key: a.k, status: a.status, date: date });
+    }
+  } else if (a.kind === "material") {
+    if ((m = String(a.k).match(/^material:(\d+):(\d+)$/))) {
+      sbQueueOp("set_material_record", { material_id: +m[1], problem_no: +m[2], status: a.status, recorded_on: date });
+    }
+  }
+}
+
+/* 基礎トレの★（致命的）の切り替えをサーバーへも送る（今日の記録がある場合だけ） */
+function sbKisoCriticalChanged(num) {
+  if (!sbEnabled() || typeof DB === "undefined") return;
+  var st = kisoStatusToday(DB, num);
+  if (!st) return;
+  sbQueueOp("set_kiso_record", {
+    record_date: todayStr(), problem_no: num, status: st,
+    critical: !!DB.kisoCritical[todayStr() + ":" + num]
+  });
+}
+
+/* 教材の○×（set_material_record）と宿題チェック（set_homework_check）の
+   送信用ヘルパー。試作版には教材の○×記録UIと、項目IDを持つ宿題チェックの
+   操作UIがまだ無いため、呼び出しは項目IDが揃う次段階で行う。
+   ここではキューの基盤として用意する。 */
+function sbQueueMaterialRecord(materialId, problemNo, status, recordedOn, critical, mistakeType) {
+  var payload = { material_id: materialId, problem_no: problemNo, status: status, recorded_on: recordedOn || todayStr() };
+  if (critical !== undefined && critical !== null) payload.critical = !!critical;
+  if (mistakeType) payload.mistake_type = mistakeType;
+  return sbQueueOp("set_material_record", payload);
+}
+function sbQueueHomeworkCheck(lessonDate, itemId, done) {
+  return sbQueueOp("set_homework_check", { lesson_date: lessonDate, item_id: itemId, done: !!done });
+}
+function sbQueueDeclareUnit(unitKey, unitLabel) {
+  var payload = { unit_key: unitKey };
+  if (unitLabel) payload.unit_label = unitLabel;
+  return sbQueueOp("declare_unit", payload);
+}
+
+/* サーバー側の「テキストを読む」クイズを取得する（正解の列は取得しない。
+   採点は RPC submit_read_quiz が行う）。取れなければ null。 */
+function sbFetchReadQuiz(subject, weekLabel) {
+  var client = sbInit();
+  if (!client) return Promise.resolve(null);
+  return client.from("read_quizzes")
+    .select("id,subject,week_label,title")
+    .eq("subject", subject).eq("week_label", weekLabel).maybeSingle()
+    .then(function (res) {
+      if (!res || res.error || !res.data) return null;
+      var quizRow = res.data;
+      return client.from("read_quiz_questions")
+        .select("id,prompt,choices,sort_order")
+        .eq("quiz_id", quizRow.id)
+        .order("sort_order", { ascending: true })
+        .then(function (qres) {
+          if (!qres || qres.error || !qres.data || qres.data.length === 0) return null;
+          return { quizId: quizRow.id, weekLabel: quizRow.week_label, title: quizRow.title || "", questions: qres.data };
+        });
+    }, function () { return null; });
+}
+function sbSubmitReadQuiz(unitKey, subject, weekLabel, answers) {
+  var client = sbInit();
+  if (!client) return Promise.resolve({ data: null, error: { message: "Supabaseへ接続できません" } });
+  return client.rpc("submit_read_quiz", {
+    p_unit_key: unitKey, p_subject: subject, p_week_label: weekLabel, p_answers: answers
+  });
+}
+function sbExchangeCoinItem(itemKey) {
+  var client = sbInit();
+  if (!client) return Promise.resolve({ data: null, error: { message: "Supabaseへ接続できません" } });
+  return client.rpc("exchange_coin_item", { p_item_key: itemKey });
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("online", function () { sbFlushQueue(); });
 }
 
 /* ===== 日付ユーティリティ ===== */
@@ -1280,8 +1482,11 @@ function nextPointsFor(db, k, status) {
 }
 function recordAttempt(db, k, kind, status) {
   var pts = kind === "kiso" ? (status === "correct" ? 2 : 1) : nextPointsFor(db, k, status);
-  db.attempts.push({ k: k, kind: kind, date: todayStr(), status: status, seq: db.seq++ });
+  var att = { k: k, kind: kind, date: todayStr(), status: status, seq: db.seq++ };
+  db.attempts.push(att);
   saveDb(db);
+  /* Supabase接続時はサーバー反映もキューへ積む（端末内記録は従来どおり） */
+  sbSyncAttempt(att);
   return pts;
 }
 function kisoDoneToday(db) {
@@ -1636,6 +1841,7 @@ function renderKisoGrid() {
           var key = todayStr() + ":" + num;
           DB.kisoCritical[key] = !DB.kisoCritical[key];
           saveDb(DB);
+          sbKisoCriticalChanged(num);
           renderApp();
         }, 600);
       });
@@ -2244,6 +2450,15 @@ function renderShop(state) {
     });
   });
   box.innerHTML = html;
+  function applyLocalExchange(it, key) {
+    var before = shopUnlockedSeries();
+    DB.coins.ledger.push({ date: todayStr(), kind: "shop", amount: -it.price, note: it.name + "と交換" });
+    DB.shop.owned.push(key);
+    saveDb(DB);
+    var after = shopUnlockedSeries();
+    renderApp();
+    if (after > before) alert("🎉 シリーズ" + after + "が開いたよ！新しい飾りが増えたよ。");
+  }
   box.querySelectorAll("[data-exchange]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-exchange");
@@ -2251,13 +2466,25 @@ function renderShop(state) {
       SHOP_ITEMS.forEach(function (x) { if (x.key === key) it = x; });
       if (!it || MODE !== "kid") return;
       if (coinBalance(DB) < it.price) return;
-      var before = shopUnlockedSeries();
-      DB.coins.ledger.push({ date: todayStr(), kind: "shop", amount: -it.price, note: it.name + "と交換" });
-      DB.shop.owned.push(key);
-      saveDb(DB);
-      var after = shopUnlockedSeries();
-      renderApp();
-      if (after > before) alert("🎉 シリーズ" + after + "が開いたよ！新しい飾りが増えたよ。");
+      if (sbEnabled()) {
+        /* 接続時は RPC exchange_coin_item で交換する（現行仕様どおりオンライン必須）。
+           成功したら端末内の残高・所持も従来どおり更新する。
+           失敗したら理由を表示し、端末内の残高・所持は変えない。 */
+        btn.disabled = true;
+        sbExchangeCoinItem(key).then(function (res) {
+          btn.disabled = false;
+          if (res && res.error) {
+            alert("交換できませんでした：" + (res.error.message || "不明なエラー"));
+            return;
+          }
+          applyLocalExchange(it, key);
+        }, function (err) {
+          btn.disabled = false;
+          alert("交換できませんでした：" + (err && err.message ? err.message : "通信エラー"));
+        });
+        return;
+      }
+      applyLocalExchange(it, key);
     });
   });
   box.querySelectorAll("[data-equip]").forEach(function (btn) {
@@ -2772,6 +2999,23 @@ function startReadQuiz(subject) {
     if (q.subject === subject && (q.week === "440-30" || q.week === "430-30")) quiz = q;
   });
   if (!quiz) return;
+  /* Supabase接続時（虎太郎モード）は、サーバー側クイズの取得と
+     RPC submit_read_quiz での採点を試みる。サーバーにクイズが無い・
+     取得できない場合は、従来のローカル方式にそのまま切り替える。 */
+  if (MODE === "kid" && sbEnabled()) {
+    var card = document.getElementById("read-quiz-card");
+    card.style.display = "block";
+    document.getElementById("read-quiz-area").innerHTML = "<p style='font-size:15px;'>クイズを よみこみ中…</p>";
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    sbFetchReadQuiz(subject, quiz.week).then(function (remote) {
+      if (remote && remote.questions.length > 0) startReadQuizRpc(subject, quiz, remote);
+      else startReadQuizLocal(subject, quiz);
+    }, function () { startReadQuizLocal(subject, quiz); });
+    return;
+  }
+  startReadQuizLocal(subject, quiz);
+}
+function startReadQuizLocal(subject, quiz) {
   readQuizState = { quiz: quiz, idx: 0 };
   document.getElementById("read-quiz-card").style.display = "block";
   renderReadQuiz();
@@ -2818,6 +3062,104 @@ function renderReadQuiz() {
       }
     });
   });
+}
+
+/* ===== 「テキストを読む」クイズ（RPC採点方式） =====
+   接続時はサーバー側のクイズ（正解の列は取得しない）で出題し、
+   全問に答えてから RPC submit_read_quiz で一括採点する。
+   単位キー（unit_key）の項目IDは、試作版では宿題項目IDが無いため
+   proto-<教科> で代用する（本番では homework_items の ID を使う）。 */
+function startReadQuizRpc(subject, localQuiz, remote) {
+  var lessonDate = null;
+  HOMEWORK_GROUPS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      if (it.subject === subject && it.name === "テキストを読む") lessonDate = g.lessonDate;
+    });
+  });
+  var unitKey = "read:" + (lessonDate || todayStr()) + ":proto-" + subject;
+  /* 先に「読んだ」宣言（declare_unit）を送る（採点の前提） */
+  sbQueueDeclareUnit(unitKey, subject + " テキストを読む");
+  sbFlushQueue();
+  readQuizState = {
+    quiz: localQuiz, idx: 0,
+    rpc: {
+      unitKey: unitKey, subject: subject, weekLabel: remote.weekLabel,
+      title: remote.title, questions: remote.questions, answers: []
+    }
+  };
+  document.getElementById("read-quiz-card").style.display = "block";
+  renderReadQuizRpc();
+  document.getElementById("read-quiz-card").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function renderReadQuizRpc() {
+  var area = document.getElementById("read-quiz-area");
+  if (!readQuizState || !readQuizState.rpc) { area.innerHTML = ""; return; }
+  var rpc = readQuizState.rpc;
+  var q = rpc.questions[readQuizState.idx];
+  var title = rpc.subject + "「テキストを読む」" + (rpc.title ? "：" + rpc.title : "") + "（" + rpc.weekLabel + "）";
+  area.innerHTML = "<div class='q-progress'>" + escHtml(title) + "　" + (readQuizState.idx + 1) + "／" + rpc.questions.length + "問</div>" +
+    "<div class='q-prompt' style='font-size:19px;'>" + escHtml(q.prompt) + "</div>" +
+    "<div id='rq-choices'>" + (q.choices || []).map(function (c, i) {
+      return "<button class='go-btn rq-choice' data-choice='" + i + "'>" + escHtml(c) + "</button>";
+    }).join("") + "</div><div class='q-feedback' id='rq-feedback'></div>";
+  area.querySelectorAll(".rq-choice").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rpc.answers.push({ questionId: q.id, choice: (q.choices || [])[+btn.getAttribute("data-choice")] });
+      if (readQuizState.idx + 1 >= rpc.questions.length) {
+        submitReadQuizRpc(rpc);
+      } else {
+        readQuizState.idx++;
+        renderReadQuizRpc();
+      }
+    });
+  });
+}
+function submitReadQuizRpc(rpc) {
+  var area = document.getElementById("read-quiz-area");
+  area.innerHTML = "<p style='font-size:16px; text-align:center;'>答え合わせ中…</p>";
+  /* 宣言（declare_unit）が先に届いている必要があるため、送信待ちを流してから採点する */
+  sbFlushQueue().then(function () {
+    return sbSubmitReadQuiz(rpc.unitKey, rpc.subject, rpc.weekLabel, rpc.answers);
+  }).then(function (res) {
+    if (res && res.error && /読んだ/.test(res.error.message || "")) {
+      /* 宣言が届いていなかった場合は、宣言を送り直して1回だけ再試行する */
+      sbQueueDeclareUnit(rpc.unitKey, rpc.subject + " テキストを読む");
+      return sbFlushQueue().then(function () {
+        return sbSubmitReadQuiz(rpc.unitKey, rpc.subject, rpc.weekLabel, rpc.answers);
+      }).then(function (res2) { finishReadQuizRpc(res2, rpc); }, function () { failReadQuizRpc("通信エラー"); });
+    }
+    finishReadQuizRpc(res, rpc);
+  }, function () { failReadQuizRpc("通信エラー"); });
+}
+function finishReadQuizRpc(res, rpc) {
+  var area = document.getElementById("read-quiz-area");
+  if (res && res.error) { failReadQuizRpc(res.error.message || "不明なエラー"); return; }
+  var data = (res && res.data) || {};
+  if (data.passed) {
+    DB.readQuizDone[rpc.subject] = true;
+    saveDb(DB);
+    area.innerHTML = "<p style='font-size:17px; text-align:center;'>🎉 全問正解！「テキストを読む」は完了です。</p>";
+    readQuizState = null;
+    renderApp();
+  } else {
+    var marks = {};
+    (data.results || []).forEach(function (r) { marks[r.questionId] = r.correct; });
+    var html = "<p style='font-size:16px;'>答え合わせの結果：" + (data.correctCount || 0) + "／" + (data.total || rpc.questions.length) + "問 正解</p>";
+    rpc.questions.forEach(function (q, i) {
+      html += "<div class='log-row'>問" + (i + 1) + "：" + (marks[q.id] ? "○" : "×") + "</div>";
+    });
+    html += "<p style='font-size:15px;'>もう一回テキストを読んでから、挑戦してね。</p>";
+    area.innerHTML = html;
+    readQuizState = null;
+    setTimeout(function () {
+      document.getElementById("read-quiz-card").style.display = "none";
+    }, 5000);
+  }
+}
+function failReadQuizRpc(msg) {
+  var area = document.getElementById("read-quiz-area");
+  area.innerHTML = "<p style='font-size:15px;'>答え合わせができませんでした（" + escHtml(msg) + "）。オンラインに戻ってから、もう一度挑戦してね。</p>";
+  readQuizState = null;
 }
 
 /* ===== 確認の結果パネル（上書き版: 丸付けを行う導線つき） ===== */
