@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SAPIX対策アプリ（試作版）</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -852,16 +853,13 @@ function refreshLockMessages() {
 setInterval(refreshLockMessages, 500);
 refreshLockMessages();
 
-function tryLogin(secretOk, errorId) {
-  if (refreshLockMessages() > 0) return false;
-  var idOk = document.getElementById("login-id-input").value.trim() === LOGIN_ID;
-  if (idOk && secretOk) {
-    try { localStorage.setItem(ID_KEY, LOGIN_ID); } catch (e) { /* 記憶できなくてもログインは通す */ }
-    saveLoginLockState({});
-    document.getElementById(errorId).classList.remove("show");
-    refreshLockMessages();
-    return true;
-  }
+function loginSuccess(errorId) {
+  try { localStorage.setItem(ID_KEY, LOGIN_ID); } catch (e) { /* 記憶できなくてもログインは通す */ }
+  saveLoginLockState({});
+  document.getElementById(errorId).classList.remove("show");
+  refreshLockMessages();
+}
+function loginFailure(errorId) {
   var st = loginLockState();
   st.fails = (st.fails || 0) + 1;
   if (st.fails >= MAX_FAILS) {
@@ -871,7 +869,25 @@ function tryLogin(secretOk, errorId) {
   saveLoginLockState(st);
   document.getElementById(errorId).classList.add("show");
   refreshLockMessages();
+}
+function tryLogin(secretOk, errorId) {
+  if (refreshLockMessages() > 0) return false;
+  var idOk = document.getElementById("login-id-input").value.trim() === LOGIN_ID;
+  if (idOk && secretOk) {
+    loginSuccess(errorId);
+    return true;
+  }
+  loginFailure(errorId);
   return false;
+}
+
+/* ログインの入口。Supabase接続が有効なときは Supabase Auth で認証し、
+   無効なとき（anon key未設定）は従来の端末内チェックで認証する。
+   画面の見た目と失敗時のロック（5回失敗で30秒）はどちらの経路でも同じ。 */
+function attemptLogin(mode, secret, errorId) {
+  if (sbEnabled()) { sbAttemptLogin(mode, secret, errorId); return; }
+  var ok = mode === "kid" ? secret === KID_PIN : secret === PARENT_PW;
+  if (tryLogin(ok, errorId)) enterApp(mode);
 }
 
 document.getElementById("btn-mode-kid").addEventListener("click", function () {
@@ -884,15 +900,141 @@ document.getElementById("btn-mode-parent").addEventListener("click", function ()
 });
 document.getElementById("btn-login-kid").addEventListener("click", function () {
   var v = document.getElementById("pin-input").value.trim();
-  if (tryLogin(v === KID_PIN, "error-kid")) enterApp("kid");
+  attemptLogin("kid", v, "error-kid");
 });
 document.getElementById("btn-login-parent").addEventListener("click", function () {
   var v = document.getElementById("pw-input").value;
-  if (tryLogin(v === PARENT_PW, "error-parent")) enterApp("parent");
+  attemptLogin("parent", v, "error-parent");
 });
 document.querySelectorAll("[data-logout]").forEach(function (b) {
-  b.addEventListener("click", function () { showScreen("screen-login"); });
+  b.addEventListener("click", function () {
+    if (sbEnabled() && sbClient) { try { sbClient.auth.signOut(); } catch (e) { /* サインアウトできなくても画面は戻す */ } }
+    showScreen("screen-login");
+  });
 });
+
+/* ===== Supabase接続レイヤー（フェーズ2） =====
+   プロジェクト: sapix-app（参照ID ojuhkndnxwwjwlkxzirb、東京リージョン）。
+   anon key は未取得のためプレースホルダ（空文字）。キーが空の間は
+   Supabase へ一切接続せず、従来のスナップショット表示＋端末内DBで動く。
+   キーを入れたら、ログインは Supabase Auth（signInWithPassword）になり、
+   セッションはブラウザに保持される（次回は sbRestoreSession で自動で入る）。
+   ログイン後は tests / scores / items を読み取り、データがあれば
+   スナップショットより優先する（フェーズ3のデータ移行までの併用）。
+   書き込み（RPC apply_client_op 等の接続）は次の作業単位で行う。 */
+var SUPABASE_URL = "https://ojuhkndnxwwjwlkxzirb.supabase.co";
+var SUPABASE_ANON_KEY = ""; /* TODO: anon key を取得したらここへ入れる */
+var sbClient = null;
+var sbRemoteLoaded = false;
+var sbRemoteItems = null; /* items の取得結果（保持のみ。練習画面の差し替えは項目の形がそろう次段階で行う） */
+
+function sbEnabled() {
+  return !!SUPABASE_ANON_KEY &&
+    typeof window !== "undefined" && !!window.supabase &&
+    typeof window.supabase.createClient === "function";
+}
+function sbInit() {
+  if (!sbEnabled()) return null;
+  if (!sbClient) {
+    try { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+    catch (e) { sbClient = null; }
+  }
+  return sbClient;
+}
+/* ログインIDを Supabase Auth のメール形式にする（設計書第9章で未確定だった
+   子どものログイン方式は、フェーズ2接続実装でこの形に確定する）。
+   Auth 側のユーザーは、このメール＋短いパスワード（虎太郎=PIN）で作る。 */
+function sbEmailFor(loginId) { return loginId + "@sapix-app.local"; }
+
+function sbAttemptLogin(mode, secret, errorId) {
+  if (refreshLockMessages() > 0) return;
+  var client = sbInit();
+  if (!client) { /* クライアントを作れなければ端末内チェックへ落とす */
+    var okLocal = mode === "kid" ? secret === KID_PIN : secret === PARENT_PW;
+    if (tryLogin(okLocal, errorId)) enterApp(mode);
+    return;
+  }
+  var loginId = document.getElementById("login-id-input").value.trim();
+  client.auth.signInWithPassword({ email: sbEmailFor(loginId), password: secret }).then(function (res) {
+    if (res && !res.error && res.data && res.data.user) {
+      loginSuccess(errorId);
+      enterApp(mode);
+      sbLoadRemoteData();
+    } else {
+      loginFailure(errorId);
+    }
+  }, function () { loginFailure(errorId); });
+}
+
+/* 起動時に Supabase のセッションが残っていれば、そのままアプリへ入る。
+   役割（child / parent）は profiles から引く。 */
+function sbRestoreSession() {
+  var client = sbInit();
+  if (!client) return;
+  client.auth.getSession().then(function (res) {
+    var session = res && res.data ? res.data.session : null;
+    if (!session || !session.user) return;
+    client.from("profiles").select("role").eq("id", session.user.id).maybeSingle().then(function (pr) {
+      var role = pr && pr.data ? pr.data.role : null;
+      enterApp(role === "parent" ? "parent" : "kid");
+      sbLoadRemoteData();
+    }, function () {
+      enterApp("kid");
+      sbLoadRemoteData();
+    });
+  }, function () { /* セッションが無ければログイン画面のまま */ });
+}
+
+/* ログイン後の読み取り。tests / scores が取れて空でなければ SCORES_DATA を
+   差し替えて再描画する。items は取得して保持する。失敗・空のときは
+   スナップショット表示のまま（何もしない）。 */
+function sbLoadRemoteData() {
+  var client = sbInit();
+  if (!client || sbRemoteLoaded) return;
+  sbRemoteLoaded = true;
+  Promise.all([
+    client.from("tests").select("id,name,test_date,range_text,note").order("test_date", { ascending: true }),
+    client.from("scores").select("id,test_id,subject,score,max_score,average_score,deviation,note"),
+    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty").limit(2000)
+  ]).then(function (results) {
+    var testsRes = results[0], scoresRes = results[1], itemsRes = results[2];
+    if (testsRes && !testsRes.error && scoresRes && !scoresRes.error &&
+        testsRes.data && testsRes.data.length > 0) {
+      var mapped = sbMapScores(testsRes.data, scoresRes.data || []);
+      if (mapped.length > 0) { SCORES_DATA = mapped; renderApp(); }
+    }
+    if (itemsRes && !itemsRes.error && itemsRes.data && itemsRes.data.length > 0) {
+      sbRemoteItems = itemsRes.data;
+    }
+  }, function () { /* 取得に失敗したらスナップショット表示のまま */ });
+}
+function sbShortName(name) {
+  var s = String(name || "");
+  s = s.replace(/確認テスト$/, "");
+  if (s.length > 3) s = s.replace(/テスト$/, "");
+  s = s.replace(/マンスリー確認$/, "マンスリー").replace(/度マンスリー/, "月マンスリー");
+  return s || String(name || "");
+}
+function sbMapScores(tests, scores) {
+  var byTest = {};
+  scores.forEach(function (s) {
+    if (!byTest[s.test_id]) byTest[s.test_id] = [];
+    byTest[s.test_id].push({
+      subject: s.subject,
+      score: s.score == null ? null : Number(s.score),
+      max: s.max_score == null ? null : Number(s.max_score),
+      avg: s.average_score == null ? null : Number(s.average_score),
+      dev: s.deviation == null ? null : Number(s.deviation),
+      note: s.note || ""
+    });
+  });
+  return tests.map(function (t) {
+    return {
+      id: t.id, name: t.name, date: t.test_date, note: t.note || "",
+      range: t.range_text || "", scores: byTest[t.id] || [], short: sbShortName(t.name)
+    };
+  });
+}
 
 /* ===== 日付ユーティリティ ===== */
 function pad2(n) { return ("0" + n).slice(-2); }
@@ -2818,6 +2960,9 @@ document.getElementById("btn-to-photo").addEventListener("click", function () {
 document.getElementById("btn-photo-back").addEventListener("click", function () {
   showScreen("screen-app");
 });
+
+/* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
+sbRestoreSession();
 </script>
 </body>
 </html>
