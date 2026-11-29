@@ -995,7 +995,8 @@ var SUPABASE_URL = "https://ojuhkndnxwwjwlkxzirb.supabase.co";
 var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qdWhrbmRueHd3andsa3h6aXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTk1MjksImV4cCI6MjExMTQ5NTUyOX0.0v-mhnYZpIzwsoSvSRwCKmVtnv9AqEJO3W_IZLIKxIc"; /* anon public key（公開キー。保護はRLS前提） */
 var sbClient = null;
 var sbRemoteLoaded = false;
-var sbRemoteItems = null; /* items の取得結果（保持のみ。練習画面の差し替えは項目の形がそろう次段階で行う） */
+var sbRemoteItems = null; /* items の取得結果（生データ保持） */
+var sbPracticeQuestions = null; /* items を練習画面の形へ組み替えたもの（項目IDつき）。null／空のときは従来の QUESTIONS（スナップショット）を使う */
 
 /* ===== 書き込み停止スイッチ（2026-11-29 ちひろさんの決定） =====
    切り替えまでの間、試作版から Supabase への書き込みは全て止める
@@ -1089,7 +1090,7 @@ function sbLoadRemoteData() {
   Promise.all([
     client.from("tests").select("id,name,test_date,range_text,note").order("test_date", { ascending: true }),
     client.from("scores").select("id,test_id,subject,score,max_score,average_score,deviation,note"),
-    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty").limit(2000)
+    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty,sort_order").limit(2000)
   ]).then(function (results) {
     var testsRes = results[0], scoresRes = results[1], itemsRes = results[2];
     if (testsRes && !testsRes.error && scoresRes && !scoresRes.error &&
@@ -1099,8 +1100,65 @@ function sbLoadRemoteData() {
     }
     if (itemsRes && !itemsRes.error && itemsRes.data && itemsRes.data.length > 0) {
       sbRemoteItems = itemsRes.data;
+      var mappedItems = sbMapItemsToPractice(itemsRes.data);
+      if (mappedItems.length > 0) {
+        sbPracticeQuestions = mappedItems;
+        if (typeof qIndex !== "undefined" && qIndex >= sbPracticeQuestions.length) qIndex = 0;
+        var appScreen = document.getElementById("screen-app");
+        if (appScreen && appScreen.classList && appScreen.classList.contains("active")) renderApp();
+      }
     }
   }, function () { /* 取得に失敗したらスナップショット表示のまま */ });
+}
+/* items（スキーマ: id, subject, category, title, prompt, answer, explanation,
+   choices, week_label, difficulty, sort_order）を練習画面の形へ組み替える。
+   練習の対象は、スナップショットと同じ範囲（国語・言葉ナビ・42A-30）が
+   取れた場合はその範囲に絞り（実データでは P.111〜114 の56件）、
+   取れなければ取得できた全件を使う。並びは sort_order→id の順で固定する。
+   ID・prompt が無い行は差し替えに使わない（推測で補わない）。 */
+function sbMapItemsToPractice(rows) {
+  var valid = (rows || []).filter(function (r) {
+    return r && r.id != null && String(r.prompt || "").length > 0;
+  }).slice().sort(function (a, b) {
+    var sa = a.sort_order == null ? 0 : Number(a.sort_order);
+    var sb = b.sort_order == null ? 0 : Number(b.sort_order);
+    if (sa !== sb) return sa - sb;
+    return Number(a.id) - Number(b.id);
+  });
+  var scoped = valid.filter(function (r) {
+    return r.subject === "国語" && r.category === "言葉ナビ" &&
+      String(r.week_label || "").indexOf("42A-30") >= 0;
+  });
+  var use = scoped.length > 0 ? scoped : valid;
+  return use.map(function (r) {
+    var answer = String(r.answer || "");
+    var m = answer.match(/^(.+?)（(.+?)）$/);
+    return {
+      id: r.id,
+      word: m ? m[1] : answer,
+      reading: m ? m[2] : "",
+      answer: answer,
+      prompt: String(r.prompt || ""),
+      explain: String(r.explanation || ""),
+      title: String(r.title || ""),
+      subject: String(r.subject || ""),
+      category: String(r.category || ""),
+      week_label: String(r.week_label || ""),
+      choices: r.choices || null
+    };
+  });
+}
+function practiceQuestions() {
+  return (sbPracticeQuestions && sbPracticeQuestions.length > 0) ? sbPracticeQuestions : QUESTIONS;
+}
+function practiceAnswerText(q) {
+  if (q.answer) return q.answer;
+  return q.word + (q.reading ? "（" + q.reading + "）" : "");
+}
+function practiceQuestionById(id) {
+  var list = practiceQuestions();
+  for (var i = 0; i < list.length; i++) if (Number(list[i].id) === Number(id)) return list[i];
+  return questionById(id);
 }
 function sbShortName(name) {
   var s = String(name || "");
@@ -2045,8 +2103,9 @@ var reviewIndex = 0;
 var reviewAnswered = false;
 function reviewItemDef(seed) {
   if (seed.key.indexOf("item:") === 0) {
-    var q = questionById(+seed.key.slice(5));
-    return { title: "言葉ナビ 四字熟語", prompt: q.prompt, answer: q.word + "（" + q.reading + "）", explain: q.explain };
+    var q = practiceQuestionById(+seed.key.slice(5));
+    if (q) return { title: q.title || "言葉ナビ 四字熟語", prompt: q.prompt, answer: practiceAnswerText(q), explain: q.explain };
+    return { title: "言葉ナビ 四字熟語", prompt: "この問題は、まだ読み込めていません。テキストで確認してみよう。", answer: null, explain: "こたえはテキストの解答で確認してね。" };
   }
   return { title: seed.label, prompt: seed.label + "を、もう一度解いてみよう。", answer: null, explain: "こたえはテキストの解答で確認してね。" };
 }
@@ -2135,9 +2194,11 @@ function renderReview(state) {
 var qIndex = 0;
 var qAnswered = false;
 function renderQuestion() {
-  var q = QUESTIONS[qIndex];
+  var list = practiceQuestions();
+  if (qIndex >= list.length) qIndex = 0;
+  var q = list[qIndex];
   qAnswered = false;
-  document.getElementById("q-progress").textContent = (qIndex + 1) + "／" + QUESTIONS.length + "問";
+  document.getElementById("q-progress").textContent = (qIndex + 1) + "／" + list.length + "問";
   document.getElementById("session-points").textContent = "今日ためたポイント：" + todayItemPoints() + "点";
   var pts = nextPointsFor(DB, "item:" + q.id, "correct");
   var ptsEl = document.getElementById("q-points");
@@ -2161,9 +2222,9 @@ function renderQuestion() {
 }
 document.getElementById("btn-show-answer").addEventListener("click", function () {
   if (MODE !== "kid") return;
-  var q = QUESTIONS[qIndex];
+  var q = practiceQuestions()[qIndex];
   var ans = document.getElementById("q-answer");
-  ans.innerHTML = q.word + "（" + q.reading + "）" +
+  ans.innerHTML = practiceAnswerText(q) +
     "<div class='q-explain'>" + q.explain + "</div>";
   ans.classList.add("show");
   document.getElementById("btn-show-answer").style.display = "none";
@@ -2172,7 +2233,7 @@ document.getElementById("btn-show-answer").addEventListener("click", function ()
 function answerCurrent(result) {
   if (qAnswered || MODE !== "kid") return;
   qAnswered = true;
-  var q = QUESTIONS[qIndex];
+  var q = practiceQuestions()[qIndex];
   var pts = recordAttempt(DB, "item:" + q.id, "item", result);
   document.getElementById("ox-row").classList.remove("show");
   var fb = document.getElementById("q-feedback");
@@ -2183,7 +2244,7 @@ function answerCurrent(result) {
   fb.classList.add("show");
   document.getElementById("session-points").textContent = "今日ためたポイント：" + todayItemPoints() + "点";
   var nextBtn = document.getElementById("btn-next-q");
-  nextBtn.textContent = (qIndex + 1 >= QUESTIONS.length) ? "おわり ▶" : "つぎへ ▶";
+  nextBtn.textContent = (qIndex + 1 >= practiceQuestions().length) ? "おわり ▶" : "つぎへ ▶";
   nextBtn.style.display = "block";
   renderPracticeRanges();
   /* 勇者カード側の数字も追随させる */
@@ -2193,7 +2254,7 @@ function answerCurrent(result) {
 document.getElementById("btn-o").addEventListener("click", function () { answerCurrent("correct"); });
 document.getElementById("btn-x").addEventListener("click", function () { answerCurrent("wrong"); });
 document.getElementById("btn-next-q").addEventListener("click", function () {
-  if (qIndex + 1 >= QUESTIONS.length) {
+  if (qIndex + 1 >= practiceQuestions().length) {
     qIndex = 0;
     renderApp();
     showTab("today");
@@ -2205,6 +2266,35 @@ document.getElementById("btn-next-q").addEventListener("click", function () {
 function renderPracticeRanges() {
   var box = document.getElementById("practice-ranges");
   if (!box) return;
+  if (sbPracticeQuestions && sbPracticeQuestions.length > 0) {
+    /* Supabase の items で差し替え: 練習対象は項目IDつきで並べ、
+       範囲の一覧は取得できた全グループ（教科・分類・週）の件数で示す */
+    var list = sbPracticeQuestions;
+    var head = list[0];
+    var headLabel = head.category === "言葉ナビ"
+      ? "📚 言葉ナビ 四字熟語（上巻 P.111〜114）"
+      : "📚 " + head.subject + " " + head.category + (head.week_label ? "（" + head.week_label + "）" : "");
+    var rhtml = "<div class='range-row'><span>" + headLabel + "</span><span class='next-points'>全" + list.length + "問</span></div>";
+    list.forEach(function (q, i) {
+      var pts = nextPointsFor(DB, "item:" + q.id, "correct");
+      rhtml += "<div class='range-row'><span>" + (i + 1) + ". " + (q.word || q.title) + "</span>" +
+        "<span class='next-points'>つぎに解くと +" + pts + "点</span></div>";
+    });
+    if (sbRemoteItems && sbRemoteItems.length > list.length) {
+      var groups = {}, order = [];
+      sbRemoteItems.forEach(function (r) {
+        var k = (r.subject || "") + "｜" + (r.category || "") + "｜" + (r.week_label || "");
+        if (!groups[k]) { groups[k] = 0; order.push(k); }
+        groups[k]++;
+      });
+      order.forEach(function (k) {
+        var parts = k.split("｜");
+        rhtml += "<div class='range-row'><span>📖 " + parts[0] + " " + parts[1] + (parts[2] ? "（" + parts[2] + "）" : "") + "</span><span class='next-points'>全" + groups[k] + "問</span></div>";
+      });
+    }
+    box.innerHTML = rhtml;
+    return;
+  }
   var html = "<div class='range-row'><span>📚 言葉ナビ 四字熟語（上巻 P.111〜114）</span><span class='next-points'>全" + QUESTIONS.length + "問</span></div>";
   QUESTIONS.forEach(function (q, i) {
     var pts = nextPointsFor(DB, "item:" + q.id, "correct");
