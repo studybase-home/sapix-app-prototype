@@ -1087,11 +1087,14 @@ function sbRestoreSession() {
 
 /* ログイン後の読み取り。tests / scores が取れて空でなければ SCORES_DATA を
    差し替えて再描画する。items は取得して保持する。失敗・空のときは
-   スナップショット表示のまま（何もしない）。 */
+   スナップショット表示のまま（何もしない）。
+   あわせて sbLoadGameData でゲーム状態のもとになる実データ（試行履歴・
+   基礎トレ・ふくしゅう・コイン・写真判定ほか）を初期同期する。 */
 function sbLoadRemoteData() {
   var client = sbInit();
   if (!client || sbRemoteLoaded) return;
   sbRemoteLoaded = true;
+  sbLoadGameData();
   Promise.all([
     client.from("tests").select("id,name,test_date,range_text,note").order("test_date", { ascending: true }),
     client.from("scores").select("id,test_id,subject,score,max_score,average_score,deviation,note"),
@@ -1119,6 +1122,370 @@ function sbLoadRemoteData() {
       }
     }
   }, function () { /* 取得に失敗したらスナップショット表示のまま */ });
+}
+
+/* ===== ログイン時の初期同期（ゲーム状態の実データ） =====
+   ポイント・勇者の段階・コイン残高・所持アイテム・ふくしゅうキュー・
+   基礎トレ・記録・結果パネル・宿題ボードは、端末内DB（sapixStandaloneDbV2）
+   の種データ（2026-11-29朝のスナップショット）と固定スナップショット定数
+   から計算・表示していた。ここではログイン時に Supabase の実データを
+   取得して端末内DBと表示定数へ流し込み、以後はサーバーのデータで
+   計算・表示する。読み取り専用（select のみ）で、書き込みは一切しない。
+   データセットごとに独立して適用し、取得に失敗した／空だった分は
+   従来のスナップショットのままにする（画面は壊れない）。 */
+var sbGameSynced = false;
+var sbResultPanelSynced = false;
+
+/* テーブルをページングしながら全件取得する（item_attempts は7,500件超の
+   ため、PostgREST の1回上限に当たらないよう range で刻む）。
+   戻り値は { data: 行配列, error: null }、失敗時は { data: null, error }。 */
+function sbFetchTable(client, table, select, orderCols) {
+  var pageSize = 1000;
+  var all = [];
+  var from = 0;
+  function next() {
+    var q = client.from(table).select(select);
+    (orderCols || []).forEach(function (c) { q = q.order(c, { ascending: true }); });
+    return q.range(from, from + pageSize - 1).then(function (res) {
+      if (res && !res.error && res.data) {
+        all = all.concat(res.data);
+        if (res.data.length >= pageSize) { from += pageSize; return next(); }
+        return { data: all, error: null };
+      }
+      return { data: null, error: res && res.error ? res.error : { message: "fetch failed" } };
+    }, function (err) { return { data: null, error: err }; });
+  }
+  return next();
+}
+
+/* 写真の unit_label（例: 「理科 デイリーステップ4（12月3日…）」）を
+   教科と項目名へ分ける。スペースが無いラベルは項目名だけとして扱う。 */
+function sbParseUnitLabel(label) {
+  var main = String(label || "").split("（")[0];
+  var sp = main.indexOf(" ");
+  if (sp > 0) return { subject: main.slice(0, sp), name: main.slice(sp + 1) };
+  return { subject: "", name: main };
+}
+
+function sbLoadGameData() {
+  var client = sbInit();
+  if (!client || sbGameSynced) return;
+  sbGameSynced = true;
+  var specs = [
+    ["item_attempts", "id,item_id,status,attempted_on", ["id"]],
+    ["kiso_records", "record_date,problem_no,status,critical", ["record_date", "problem_no"]],
+    ["review_states", "problem_key,stage,last_date,streak,graduated", ["id"]],
+    ["coin_events", "amount,kind,ref_key,created_at", ["id"]],
+    ["owned_accessories", "item_key", null],
+    ["settings", "key,value", null],
+    ["homework_items", "id,subject,name,step_no,is_heading,sort_order", ["sort_order", "id"]],
+    ["homework_checks", "lesson_date,item_id,done", null],
+    ["read_quiz_attempts", "unit_key,passed", null],
+    ["proof_photos", "id,unit_key,unit_label,status,marking_errors,wrong_problems,parent_ack_at,created_at", ["id"]],
+    ["kiso_patterns", "period_start,label", ["period_start"]],
+    ["monster_companions", "monster_color,date", ["date"]],
+    ["quest_day_snapshots", "date,cleared", ["date"]]
+  ];
+  Promise.all(specs.map(function (s) { return sbFetchTable(client, s[0], s[1], s[2]); }))
+    .then(function (results) {
+      var res = {};
+      specs.forEach(function (s, i) { res[s[0]] = results[i]; });
+      sbApplyGameData(res);
+    }, function () { /* 全体が失敗したらスナップショット表示のまま */ });
+}
+
+/* 取得した実データを端末内DBと表示定数へ流し込む。データセット単位で
+   try/catch し、1つの不整合で全体を止めない。何か1つでも適用できたら
+   端末内DBを保存し、アプリ画面が表示中なら再描画する。 */
+function sbApplyGameData(res) {
+  var applied = false;
+  function rows(name) {
+    var r = res[name];
+    return r && !r.error && r.data ? r.data : null;
+  }
+  var attemptRows = rows("item_attempts");
+  var kisoRows = rows("kiso_records");
+  var reviewRows = rows("review_states");
+  var coinRows = rows("coin_events");
+  var ownedRows = rows("owned_accessories");
+  var settingRows = rows("settings");
+  var hwItemRows = rows("homework_items");
+  var hwCheckRows = rows("homework_checks");
+  var quizRows = rows("read_quiz_attempts");
+  var photoRows = rows("proof_photos");
+  var kisoPatternRows = rows("kiso_patterns");
+  var companionRows = rows("monster_companions");
+  var questRows = rows("quest_day_snapshots");
+
+  var settingsMap = {};
+  if (settingRows) settingRows.forEach(function (r) { settingsMap[r.key] = r.value; });
+
+  /* 設定: ポイント→コイン変換の支払い済み基準（pointsCoinPaidPoints）。
+     これを合わせておかないと、同期後のポイントから変換分が二重に
+     付与されてコイン残高がずれる。 */
+  if (settingsMap.pointsCoinPaidPoints != null) {
+    var paid = parseInt(settingsMap.pointsCoinPaidPoints, 10);
+    if (!isNaN(paid) && paid >= 0) { DB.coins.converted = Math.floor(paid / 100); applied = true; }
+  }
+
+  /* 試行履歴（item_attempts）と基礎トレ記録（kiso_records）を
+     端末内DBの attempts へ流し込む。ポイント・段階・連続日数・記録・
+     基礎トレ画面はここから再計算される。片方でも欠けたら混ぜず、
+     種データのままにする。 */
+  if (attemptRows && attemptRows.length > 0 && kisoRows) {
+    try {
+      var atts = [];
+      attemptRows.forEach(function (r) {
+        atts.push({ k: "item:" + r.item_id, kind: "item", date: String(r.attempted_on), status: r.status === "wrong" ? "wrong" : "correct", seq: Number(r.id) || 0 });
+      });
+      var kseq = 100000000;
+      kisoRows.slice().sort(function (a, b) {
+        if (a.record_date !== b.record_date) return a.record_date < b.record_date ? -1 : 1;
+        return Number(a.problem_no) - Number(b.problem_no);
+      }).forEach(function (r) {
+        atts.push({ k: "kiso:" + r.problem_no, kind: "kiso", date: String(r.record_date), status: r.status === "wrong" ? "wrong" : "correct", seq: kseq++ });
+        if (r.critical) DB.kisoCritical[String(r.record_date) + ":" + r.problem_no] = true;
+      });
+      DB.attempts = atts;
+      DB.seq = kseq;
+      /* 観測ポイントを同期後の値へ合わせておく（ポイントが下がったと
+         誤認して「敵のこうげき」パネルが誤発火するのを防ぐ） */
+      var syncedPoints = effortPointsLast7FromAttempts(DB.attempts);
+      DB.obs.points = syncedPoints;
+      DB.obs.stage = baseStageFromPoints(syncedPoints);
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* ふくしゅう（review_states）: 端末内DBの review と出題リスト
+     （REVIEW_SEED）をサーバーの状態で組み直す。期限は現行アプリと
+     同じく last_date＋段階の間隔で求める。 */
+  if (reviewRows && reviewRows.length > 0) {
+    try {
+      var nr = {};
+      var seeds = [];
+      reviewRows.forEach(function (r) {
+        var stage = Math.max(0, Math.min(Number(r.stage) || 0, REVIEW_INTERVALS.length - 1));
+        var last = r.last_date ? String(r.last_date) : null;
+        nr[r.problem_key] = {
+          stage: stage,
+          streak: Number(r.streak) || 0,
+          last: last,
+          due: last ? addDaysStr(last, REVIEW_INTERVALS[stage]) : todayStr(),
+          graduated: !!r.graduated
+        };
+        var seed = { key: r.problem_key };
+        if (String(r.problem_key).indexOf("item:") !== 0) seed.label = String(r.problem_key);
+        seeds.push(seed);
+      });
+      DB.review = nr;
+      REVIEW_SEED = seeds;
+      DB.bossRecoveredExtra = 0;
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* コイン台帳（coin_events）: 残高は台帳の合計で求めるため、
+     サーバーの台帳そのものへ置き換える。 */
+  if (coinRows && coinRows.length > 0) {
+    try {
+      DB.coins.ledger = coinRows.map(function (r) {
+        return { date: String(r.created_at || "").slice(0, 10), kind: String(r.kind || ""), amount: Number(r.amount) || 0, note: "" };
+      });
+      /* 設定が取れなかった場合の保険: ポイント変換の付与累計分は
+         変換済み基準を下回らないようにする */
+      var pcCoins = 0;
+      coinRows.forEach(function (r) { if (r.kind === "points_convert") pcCoins += Number(r.amount) || 0; });
+      if (pcCoins > DB.coins.converted) DB.coins.converted = pcCoins;
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 所持アイテム（owned_accessories）と装備中（設定の equippedAccessory） */
+  if (ownedRows && ownedRows.length > 0) {
+    try {
+      DB.shop.owned = ownedRows.map(function (r) { return String(r.item_key); });
+      Object.keys(DB.shop.equippedBySlot || {}).forEach(function (slot) {
+        if (DB.shop.owned.indexOf(DB.shop.equippedBySlot[slot]) < 0) delete DB.shop.equippedBySlot[slot];
+      });
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+  if (settingsMap.equippedAccessory && typeof SHOP_ITEMS !== "undefined") {
+    try {
+      var eq = null;
+      SHOP_ITEMS.forEach(function (it) { if (it.key === settingsMap.equippedAccessory) eq = it; });
+      if (eq && DB.shop.owned.indexOf(eq.key) >= 0) DB.shop.equippedBySlot[eq.slot] = eq.key;
+    } catch (e) { /* 装備の同期だけ失敗として他は続ける */ }
+  }
+
+  var hwItemById = {};
+  if (hwItemRows) hwItemRows.forEach(function (r) { hwItemById[Number(r.id)] = r; });
+
+  /* 「テキストを読む」クイズの合格（read_quiz_attempts）:
+     unit_key は read:<授業日>:<宿題項目ID>。教科へ直して端末内DBへ足す。 */
+  if (quizRows && quizRows.length > 0) {
+    try {
+      quizRows.forEach(function (r) {
+        if (!r.passed) return;
+        var m = /^read:(\d{4}-\d{2}-\d{2}):(\d+)$/.exec(String(r.unit_key || ""));
+        if (!m) return;
+        var hw = hwItemById[Number(m[2])];
+        if (hw && hw.subject) DB.readQuizDone[hw.subject] = true;
+      });
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 確認の結果パネル（proof_photos）: 現行アプリ listUnackedPhotoResults と
+     同じ集計にする。未確認（parent_ack_at なし）の判定済み写真のうち、
+     verified かつ答え合わせミスなしは件数だけ数え、対応が要る件は
+     そのユニットの最新判定で解消済みのものを除いて並べる。 */
+  if (photoRows) {
+    try {
+      var judged = photoRows.filter(function (p) { return p.status && p.status !== "pending"; })
+        .slice().sort(function (a, b) { return Number(a.id) - Number(b.id); });
+      var latestIdByUnit = {};
+      judged.forEach(function (p) { latestIdByUnit[p.unit_key] = Number(p.id); });
+      var okCount = 0;
+      var warns = [];
+      var todos = [];
+      judged.forEach(function (p) {
+        if (p.parent_ack_at) return;
+        var me = Array.isArray(p.marking_errors) ? p.marking_errors : [];
+        if (p.status === "verified" && me.length === 0) { okCount++; return; }
+        if (latestIdByUnit[p.unit_key] > Number(p.id)) return;
+        var parsed = sbParseUnitLabel(p.unit_label);
+        if (me.length > 0) warns.push({ subject: parsed.subject, name: parsed.name, problems: me.join("、") });
+        else if (p.status === "unchecked") todos.push({ subject: parsed.subject, name: parsed.name, text: "テキストの丸付けを行って下さい" });
+        else if (p.status === "unverifiable") todos.push({ subject: parsed.subject, name: parsed.name, text: "写真が確認できませんでした" });
+      });
+      RESULT_OK_COUNT = okCount;
+      RESULT_WARNS = warns;
+      RESULT_TODOS = todos;
+      sbResultPanelSynced = true;
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 宿題ボード: 宿題チェック（homework_checks）と写真判定の最新状態で、
+     スナップショットの行の状態を上書きできる分だけ上書きする
+     （信号が無い行はスナップショットのまま）。 */
+  if (hwItemRows && hwItemRows.length > 0 && typeof HOMEWORK_GROUPS !== "undefined") {
+    try {
+      var idBySubjectName = {};
+      hwItemRows.forEach(function (r) { idBySubjectName[r.subject + "|" + r.name] = Number(r.id); });
+      var sig = {};
+      if (hwCheckRows) hwCheckRows.forEach(function (c) {
+        if (c.done) sig[c.lesson_date + "|" + Number(c.item_id)] = { chip: "done", chipText: "✅ 完了", reason: "" };
+      });
+      if (photoRows) {
+        var latestByUnit = {};
+        photoRows.forEach(function (p) {
+          if (!p.status || p.status === "pending") return;
+          var cur = latestByUnit[p.unit_key];
+          if (!cur || Number(p.id) > Number(cur.id)) latestByUnit[p.unit_key] = p;
+        });
+        Object.keys(latestByUnit).forEach(function (uk) {
+          var m = /^homework:(\d{4}-\d{2}-\d{2}):(\d+)$/.exec(uk);
+          if (!m) return;
+          var p = latestByUnit[uk];
+          var me = Array.isArray(p.marking_errors) ? p.marking_errors : [];
+          var key = m[1] + "|" + Number(m[2]);
+          if (p.status === "verified" && me.length === 0) sig[key] = { chip: "done", chipText: "✅ 完了", reason: "" };
+          else if (p.status === "verified") sig[key] = { chip: "warn", chipText: "⚠️ 未完了", reason: "答え合わせに間違いがありました" };
+          else if (p.status === "unchecked") sig[key] = { chip: "warn", chipText: "⚠️ 未完了", reason: "テキストの丸付けを行って下さい" };
+          else if (p.status === "unverifiable") sig[key] = { chip: "warn", chipText: "⚠️ 未完了", reason: "写真が確認できませんでした" };
+        });
+      }
+      HOMEWORK_GROUPS.forEach(function (g) {
+        g.items.forEach(function (it) {
+          var id = idBySubjectName[it.subject + "|" + it.name];
+          if (id == null) return;
+          var s = sig[g.lessonDate + "|" + id];
+          if (s) { it.chip = s.chip; it.chipText = s.chipText; it.reason = s.reason; }
+        });
+      });
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 基礎トレのパターン別集計: 期間の区切り（kiso_patterns）ごとに
+     kiso_records から日数・×の数・★の数を数え直す
+     （パターン名と期間名はスナップショットのものをそのまま使う）。 */
+  if (kisoRows && kisoRows.length > 0 && kisoPatternRows && kisoPatternRows.length > 0 &&
+      typeof KISO_PATTERNS !== "undefined") {
+    try {
+      var starts = kisoPatternRows.map(function (r) { return String(r.period_start); }).sort();
+      KISO_PATTERNS = KISO_PATTERNS.map(function (p, idx) {
+        var start = starts[idx];
+        if (!start) return p;
+        var end = starts[idx + 1] || "9999-12-31";
+        var daysSet = {};
+        var wrong = {};
+        var crit = {};
+        kisoRows.forEach(function (r) {
+          var d = String(r.record_date);
+          if (d >= start && d < end) {
+            daysSet[d] = true;
+            if (r.status === "wrong") wrong[r.problem_no] = (wrong[r.problem_no] || 0) + 1;
+            if (r.critical) crit[r.problem_no] = (crit[r.problem_no] || 0) + 1;
+          }
+        });
+        var days = Object.keys(daysSet).length;
+        return {
+          label: p.label, days: days,
+          cells: p.cells.map(function (c) {
+            return { no: c.no, name: c.name, tot: days, wrong: wrong[c.no] || 0, crit: crit[c.no] || 0 };
+          })
+        };
+      });
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* モンスターずかん: 仲間（monster_companions）をサーバーの状態にする */
+  if (companionRows && companionRows.length > 0) {
+    try {
+      var comp = {};
+      companionRows.forEach(function (r) { comp[String(r.monster_color)] = true; });
+      COLLECTED_THIS_CYCLE = comp;
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  /* 完了スタンプカレンダー（11月分）: クエスト全クリアの日
+     （quest_day_snapshots の cleared）を大きな✓、記録のある日を
+     小さい点にする。 */
+  if (questRows && questRows.length > 0) {
+    try {
+      var full = {};
+      var partial = {};
+      questRows.forEach(function (r) {
+        var d = String(r.date || "");
+        if (d.slice(0, 7) !== "2026-11") return;
+        var day = Number(d.slice(8, 10));
+        if (r.cleared) full[day] = true; else partial[day] = true;
+      });
+      DB.attempts.forEach(function (a) {
+        var d = String(a.date || "");
+        if (d.slice(0, 7) === "2026-11" && d <= todayStr()) {
+          var day = Number(d.slice(8, 10));
+          if (!full[day]) partial[day] = true;
+        }
+      });
+      STAMP_FULL_DAYS = full;
+      STAMP_PARTIAL_DAYS = partial;
+      applied = true;
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
+
+  if (applied) {
+    saveDb(DB);
+    var appScreen = document.getElementById("screen-app");
+    if (appScreen && appScreen.classList && appScreen.classList.contains("active")) renderApp();
+  }
+  return applied;
 }
 /* items（スキーマ: id, subject, category, title, prompt, answer, explanation,
    choices, week_label, difficulty, sort_order）を練習画面の形へ組み替える。
@@ -2076,12 +2443,17 @@ function renderKisoGrid() {
   }
 }
 
-/* ===== 完了スタンプカレンダー（11月、スナップショット） ===== */
+/* ===== 完了スタンプカレンダー（11月） =====
+   既定値はスナップショット。ログイン時の初期同期（sbApplyGameData）が
+   quest_day_snapshots と記録から STAMP_FULL_DAYS / STAMP_PARTIAL_DAYS を
+   組み直したら、そちらで表示する。 */
+var STAMP_FULL_DAYS = { 23: true, 28: true };
+var STAMP_PARTIAL_DAYS = { 20: true, 21: true, 22: true, 24: true, 25: true, 26: true, 27: true, 29: true };
 function renderStampCal() {
   var cal = document.getElementById("stamp-cal");
   cal.innerHTML = "";
-  var fullDays = { 23: true, 28: true };
-  var partialDays = { 20: true, 21: true, 22: true, 24: true, 25: true, 26: true, 27: true, 29: true };
+  var fullDays = STAMP_FULL_DAYS;
+  var partialDays = STAMP_PARTIAL_DAYS;
   /* 2026年11月1日は日曜日。日曜始まりで並べる */
   var firstDow = 0;
   for (var i = 0; i < firstDow; i++) {
@@ -3453,11 +3825,13 @@ function failReadQuizRpc(msg) {
   readQuizState = null;
 }
 
-/* ===== 確認の結果パネル（上書き版: 丸付けを行う導線つき） ===== */
+/* ===== 確認の結果パネル（上書き版: 丸付けを行う導線つき） =====
+   RESULT_OK_COUNT / RESULT_WARNS / RESULT_TODOS は、ログイン時の初期同期
+   （sbApplyGameData）が proof_photos から組み直す。同期前はスナップショット。 */
 function renderResultPanel() {
   var box = document.getElementById("result-panel");
   var html = "";
-  if (!DB.resultAcked) {
+  if (!DB.resultAcked && RESULT_OK_COUNT > 0) {
     html += "<div class='result-ok-line'><span>✅ " + RESULT_OK_COUNT + "件の確認が完了しました</span>" +
       "<button class='ack-btn' id='btn-ack-result' style='background:#4c9a2a; box-shadow:0 3px 0 #35701c; margin-top:0;'>確認した</button></div>";
   }
