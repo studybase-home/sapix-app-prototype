@@ -20,25 +20,30 @@
     color: #4a3728;
     min-height: 100vh;
   }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 40px; }
+  /* 横幅は今までのアプリをiPadで見たときと同じく、画面幅を広く使う。
+     スマートフォン幅では従来どおり画面いっぱいにする。 */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 22px 48px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 14px 40px; }
+  }
   .badge {
     position: fixed; right: 8px; bottom: 8px; z-index: 50;
-    background: rgba(74,55,40,.78); color: #fff; font-size: 11px;
+    background: rgba(74,55,40,.78); color: #fff; font-size: 10px;
     padding: 4px 10px; border-radius: 999px;
   }
   .screen { display: none; }
   .screen.active { display: block; }
   h1.app-title {
-    text-align: center; font-size: 30px; margin: 26px 0 4px; color: #7a4a21;
+    text-align: center; font-size: 27px; margin: 26px 0 4px; color: #7a4a21;
     letter-spacing: .04em;
   }
-  .subtitle { text-align: center; font-size: 14px; color: #9a7b5f; margin-bottom: 22px; }
+  .subtitle { text-align: center; font-size: 13px; color: #9a7b5f; margin-bottom: 22px; }
   .card {
     background: #fffdf7; border: 2px solid #f0dcbb; border-radius: 18px;
     padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 0 #ecd9b8;
   }
-  .card h2 { margin: 0 0 10px; font-size: 19px; color: #7a4a21; }
-  .card h3 { margin: 14px 0 6px; font-size: 16px; color: #7a4a21; }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: #7a4a21; }
+  .card h3 { margin: 14px 0 6px; font-size: 14px; color: #7a4a21; }
   .mode-btn {
     display: block; width: 100%; border: none; cursor: pointer;
     border-radius: 18px; padding: 18px 16px; margin-bottom: 14px;
@@ -46,42 +51,42 @@
   }
   .mode-kid { background: #ffe9a8; box-shadow: 0 4px 0 #e8c96a; }
   .mode-parent { background: #d9ecff; box-shadow: 0 4px 0 #a9c8ec; }
-  .mode-btn .big { font-size: 24px; font-weight: bold; color: #5b3a1a; display: block; }
-  .mode-btn .small { font-size: 13px; color: #7a6a55; display: block; margin-top: 4px; }
+  .mode-btn .big { font-size: 22px; font-weight: bold; color: #5b3a1a; display: block; }
+  .mode-btn .small { font-size: 12px; color: #7a6a55; display: block; margin-top: 4px; }
   .pin-area { display: none; margin-top: 6px; }
   .pin-area.open { display: block; }
   input[type="password"], input[type="text"] {
-    width: 100%; font-size: 22px; padding: 12px; border-radius: 12px;
+    width: 100%; font-size: 20px; padding: 12px; border-radius: 12px;
     border: 2px solid #d9c39a; font-family: inherit; text-align: center;
     letter-spacing: .3em; background: #fff;
   }
   .go-btn {
     display: block; width: 100%; margin-top: 10px; border: none; cursor: pointer;
-    background: #ff9f43; color: #fff; font-size: 20px; font-weight: bold;
+    background: #ff9f43; color: #fff; font-size: 18px; font-weight: bold;
     padding: 13px; border-radius: 14px; box-shadow: 0 4px 0 #e07f24; font-family: inherit;
   }
   .go-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e07f24; }
-  .hint { font-size: 12px; color: #a08b6d; text-align: center; margin-top: 8px; }
-  .login-intro { font-size: 14px; color: #7a6a55; line-height: 1.7; margin: 0 0 14px; }
+  .hint { font-size: 11px; color: #a08b6d; text-align: center; margin-top: 8px; }
+  .login-intro { font-size: 13px; color: #7a6a55; line-height: 1.7; margin: 0 0 14px; }
   .login-id-input {
-    letter-spacing: .05em !important; font-size: 16px !important; text-align: left !important;
+    letter-spacing: .05em !important; font-size: 14px !important; text-align: left !important;
   }
   .login-id-area { display: none; }
   .login-id-area.open { display: block; }
   .login-id-toggle {
     display: block; width: 100%; border: 2px solid #d9c39a; background: #fff8e6;
     color: #7a4a21; border-radius: 12px; padding: 9px 12px; cursor: pointer;
-    font-family: inherit; font-size: 14px; font-weight: bold; margin-top: 4px;
+    font-family: inherit; font-size: 13px; font-weight: bold; margin-top: 4px;
   }
-  .login-id-saved-note { font-size: 13px; color: #9a7b5f; text-align: center; margin: 8px 0 0; }
-  .field-label { font-size: 13px; color: #9a7b5f; margin: 10px 0 4px; }
+  .login-id-saved-note { font-size: 12px; color: #9a7b5f; text-align: center; margin: 8px 0 0; }
+  .field-label { font-size: 12px; color: #9a7b5f; margin: 10px 0 4px; }
   .lock-msg {
     display: none; background: #fdecea; border: 2px solid #e58f8f; color: #a33;
-    border-radius: 12px; padding: 10px; font-size: 15px; text-align: center;
+    border-radius: 12px; padding: 10px; font-size: 14px; text-align: center;
     margin-top: 10px; font-weight: bold; line-height: 1.6;
   }
   .lock-msg.show { display: block; }
-  .error { display: none; color: #c0392b; font-size: 16px; text-align: center; margin-top: 10px; font-weight: bold; }
+  .error { display: none; color: #c0392b; font-size: 14px; text-align: center; margin-top: 10px; font-weight: bold; }
   .error.show { display: block; }
 
   /* アプリの外枠（ヘッダー＋タブ） */
@@ -89,10 +94,10 @@
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 10px;
   }
-  .app-header .mode-name { font-size: 18px; font-weight: bold; color: #7a4a21; }
+  .app-header .mode-name { font-size: 16px; font-weight: bold; color: #7a4a21; }
   .logout-btn {
     border: none; background: #eee5d3; color: #7a6a55; border-radius: 999px;
-    font-family: inherit; font-size: 13px; padding: 7px 14px; cursor: pointer;
+    font-family: inherit; font-size: 12px; padding: 7px 14px; cursor: pointer;
     box-shadow: 0 2px 0 #d5c6a8;
   }
   .tabbar {
@@ -102,22 +107,22 @@
   .tabbar::-webkit-scrollbar { display: none; }
   .tab-btn {
     flex: 0 0 auto; border: 2px solid #e0cda3; background: #fffdf7; color: #7a6a55;
-    font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer;
     padding: 8px 13px; border-radius: 999px; position: relative;
   }
   .tab-btn.active { background: #ff9f43; border-color: #e07f24; color: #fff; }
   .tab-btn .tab-badge {
     position: absolute; top: -6px; right: -4px; background: #e74c3c; color: #fff;
-    font-size: 11px; min-width: 19px; height: 19px; line-height: 19px; border-radius: 999px;
+    font-size: 10px; min-width: 19px; height: 19px; line-height: 19px; border-radius: 999px;
     text-align: center; padding: 0 4px;
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
   .readonly-note {
     background: #eef4fb; border: 2px solid #b9d2ee; color: #31567d; border-radius: 12px;
-    font-size: 13px; padding: 8px 12px; margin-bottom: 12px; line-height: 1.6;
+    font-size: 12px; padding: 8px 12px; margin-bottom: 12px; line-height: 1.6;
   }
-  .snapshot-note { font-size: 11px; color: #b39b78; margin-top: 8px; line-height: 1.5; }
+  .snapshot-note { font-size: 10px; color: #b39b78; margin-top: 8px; line-height: 1.5; }
 
   /* 勇者カード */
   .hero-card { text-align: center; background: linear-gradient(180deg, #fff8e1, #ffedb8); }
@@ -129,13 +134,13 @@
   @media (max-width: 640px) {
     .hero-monster-row { grid-template-columns: 1fr; }
   }
-  .hero-face { font-size: 64px; line-height: 1.1; }
+  .hero-face { font-size: 58px; line-height: 1.1; }
   .hero-face img { width: 180px; max-width: 70%; height: auto; border-radius: 16px; }
-  .monster-emoji { font-size: 52px; text-align: center; }
+  .monster-emoji { font-size: 47px; text-align: center; }
   .monster-emoji img { width: 140px; max-width: 60%; height: auto; }
   .companions img { width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 6px; }
-  .hero-stage { font-size: 24px; font-weight: bold; color: #7a4a21; margin-top: 2px; }
-  .hero-name { font-size: 15px; color: #9a7b5f; }
+  .hero-stage { font-size: 22px; font-weight: bold; color: #7a4a21; margin-top: 2px; }
+  .hero-name { font-size: 14px; color: #9a7b5f; }
   .bar-outer {
     background: #efe3cb; border-radius: 999px; height: 20px; overflow: hidden;
     margin: 10px 0 6px; border: 1px solid #e0cda3;
@@ -143,12 +148,12 @@
   .bar-inner { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb84d, #ff8a3d); }
   .bar-inner.hp { background: linear-gradient(90deg, #ff7b6b, #e74c3c); }
   .bar-inner.boss { background: linear-gradient(90deg, #9b59b6, #6c3483); }
-  .bar-label { font-size: 15px; font-weight: bold; color: #7a4a21; }
-  .points-line { font-size: 13px; color: #9a7b5f; margin-top: 2px; }
+  .bar-label { font-size: 14px; font-weight: bold; color: #7a4a21; }
+  .points-line { font-size: 12px; color: #9a7b5f; margin-top: 2px; }
 
   .quest-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 9px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 17px;
+    padding: 9px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px;
   }
   .quest-row:last-child { border-bottom: none; }
   .quest-count { font-weight: bold; color: #7a4a21; white-space: nowrap; }
@@ -160,7 +165,7 @@
   .quest-row.done .quest-count { color: #059669; opacity: .7; }
 
   /* 今日やること一覧（現行アプリと同じ: 完了した行は緑になる） */
-  .todo-note { font-size: 12px; font-weight: bold; color: #5b6a8c; margin: 2px 0 8px; }
+  .todo-note { font-size: 11px; font-weight: bold; color: #5b6a8c; margin: 2px 0 8px; }
   .todo-row {
     display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px;
     border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; text-align: left;
@@ -170,33 +175,33 @@
   .todo-row.done { background: #ecfdf5; border: 2px solid #10b981; }
   .todo-row.done .todo-label { text-decoration: line-through; opacity: .55; }
   .todo-row.done .todo-status { opacity: .6; }
-  .todo-icon { font-size: 20px; }
+  .todo-icon { font-size: 18px; }
   .todo-main { flex: 1; min-width: 0; }
-  .todo-label { display: block; font-size: 16px; font-weight: bold; line-height: 1.35; }
-  .todo-status { display: block; font-size: 12px; font-weight: bold; color: #5b6a8c; line-height: 1.35; }
+  .todo-label { display: block; font-size: 14px; font-weight: bold; line-height: 1.35; }
+  .todo-status { display: block; font-size: 11px; font-weight: bold; color: #5b6a8c; line-height: 1.35; }
   .todo-progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
   .todo-bar { flex: 1; min-width: 64px; height: 8px; border-radius: 999px; background: rgba(0,0,0,.1); overflow: hidden; }
   .todo-bar-inner { display: block; height: 100%; border-radius: 999px; background: #f97316; }
   .todo-row.done .todo-bar-inner { background: #10b981; }
-  .todo-progress-text { font-size: 12px; font-weight: bold; white-space: nowrap; }
-  .todo-go { font-size: 14px; font-weight: bold; color: #f97316; white-space: nowrap; }
+  .todo-progress-text { font-size: 11px; font-weight: bold; white-space: nowrap; }
+  .todo-go { font-size: 13px; font-weight: bold; color: #f97316; white-space: nowrap; }
   .todo-row.done .todo-go { background: #10b981; color: #fff; border-radius: 999px; padding: 4px 10px; }
 
   /* クエストクリアのお祝い（現行アプリと同じ文面） */
   .quest-clear-panel { display: none; text-align: center; }
   .quest-clear-panel.show { display: block; }
-  .quest-clear-title { font-size: 26px; font-weight: bold; color: #ea580c; margin-bottom: 10px; }
+  .quest-clear-title { font-size: 23px; font-weight: bold; color: #ea580c; margin-bottom: 10px; }
   .chest-box { background: #fef3c7; border: 2px solid #fcd34d; border-radius: 16px; padding: 12px; max-width: 420px; margin: 0 auto 10px; }
-  .chest-box .chest-big { font-size: 34px; }
-  .chest-box .chest-title { font-size: 19px; font-weight: bold; color: #92400e; }
+  .chest-box .chest-big { font-size: 31px; }
+  .chest-box .chest-title { font-size: 17px; font-weight: bold; color: #92400e; }
   .join-box { background: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 16px; padding: 12px; max-width: 420px; margin: 0 auto 10px; font-weight: bold; }
   .clear-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
-  .clear-chip { background: #d1fae5; color: #047857; border-radius: 999px; padding: 4px 10px; font-size: 14px; font-weight: bold; }
-  .monster-name { text-align: center; font-size: 18px; font-weight: bold; margin-top: 2px; }
-  .coin-line { font-size: 20px; font-weight: bold; color: #b8860b; text-align: center; }
-  .companions { text-align: center; font-size: 16px; line-height: 1.9; }
+  .clear-chip { background: #d1fae5; color: #047857; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: bold; }
+  .monster-name { text-align: center; font-size: 16px; font-weight: bold; margin-top: 2px; }
+  .coin-line { font-size: 18px; font-weight: bold; color: #b8860b; text-align: center; }
+  .companions { text-align: center; font-size: 14px; line-height: 1.9; }
   .collection-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
-  .collection-cell { width: 64px; text-align: center; font-size: 11px; color: #7a6a55; }
+  .collection-cell { width: 64px; text-align: center; font-size: 10px; color: #7a6a55; }
   .collection-cell img { width: 52px; height: 52px; object-fit: contain; }
   .collection-cell.locked img { filter: grayscale(1); opacity: .35; }
   .collection-cell.missed { color: #b0a08a; }
@@ -209,95 +214,95 @@
   }
   .attack-panel.show { display: block; }
   .attack-panel img { width: 200px; max-width: 80%; height: auto; border-radius: 12px; }
-  .attack-panel .attack-title { font-size: 20px; font-weight: bold; color: #c0392b; margin: 8px 0 4px; }
-  .attack-panel .attack-text { font-size: 14px; color: #7a4a3a; line-height: 1.7; }
+  .attack-panel .attack-title { font-size: 18px; font-weight: bold; color: #c0392b; margin: 8px 0 4px; }
+  .attack-panel .attack-text { font-size: 13px; color: #7a4a3a; line-height: 1.7; }
   .ack-btn {
     border: none; background: #e74c3c; color: #fff; font-family: inherit; cursor: pointer;
-    font-size: 16px; font-weight: bold; padding: 10px 22px; border-radius: 12px; margin-top: 10px;
+    font-size: 14px; font-weight: bold; padding: 10px 22px; border-radius: 12px; margin-top: 10px;
     box-shadow: 0 3px 0 #b03a2e;
   }
 
   /* 確認の結果パネル */
   .result-ok-line {
     background: #eef7e6; border: 2px solid #b5d99a; color: #33691e; border-radius: 12px;
-    font-size: 16px; font-weight: bold; padding: 10px 14px; margin-bottom: 10px;
+    font-size: 14px; font-weight: bold; padding: 10px 14px; margin-bottom: 10px;
     display: flex; justify-content: space-between; align-items: center;
   }
   .result-warn {
     background: #fdf0ec; border: 3px solid #e74c3c; border-radius: 14px;
     padding: 12px 14px; margin-bottom: 10px;
   }
-  .result-warn .warn-title { font-size: 19px; font-weight: bold; color: #c0392b; }
-  .result-warn .warn-detail { font-size: 16px; color: #7a4a3a; margin-top: 4px; line-height: 1.6; }
-  .result-warn .warn-problems { font-size: 20px; font-weight: bold; color: #c0392b; margin-top: 4px; }
+  .result-warn .warn-title { font-size: 17px; font-weight: bold; color: #c0392b; }
+  .result-warn .warn-detail { font-size: 14px; color: #7a4a3a; margin-top: 4px; line-height: 1.6; }
+  .result-warn .warn-problems { font-size: 18px; font-weight: bold; color: #c0392b; margin-top: 4px; }
   .result-todo {
     background: #fff8e1; border: 2px solid #f0c75e; border-radius: 14px;
-    padding: 12px 14px; margin-bottom: 10px; font-size: 15px; line-height: 1.6;
+    padding: 12px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.6;
   }
-  .result-todo .todo-title { font-size: 17px; font-weight: bold; color: #8a6414; }
+  .result-todo .todo-title { font-size: 15px; font-weight: bold; color: #8a6414; }
 
   /* 基礎トレ */
   .kiso-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px; }
   .kiso-cell {
     border: 2px solid #b5d99a; background: #eef7e6; color: #33691e; border-radius: 12px;
-    font-family: inherit; font-size: 19px; font-weight: bold; padding: 12px 0; cursor: pointer;
+    font-family: inherit; font-size: 17px; font-weight: bold; padding: 12px 0; cursor: pointer;
     position: relative;
   }
   .kiso-cell.wrong { background: #fdecea; border-color: #e58f8f; color: #a33; }
   .kiso-cell.critical::after {
-    content: "★"; position: absolute; top: 1px; right: 5px; font-size: 13px; color: #e07f24;
+    content: "★"; position: absolute; top: 1px; right: 5px; font-size: 12px; color: #e07f24;
   }
   .kiso-cell:disabled { cursor: default; opacity: .85; }
-  .kiso-help { font-size: 12px; color: #a08b6d; margin-top: 8px; line-height: 1.6; }
+  .kiso-help { font-size: 11px; color: #a08b6d; margin-top: 8px; line-height: 1.6; }
 
   /* 完了スタンプカレンダー */
   .stamp-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
   .stamp-day {
     aspect-ratio: 1; border-radius: 10px; background: #f7efdd; border: 1px solid #eee0c3;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 11px; color: #a08b6d; position: relative;
+    font-size: 10px; color: #a08b6d; position: relative;
   }
-  .stamp-day .dnum { font-size: 11px; }
+  .stamp-day .dnum { font-size: 10px; }
   .stamp-day.full { background: #e3f4d5; border-color: #b5d99a; }
-  .stamp-day.full .mark { font-size: 19px; color: #4c9a2a; font-weight: bold; line-height: 1; }
-  .stamp-day.partial .mark { font-size: 13px; color: #e8a33d; line-height: 1; }
+  .stamp-day.full .mark { font-size: 17px; color: #4c9a2a; font-weight: bold; line-height: 1; }
+  .stamp-day.partial .mark { font-size: 12px; color: #e8a33d; line-height: 1; }
   .stamp-day.today { border: 2px solid #ff9f43; }
   .stamp-day.future { opacity: .45; }
 
   .nav-btn {
     display: block; width: 100%; border: none; cursor: pointer; font-family: inherit;
-    border-radius: 16px; padding: 16px; font-size: 21px; font-weight: bold; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px; font-size: 19px; font-weight: bold; margin-bottom: 12px;
   }
   .nav-practice { background: #a8e063; color: #2f5410; box-shadow: 0 4px 0 #7fbc3f; }
   .nav-photo { background: #ffd3e0; color: #7c2145; box-shadow: 0 4px 0 #eda4bc; }
-  .nav-logout { background: #eee5d3; color: #7a6a55; box-shadow: 0 4px 0 #d5c6a8; font-size: 16px; }
+  .nav-logout { background: #eee5d3; color: #7a6a55; box-shadow: 0 4px 0 #d5c6a8; font-size: 14px; }
 
   /* 宿題 */
-  .hw-group-title { font-size: 17px; font-weight: bold; color: #7a4a21; margin: 14px 0 6px; }
+  .hw-group-title { font-size: 15px; font-weight: bold; color: #7a4a21; margin: 14px 0 6px; }
   .hw-row {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    padding: 10px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 16px;
+    padding: 10px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 14px;
   }
   .hw-row:last-child { border-bottom: none; }
   .hw-actions { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
   .hw-check-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
   .round-btn {
     width: 44px; height: 44px; border-radius: 999px; border: 2px solid #e0cda3;
-    background: #fffdf7; font-size: 20px; cursor: pointer; line-height: 1; padding: 0;
+    background: #fffdf7; font-size: 18px; cursor: pointer; line-height: 1; padding: 0;
     display: flex; align-items: center; justify-content: center; font-family: inherit;
   }
   .round-btn.pending { background: #fef3c7; border-color: #f59e0b; cursor: default; }
   .round-label { font-size: 10px; font-weight: bold; color: #b45309; line-height: 1.2; }
   .hw-name { line-height: 1.5; }
-  .hw-reason { display: block; font-size: 13px; color: #c0392b; font-weight: bold; margin-top: 2px; }
+  .hw-reason { display: block; font-size: 12px; color: #c0392b; font-weight: bold; margin-top: 2px; }
   .hw-subject {
-    display: inline-block; font-size: 12px; font-weight: bold; color: #fff; border-radius: 999px;
+    display: inline-block; font-size: 11px; font-weight: bold; color: #fff; border-radius: 999px;
     padding: 2px 9px; margin-right: 6px; vertical-align: 2px;
   }
   .subj-算数 { background: #e67e22; } .subj-国語 { background: #c0392b; }
   .subj-理科 { background: #27ae60; } .subj-社会 { background: #2980b9; }
   .status-chip {
-    flex: 0 0 auto; font-size: 13px; font-weight: bold; border-radius: 999px; padding: 4px 11px;
+    flex: 0 0 auto; font-size: 12px; font-weight: bold; border-radius: 999px; padding: 4px 11px;
     background: #f3ead3; color: #8a7a5c; white-space: nowrap;
   }
   .status-chip.done { background: #dff2d0; color: #33691e; }
@@ -306,152 +311,153 @@
 
   /* ペース表示（フェーズ1第3弾） */
   .pace-badge {
-    flex: 0 0 auto; font-size: 12px; font-weight: bold; border-radius: 999px;
+    flex: 0 0 auto; font-size: 11px; font-weight: bold; border-radius: 999px;
     padding: 3px 10px; white-space: nowrap;
   }
   .pace-badge.done, .pace-badge.ontrack { background: #dff2d0; color: #33691e; }
   .pace-badge.behind { background: #fbd9d3; color: #a33327; }
   .hw-summary-row {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    padding: 8px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px;
+    padding: 8px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 14px;
   }
   .hw-summary-row:last-child { border-bottom: none; }
   .ds-pace {
     margin-top: 10px; border-radius: 12px; padding: 9px 12px;
-    font-size: 15px; font-weight: bold; line-height: 1.55;
+    font-size: 14px; font-weight: bold; line-height: 1.55;
   }
   .ds-pace.ok { background: #dff2d0; color: #33691e; }
   .ds-pace.bad { background: #fbd9d3; color: #a33327; }
-  .ds-pace .ds-pace-sub { display: block; font-size: 12px; opacity: .85; }
+  .ds-pace .ds-pace-sub { display: block; font-size: 11px; opacity: .85; }
 
   /* 冒険の地図（フェーズ1第3弾） */
-  .map-legend { font-size: 12px; font-weight: bold; color: #9a7b5f; line-height: 1.7; margin: 2px 0 4px; }
+  .map-legend { font-size: 11px; font-weight: bold; color: #9a7b5f; line-height: 1.7; margin: 2px 0 4px; }
   .map-area { background: #fdf3dd; border-radius: 16px; padding: 10px; margin-top: 10px; }
-  .map-area-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: bold; color: #7a4a21; }
+  .map-area-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; color: #7a4a21; }
   .map-opened {
     background: #fff; border: 1px solid #ecd9b8; color: #9a7b5f;
-    font-size: 11px; font-weight: bold; border-radius: 999px; padding: 2px 9px;
+    font-size: 10px; font-weight: bold; border-radius: 999px; padding: 2px 9px;
   }
   .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
   @media (min-width: 640px) { .map-grid { grid-template-columns: repeat(4, 1fr); } }
   .map-tile { border-radius: 12px; padding: 9px 4px; text-align: center; border: 2px solid transparent; }
-  .map-tile .map-icon { font-size: 21px; line-height: 1; }
-  .map-tile .map-subject { font-size: 12px; font-weight: bold; margin-top: 4px; line-height: 1.3; }
-  .map-tile .map-rate { font-size: 17px; font-weight: bold; line-height: 1.2; }
+  .map-tile .map-icon { font-size: 19px; line-height: 1; }
+  .map-tile .map-subject { font-size: 11px; font-weight: bold; margin-top: 4px; line-height: 1.3; }
+  .map-tile .map-rate { font-size: 15px; font-weight: bold; line-height: 1.2; }
   .map-tile .map-state { font-size: 10px; font-weight: bold; line-height: 1.35; }
   .map-tile .map-count { font-size: 10px; font-weight: bold; opacity: .8; line-height: 1.35; }
   .map-tile.t-done { background: #4c9a2a; color: #fff; border-color: #3c7a1e; }
   .map-tile.t-mid { background: #dceefb; color: #1c4e79; border-color: #a9cdea; }
   .map-tile.t-start { background: #fff0bf; color: #8a6414; border-color: #ecd28a; }
   .map-tile.t-none { background: #f1ece0; color: #a08b6d; border-color: #e3dac4; }
-  .map-foot { font-size: 12px; color: #a08b6d; line-height: 1.7; margin-top: 10px; }
+  .map-foot { font-size: 11px; color: #a08b6d; line-height: 1.7; margin-top: 10px; }
 
   /* れんしゅう */
-  .q-progress { text-align: center; font-size: 15px; color: #9a7b5f; margin-bottom: 8px; }
+  .q-progress { text-align: center; font-size: 14px; color: #9a7b5f; margin-bottom: 8px; }
   .q-points {
     display: inline-block; background: #fff3cd; border: 2px solid #f0c75e; color: #8a6414;
-    font-weight: bold; font-size: 16px; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px;
+    font-weight: bold; font-size: 14px; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px;
   }
   .q-points.zero { background: #eee; border-color: #ccc; color: #888; }
-  .q-prompt { font-size: 21px; line-height: 1.7; font-weight: bold; }
+  .q-prompt { font-size: 19px; line-height: 1.7; font-weight: bold; }
   .q-answer {
     display: none; margin-top: 14px; background: #eef7e6; border: 2px solid #b5d99a;
-    border-radius: 14px; padding: 14px; font-size: 22px; font-weight: bold; text-align: center; color: #33691e;
+    border-radius: 14px; padding: 14px; font-size: 20px; font-weight: bold; text-align: center; color: #33691e;
   }
   .q-answer.show { display: block; }
-  .q-explain { font-size: 14px; color: #7a6a55; margin-top: 8px; text-align: left; font-weight: normal; }
+  .q-explain { font-size: 13px; color: #7a6a55; margin-top: 8px; text-align: left; font-weight: normal; }
   .ox-row { display: none; gap: 12px; margin-top: 14px; }
   .ox-row.show { display: flex; }
   .ox-btn {
     flex: 1; border: none; cursor: pointer; font-family: inherit; border-radius: 16px;
-    font-size: 34px; padding: 14px 0; font-weight: bold;
+    font-size: 31px; padding: 14px 0; font-weight: bold;
   }
   .ox-o { background: #c8f169; color: #3c6e0e; box-shadow: 0 4px 0 #9ccb3b; }
   .ox-x { background: #ffc4c4; color: #8e2323; box-shadow: 0 4px 0 #e58f8f; }
-  .q-feedback { display: none; text-align: center; font-size: 19px; font-weight: bold; margin-top: 14px; }
+  .q-feedback { display: none; text-align: center; font-size: 17px; font-weight: bold; margin-top: 14px; }
   .q-feedback.show { display: block; }
-  .session-points { text-align: center; font-size: 15px; color: #8a6414; font-weight: bold; margin-bottom: 10px; }
+  .session-points { text-align: center; font-size: 14px; color: #8a6414; font-weight: bold; margin-bottom: 10px; }
   .range-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 9px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px;
+    padding: 9px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 14px;
   }
   .range-row:last-child { border-bottom: none; }
-  .range-select-btn { flex: 0 0 auto; border: 2px solid #7fbc3f; background: #a8e063; color: #2f5410; font-family: inherit; font-size: 13px; font-weight: bold; border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
-  .range-active-badge { flex: 0 0 auto; font-size: 13px; font-weight: bold; color: #33691e; background: #dff2d0; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
-  .next-points { font-size: 13px; font-weight: bold; color: #8a6414; white-space: nowrap; }
+  .range-select-btn { flex: 0 0 auto; border: 2px solid #7fbc3f; background: #a8e063; color: #2f5410; font-family: inherit; font-size: 12px; font-weight: bold; border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+  .range-active-badge { flex: 0 0 auto; font-size: 12px; font-weight: bold; color: #33691e; background: #dff2d0; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+  .next-points { font-size: 12px; font-weight: bold; color: #8a6414; white-space: nowrap; }
 
   /* 写真 */
   .photo-items { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .photo-item-chip {
     border: 2px solid #d9c39a; background: #fff; color: #7a6a55; cursor: pointer;
-    font-family: inherit; font-size: 15px; padding: 8px 12px; border-radius: 999px;
+    font-family: inherit; font-size: 14px; padding: 8px 12px; border-radius: 999px;
   }
   .photo-item-chip.selected { background: #ffd3e0; border-color: #eda4bc; color: #7c2145; font-weight: bold; }
   .file-label {
     display: block; text-align: center; background: #ff9f43; color: #fff; cursor: pointer;
-    font-size: 20px; font-weight: bold; padding: 15px; border-radius: 14px; box-shadow: 0 4px 0 #e07f24;
+    font-size: 18px; font-weight: bold; padding: 15px; border-radius: 14px; box-shadow: 0 4px 0 #e07f24;
   }
   .file-label.disabled { background: #ccc; box-shadow: 0 4px 0 #aaa; }
   .photo-guide {
     display: none; background: #fdf0ec; border: 2px solid #e58f8f; color: #a33;
-    border-radius: 12px; font-size: 16px; font-weight: bold; text-align: center;
+    border-radius: 12px; font-size: 14px; font-weight: bold; text-align: center;
     padding: 10px; margin-bottom: 12px; line-height: 1.6;
   }
   .photo-guide.show { display: block; }
   .photo-items.need-select { outline: 3px solid #e58f8f; outline-offset: 4px; border-radius: 12px; }
   input[type="file"] { display: none; }
-  .photo-note { font-size: 12px; color: #a08b6d; line-height: 1.6; margin-top: 12px; }
+  .photo-note { font-size: 11px; color: #a08b6d; line-height: 1.6; margin-top: 12px; }
   .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  @media (min-width: 900px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
   .photo-thumb { background: #fff; border: 2px solid #f0dcbb; border-radius: 12px; padding: 6px; }
   .photo-thumb img { width: 100%; border-radius: 8px; display: block; }
-  .photo-thumb .meta { font-size: 12px; color: #7a6a55; margin-top: 5px; line-height: 1.5; }
+  .photo-thumb .meta { font-size: 11px; color: #7a6a55; margin-top: 5px; line-height: 1.5; }
   .photo-del {
     border: none; background: #f3e2e2; color: #a33; border-radius: 8px; cursor: pointer;
-    font-family: inherit; font-size: 12px; padding: 4px 10px; margin-top: 4px;
+    font-family: inherit; font-size: 11px; padding: 4px 10px; margin-top: 4px;
   }
-  .photo-empty { text-align: center; color: #a08b6d; font-size: 15px; padding: 14px 0; }
+  .photo-empty { text-align: center; color: #a08b6d; font-size: 14px; padding: 14px 0; }
 
   /* おうちの人・汎用テーブル */
   .parent h2 { color: #31567d; }
   .rate-row { margin-bottom: 12px; }
-  .rate-head { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 4px; }
+  .rate-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
   .rate-bar { background: #e8eef5; border-radius: 999px; height: 16px; overflow: hidden; }
   .rate-fill { height: 100%; background: linear-gradient(90deg, #6db3f2, #1e69d2); border-radius: 999px; }
-  .test-line { font-size: 19px; font-weight: bold; color: #31567d; text-align: center; }
-  .small-note { font-size: 12px; color: #a08b6d; text-align: center; margin-top: 14px; line-height: 1.6; }
-  table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .test-line { font-size: 17px; font-weight: bold; color: #31567d; text-align: center; }
+  .small-note { font-size: 11px; color: #a08b6d; text-align: center; margin-top: 14px; line-height: 1.6; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.data-table th, table.data-table td {
     border-bottom: 1px solid #eee0c3; padding: 7px 6px; text-align: left; line-height: 1.5;
   }
-  table.data-table th { color: #9a7b5f; font-size: 12px; }
+  table.data-table th { color: #9a7b5f; font-size: 11px; }
   .slot-row, .teach-row {
-    padding: 10px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px; line-height: 1.6;
+    padding: 10px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 14px; line-height: 1.6;
   }
   .slot-row:last-child, .teach-row:last-child { border-bottom: none; }
   .teach-row .teach-title { font-weight: bold; }
-  .teach-row .teach-meta { font-size: 12px; color: #a08b6d; }
-  .log-row { padding: 7px 2px; border-bottom: 1px dashed #eee0c3; font-size: 14px; line-height: 1.6; }
+  .teach-row .teach-meta { font-size: 11px; color: #a08b6d; }
+  .log-row { padding: 7px 2px; border-bottom: 1px dashed #eee0c3; font-size: 13px; line-height: 1.6; }
   .log-row:last-child { border-bottom: none; }
-  .equip-line { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 8px; font-size: 14px; color: #7a6a55; }
+  .equip-line { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 8px; font-size: 13px; color: #7a6a55; }
   .equip-line img { width: 54px; height: 54px; object-fit: contain; }
 
   /* ===== 第2弾の追加スタイル ===== */
-  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; margin-top: 6px; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 6px; }
   .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
   .score-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-  .score-head h3 { margin: 0; font-size: 18px; }
-  .score-total { margin-left: auto; font-size: 17px; font-weight: 800; }
+  .score-head h3 { margin: 0; font-size: 16px; }
+  .score-total { margin-left: auto; font-size: 15px; font-weight: 800; }
   .shop-series { font-weight: 800; margin: 14px 0 6px; color: #7a4a21; }
   .shop-row, .title-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #ecd9bd; }
   .shop-row:last-child, .title-row:last-child { border-bottom: none; }
-  .shop-icon, .title-icon { font-size: 24px; width: 34px; text-align: center; flex: none; }
+  .shop-icon, .title-icon { font-size: 22px; width: 34px; text-align: center; flex: none; }
   .shop-main, .title-main { flex: 1; display: flex; flex-direction: column; }
   .shop-desc { font-size: 12.5px; color: #9a7b5f; line-height: 1.5; }
   .shop-btn { margin-top: 0; flex: none; }
   .title-row { opacity: .62; }
   .title-row.earned { opacity: 1; }
-  .new-banner { background: #e7f6df; border: 2px solid #4c9a2a; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
-  .new-banner-title { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+  .new-banner { background: #e7f6df; border: 2px solid #4c9a2a; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.7; }
+  .new-banner-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
   .new-banner-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .new-banner-btns .ack-btn { margin-top: 0; }
   .kp-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -459,11 +465,11 @@
   .kp-cell.kp-ok { background: #e2f3d5; border-color: #9ccc7a; }
   .kp-cell.kp-mid { background: #fdf3d0; border-color: #e3cf7a; }
   .kp-cell.kp-bad { background: #fbe0e0; border-color: #e5a3a3; }
-  .hw-missing { display: block; color: #c0392b; font-size: 13px; margin-top: 2px; }
+  .hw-missing { display: block; color: #c0392b; font-size: 12px; margin-top: 2px; }
   .quiz-btn { margin-top: 0; flex: none; }
   .rq-choice { display: block; width: 100%; margin: 6px 0; }
-  .teach-body { font-size: 14px; line-height: 1.8; margin-top: 6px; }
-  .teach-memo { width: 100%; box-sizing: border-box; margin-top: 8px; font-size: 14px; border: 1.5px solid #d8c9ae; border-radius: 10px; padding: 8px; font-family: inherit; }
+  .teach-body { font-size: 13px; line-height: 1.8; margin-top: 6px; }
+  .teach-memo { width: 100%; box-sizing: border-box; margin-top: 8px; font-size: 13px; border: 1.5px solid #d8c9ae; border-radius: 10px; padding: 8px; font-family: inherit; }
   .teach-btns { display: flex; gap: 8px; margin-top: 6px; }
   .teach-btns .ack-btn { margin-top: 0; }
   .teach-row.on-hold { opacity: .6; }
@@ -539,10 +545,10 @@
       </div>
 
       <div class="card" data-todo-go="test" style="cursor:pointer" role="button" aria-label="次のテストの予定：12月度マンスリー確認テスト、12月15日。タップでテスト対策を見る">
-        <div style="font-size:12px; font-weight:bold; color:#ea580c;">📅 次のテストの予定</div>
-        <div class="test-line" style="text-align:left; font-size:20px;">12月度マンスリー確認テスト</div>
-        <div class="test-line" style="text-align:left; font-size:15px; color:#7a6a55;">12月15日（火）</div>
-        <div class="test-line" style="text-align:left; font-size:26px; margin-top:4px;" id="test-countdown-daily">あと16日</div>
+        <div style="font-size: 11px; font-weight:bold; color:#ea580c;">📅 次のテストの予定</div>
+        <div class="test-line" style="text-align:left; font-size: 18px;">12月度マンスリー確認テスト</div>
+        <div class="test-line" style="text-align:left; font-size: 14px; color:#7a6a55;">12月15日（火）</div>
+        <div class="test-line" style="text-align:left; font-size: 23px; margin-top:4px;" id="test-countdown-daily">あと16日</div>
       </div>
 
       <div class="hero-monster-row">
@@ -579,7 +585,7 @@
       </div>
       <div class="card parent" id="coaching-today-card" style="display:none">
         <h2>💬 声かけのヒント</h2>
-        <div id="coaching-hint-today" style="font-size:15px; line-height:1.8;"></div>
+        <div id="coaching-hint-today" style="font-size: 14px; line-height:1.8;"></div>
       </div>
       <div class="card" id="kiso-card">
         <h2>🏃 基礎トレ（今日の分）</h2>
@@ -598,10 +604,10 @@
         <div class="chest-box">
           <div class="chest-big">🗝️✨</div>
           <div class="chest-title">宝箱が開いた！</div>
-          <p style="font-size:14px; font-weight:bold; margin:4px 0 0;">宝箱の中身は… <span style="color:#b45309;">🪙 コインを 10まい てにいれた！</span></p>
+          <p style="font-size: 13px; font-weight:bold; margin:4px 0 0;">宝箱の中身は… <span style="color:#b45309;">🪙 コインを 10まい てにいれた！</span></p>
         </div>
         <div class="join-box">きいろスライムが なかまになった！</div>
-        <p style="font-size:15px; font-weight:bold; margin:0;">今日のクエストは全部クリア！今日はもう課しません。よくがんばったね！</p>
+        <p style="font-size: 14px; font-weight:bold; margin:0;">今日のクエストは全部クリア！今日はもう課しません。よくがんばったね！</p>
         <div class="clear-chips" id="quest-clear-chips"></div>
       </div>
 
@@ -647,7 +653,7 @@
       </div>
       <div class="card">
         <h2>📚 宿題</h2>
-        <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">宿題はクエストとは別のエリアです。それぞれのグループは、書かれている日の授業に向けた宿題（前の授業で出た分）で、期限はその授業の前日まで。ペースの目安は「出てから2日くらいで終わらせる」です。</p>
+        <p style="font-size: 13px; line-height:1.7; margin:0 0 10px;">宿題はクエストとは別のエリアです。それぞれのグループは、書かれている日の授業に向けた宿題（前の授業で出た分）で、期限はその授業の前日まで。ペースの目安は「出てから2日くらいで終わらせる」です。</p>
         <div id="homework-pace-banner"></div>
         <div id="homework-summary"></div>
         <div id="homework-list"></div>
@@ -660,8 +666,8 @@
       <div class="card">
         <h2>🎯 次のテスト</h2>
         <div class="test-line">12月度マンスリー確認テスト</div>
-        <div class="test-line" style="font-size:15px; color:#7a6a55;">12月15日（火）</div>
-        <div class="test-line" style="font-size:26px; margin-top:4px;" id="test-countdown">あと16日</div>
+        <div class="test-line" style="font-size: 14px; color:#7a6a55;">12月15日（火）</div>
+        <div class="test-line" style="font-size: 23px; margin-top:4px;" id="test-countdown">あと16日</div>
       </div>
       <div class="card">
         <h2 style="text-align:center">👹 ラスボス</h2>
@@ -686,7 +692,7 @@
       </div>
       <div class="card">
         <h2>📜 作戦の書（12月テスト）</h2>
-        <div id="advice-full" style="font-size:15px; line-height:1.9;"></div>
+        <div id="advice-full" style="font-size: 14px; line-height:1.9;"></div>
       </div>
       <div class="card">
         <h2>📋 間違えた問題</h2>
@@ -698,7 +704,7 @@
     <div class="tab-panel" id="tab-revenge">
       <div class="card">
         <h2>🔁 ふくしゅう（今日の分 <span id="review-due-count">16</span>件）</h2>
-        <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">前に間違えた問題が、間隔を空けて出てきます。正解するとコイン+1枚。間隔を空けて2回続けて正解すると🎓卒業でボーナス+5枚です。</p>
+        <p style="font-size: 13px; line-height:1.7; margin:0 0 10px;">前に間違えた問題が、間隔を空けて出てきます。正解するとコイン+1枚。間隔を空けて2回続けて正解すると🎓卒業でボーナス+5枚です。</p>
         <div id="review-area"></div>
       </div>
     </div>
@@ -771,21 +777,21 @@
       <div id="scores-list"></div>
       <div class="card parent" id="score-form-card" style="display:none">
         <h2>📝 成績の登録（おうちの人）</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px;">
-          <select id="score-test-select" style="font-size:14px; padding:6px;"></select>
-          <select id="score-subject" style="font-size:14px; padding:6px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size: 13px;">
+          <select id="score-test-select" style="font-size: 13px; padding:6px;"></select>
+          <select id="score-subject" style="font-size: 13px; padding:6px;">
             <option>算数</option><option>国語</option><option>理科</option><option>社会</option>
           </select>
-          <label>点数 <input id="score-value" type="number" step="0.5" style="width:80px; font-size:14px; padding:6px;"></label>
-          <label>満点 <input id="score-max" type="number" step="1" style="width:70px; font-size:14px; padding:6px;"></label>
-          <label>平均 <input id="score-avg" type="number" step="0.1" style="width:80px; font-size:14px; padding:6px;"></label>
-          <label>偏差値 <input id="score-dev" type="number" step="0.1" style="width:80px; font-size:14px; padding:6px;"></label>
+          <label>点数 <input id="score-value" type="number" step="0.5" style="width:80px; font-size: 13px; padding:6px;"></label>
+          <label>満点 <input id="score-max" type="number" step="1" style="width:70px; font-size: 13px; padding:6px;"></label>
+          <label>平均 <input id="score-avg" type="number" step="0.1" style="width:80px; font-size: 13px; padding:6px;"></label>
+          <label>偏差値 <input id="score-dev" type="number" step="0.1" style="width:80px; font-size: 13px; padding:6px;"></label>
           <button class="ack-btn" id="btn-score-add" style="margin-top:0;">登録する</button>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px; margin-top:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size: 13px; margin-top:10px;">
           <span>新しいテスト:</span>
-          <input id="score-newtest-name" type="text" placeholder="テスト名" style="font-size:14px; padding:6px; width:220px;">
-          <input id="score-newtest-date" type="date" style="font-size:14px; padding:6px;">
+          <input id="score-newtest-name" type="text" placeholder="テスト名" style="font-size: 13px; padding:6px; width:220px;">
+          <input id="score-newtest-date" type="date" style="font-size: 13px; padding:6px;">
           <button class="ack-btn" id="btn-test-add" style="margin-top:0;">テストを追加</button>
         </div>
         <p class="small-note" style="text-align:left;" id="score-form-status"></p>
@@ -828,7 +834,7 @@
       </div>
       <div class="card parent">
         <h2>📥 取り込みの依頼</h2>
-        <p style="font-size:14px; line-height:1.7; margin:0 0 8px;">新しいスキャンやメールが届いたら、取り込みを依頼できます。依頼はMuse側の見守りが受け取ります。</p>
+        <p style="font-size: 13px; line-height:1.7; margin:0 0 8px;">新しいスキャンやメールが届いたら、取り込みを依頼できます。依頼はMuse側の見守りが受け取ります。</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="ack-btn" id="btn-scan-request" style="margin-top:0;">スキャン更新を依頼</button>
           <button class="ack-btn" id="btn-mail-request" style="margin-top:0;">メール取り込みを依頼</button>
@@ -842,7 +848,7 @@
       <div class="card parent">
         <h2>🎯 次のテスト</h2>
         <div class="test-line">12月度マンスリー確認テスト（12月15日）</div>
-        <div class="test-line" style="font-size:24px; margin-top:4px;" id="test-countdown-parent">あと16日</div>
+        <div class="test-line" style="font-size: 22px; margin-top:4px;" id="test-countdown-parent">あと16日</div>
       </div>
       <div class="card parent">
         <h2>📊 攻略状況（テスト範囲 全体29%）</h2>
@@ -871,13 +877,13 @@
       </div>
       <div class="card parent">
         <h2>🦸 勇者の段階の内訳</h2>
-        <div id="progress-hero-detail" style="font-size:15px; line-height:1.9;"></div>
+        <div id="progress-hero-detail" style="font-size: 14px; line-height:1.9;"></div>
         <h3>逓減のルール</h3>
-        <p style="font-size:14px; line-height:1.8; margin:0;">同じ問題を同じ日に繰り返すと、その問題のがんばりポイントは減っていきます。正解は 10点→5点→2点→1点→0点、不正解は 3点→1点→0点（正解と不正解は別々に数え、日が変わると戻ります）。基礎トレは対象外です。</p>
+        <p style="font-size: 13px; line-height:1.8; margin:0;">同じ問題を同じ日に繰り返すと、その問題のがんばりポイントは減っていきます。正解は 10点→5点→2点→1点→0点、不正解は 3点→1点→0点（正解と不正解は別々に数え、日が変わると戻ります）。基礎トレは対象外です。</p>
       </div>
       <div class="card parent">
         <h2>💬 声かけのヒント</h2>
-        <div id="coaching-hint" style="font-size:15px; line-height:1.8;"></div>
+        <div id="coaching-hint" style="font-size: 14px; line-height:1.8;"></div>
       </div>
       <div class="card parent">
         <h2>⚔️ 今日のクエスト消化状況</h2>
@@ -923,7 +929,7 @@
     <div class="tab-panel" id="tab-teach">
       <div class="card parent">
         <h2>🎓 教える（つまずきポイント16件）</h2>
-        <p style="font-size:14px; line-height:1.7; margin:0 0 10px;">つまずきポイントごとに、何を教えるとよいかと教え方のコツをまとめました。教えたら「父が教えた」「母が教えた」を押してください。あとでやる項目は「保留にする」を押して、理由などをメモに残せます。プリント（ポスター）が対応する項目には、項目の中にプリントへの案内が出ます。</p>
+        <p style="font-size: 13px; line-height:1.7; margin:0 0 10px;">つまずきポイントごとに、何を教えるとよいかと教え方のコツをまとめました。教えたら「父が教えた」「母が教えた」を押してください。あとでやる項目は「保留にする」を押して、理由などをメモに残せます。プリント（ポスター）が対応する項目には、項目の中にプリントへの案内が出ます。</p>
         <div id="teach-list"></div>
         <p class="snapshot-note">全文は現行アプリの登録内容（11月29日時点）です。メモと保留はこの端末に保存されます。並び順は登録順です。</p>
       </div>
@@ -938,7 +944,7 @@
   <section id="screen-photo" class="screen">
     <div class="card">
       <h2>📷 写真をとる</h2>
-      <p style="font-size:16px; margin:0 0 10px;">どの宿題の写真か、選んでね。</p>
+      <p style="font-size: 14px; margin:0 0 10px;">どの宿題の写真か、選んでね。</p>
       <div class="photo-items" id="photo-items"></div>
       <p class="photo-guide" id="photo-guide">さきに、どの宿題の写真か選んでね</p>
       <label class="file-label" id="file-label" for="photo-input">📸 カメラでとる</label>
@@ -1321,10 +1327,10 @@ function sbFetchTable(client, table, select, orderCols) {
 /* 写真の unit_label（例: 「理科 デイリーステップ4（12月3日…）」）を
    教科と項目名へ分ける。スペースが無いラベルは項目名だけとして扱う。 */
 function sbParseUnitLabel(label) {
-  var main = String(label || "").split("（")[0];
+  var main = String(label || "").split("（")[0].replace(/　/g, " ");
   var sp = main.indexOf(" ");
-  if (sp > 0) return { subject: main.slice(0, sp), name: main.slice(sp + 1) };
-  return { subject: "", name: main };
+  if (sp > 0) return { subject: main.slice(0, sp), name: main.slice(sp + 1).replace(/\s+$/, "") };
+  return { subject: "", name: main.replace(/\s+$/, "") };
 }
 
 function sbLoadGameData() {
@@ -2536,8 +2542,8 @@ function renderScheduleTests() {
     btn.textContent = sbShowPastTests ? "終了したものを隠す" : "終了したものも表示（" + past.length + "件）";
     if (!btn.dataset.bound) { btn.dataset.bound = "1"; btn.addEventListener("click", function () { sbShowPastTests = !sbShowPastTests; renderScheduleTests(); }); }
   }
-  if (!list.length) { box.innerHTML = "<p style='font-size:14px;'>テストはまだ登録されていません。</p>"; return; }
-  if (!shown.length) { box.innerHTML = "<p style='font-size:14px;'>今後のテストはまだ登録されていません。</p>"; return; }
+  if (!list.length) { box.innerHTML = "<p style='font-size: 13px;'>テストはまだ登録されていません。</p>"; return; }
+  if (!shown.length) { box.innerHTML = "<p style='font-size: 13px;'>今後のテストはまだ登録されていません。</p>"; return; }
   box.innerHTML = shown.map(function (t) {
     var dd = Math.round((new Date(t.date + "T00:00:00") - new Date(today + "T00:00:00")) / 86400000);
     var badge, color;
@@ -2545,7 +2551,7 @@ function renderScheduleTests() {
     else if (dd <= 14) { badge = "あと" + dd + "日"; color = "#dc2626"; }
     else if (dd <= 21) { badge = "あと" + dd + "日"; color = "#ea580c"; }
     else { badge = "あと" + dd + "日"; color = "#9a7b5f"; }
-    return "<div class='hw-summary-row'><span style='flex:1;'><b>" + escHtml(t.name) + "</b><br><span style='font-size:13px; color:#7a6a55;'>" + escHtml(t.date) + (t.note ? "／" + escHtml(t.note) : "") + "</span></span><span class='pace-badge' style='color:" + color + "; font-weight:bold;'>" + badge + "</span></div>";
+    return "<div class='hw-summary-row'><span style='flex:1;'><b>" + escHtml(t.name) + "</b><br><span style='font-size: 12px; color:#7a6a55;'>" + escHtml(t.date) + (t.note ? "／" + escHtml(t.note) : "") + "</span></span><span class='pace-badge' style='color:" + color + "; font-weight:bold;'>" + badge + "</span></div>";
   }).join("");
 }
 function sbMoveCommonPanels() {
@@ -2908,11 +2914,11 @@ function renderReview(state) {
   var area = document.getElementById("review-area");
   var due = reviewDueList(DB);
   if (MODE !== "kid") {
-    area.innerHTML = "<p style='font-size:15px;'>今日の分は " + due.length + "件です。おうちの人モードでは回答できません。</p>";
+    area.innerHTML = "<p style='font-size: 14px;'>今日の分は " + due.length + "件です。おうちの人モードでは回答できません。</p>";
     return;
   }
   if (due.length === 0) {
-    area.innerHTML = "<p style='font-size:17px; text-align:center;'>🎉 今日のふくしゅうは全部終わったよ！</p>";
+    area.innerHTML = "<p style='font-size: 15px; text-align:center;'>🎉 今日のふくしゅうは全部終わったよ！</p>";
     return;
   }
   if (reviewIndex >= due.length) reviewIndex = 0;
@@ -2922,7 +2928,7 @@ function renderReview(state) {
   area.innerHTML =
     "<div class='q-progress'>" + (reviewIndex + 1) + "／" + due.length + "件" +
     (st.streak > 0 ? "（間隔を空けて " + st.streak + "回正解中）" : "") + "</div>" +
-    "<div class='q-prompt' style='font-size:19px;'>" + def.prompt + "</div>" +
+    "<div class='q-prompt' style='font-size: 17px;'>" + def.prompt + "</div>" +
     "<button class='go-btn' id='btn-review-answer'>こたえを見る</button>" +
     "<div class='q-answer' id='review-answer'></div>" +
     "<div class='ox-row' id='review-ox'>" +
@@ -3168,7 +3174,7 @@ function renderRecords(state) {
   var todays = DB.attempts.filter(function (a) { return a.date === t; })
     .sort(function (a, b) { return a.seq - b.seq; });
   if (todays.length === 0) {
-    todayBox.innerHTML = "<p style='font-size:15px;'>今日の記録はまだありません。</p>";
+    todayBox.innerHTML = "<p style='font-size: 14px;'>今日の記録はまだありません。</p>";
     return;
   }
   var lhtml = "";
@@ -3350,7 +3356,7 @@ function renderScores() {
     t.scores.forEach(function (s) { total += s.score; if (s.max) totalMax += s.max; });
     var rows = t.scores.map(function (s) {
       return "<tr><td><span class='hw-subject subj-" + s.subject + "'>" + s.subject + "</span></td>" +
-        "<td><b>" + s.score + "</b>" + (s.max ? "<span style='color:#9a7b5f; font-size:12px;'>／" + s.max + "</span>" : "") + "</td>" +
+        "<td><b>" + s.score + "</b>" + (s.max ? "<span style='color:#9a7b5f; font-size: 11px;'>／" + s.max + "</span>" : "") + "</td>" +
         "<td>" + (s.avg != null ? s.avg : "—") + "</td><td>" + (s.dev != null ? s.dev : "—") + "</td></tr>";
     }).join("");
     var notes = t.scores.filter(function (s) { return s.note; }).map(function (s) {
@@ -3429,8 +3435,8 @@ function renderShop(state) {
   var box = document.getElementById("coin-shop");
   if (!box) return;
   var unlocked = shopUnlockedSeries();
-  var html = "<p style='font-size:14px; line-height:1.7; margin:0 0 8px;'>コインは、ふくしゅうで正解すると1まい、問題が🎓卒業するとボーナス5まい、クエスト全クリアの宝箱で10まい貯まるよ。あと、がんばりポイントが100点たまるごとに、自動で1まいに変わるよ。貯めたコインで、勇者の飾りと交換できるよ（飾りは段階の装備とは別のものだよ）。</p>";
-  html += "<div class='coin-line' style='text-align:left; font-size:17px;'>🪙 コイン " + state.coins + "枚</div>";
+  var html = "<p style='font-size: 13px; line-height:1.7; margin:0 0 8px;'>コインは、ふくしゅうで正解すると1まい、問題が🎓卒業するとボーナス5まい、クエスト全クリアの宝箱で10まい貯まるよ。あと、がんばりポイントが100点たまるごとに、自動で1まいに変わるよ。貯めたコインで、勇者の飾りと交換できるよ（飾りは段階の装備とは別のものだよ）。</p>";
+  html += "<div class='coin-line' style='text-align:left; font-size: 15px;'>🪙 コイン " + state.coins + "枚</div>";
   [1, 2, 3, 4].forEach(function (s) {
     var items = SHOP_ITEMS.filter(function (it) { return it.series === s; })
       .slice().sort(function (a, b) { return a.price - b.price; });
@@ -3601,8 +3607,8 @@ function renderSupport() {
   if (!SUPPORT_MESSAGES.length) { card.style.display = "none"; return; }
   card.style.display = "block";
   document.getElementById("support-list").innerHTML = SUPPORT_MESSAGES.map(function (m, i) {
-    if (i === 0) return "<p style='font-size:20px; font-weight:bold; line-height:1.8; margin:0 0 8px;'>📣 " + escHtml(m) + "</p>";
-    return "<p style='font-size:13px; color:#7a6a55; line-height:1.7; margin:0 0 4px; border-top:1px dashed #ecd9b8; padding-top:6px;'>📣 " + escHtml(m) + "</p>";
+    if (i === 0) return "<p style='font-size: 18px; font-weight:bold; line-height:1.8; margin:0 0 8px;'>📣 " + escHtml(m) + "</p>";
+    return "<p style='font-size: 12px; color:#7a6a55; line-height:1.7; margin:0 0 4px; border-top:1px dashed #ecd9b8; padding-top:6px;'>📣 " + escHtml(m) + "</p>";
   }).join("");
 }
 var NEW_PROBLEMS = { total: 42, lines: ["理科 430-30 の項目 22件", "算数B 41B-30「深さの変化」のユニット 20件"] };
@@ -3654,7 +3660,7 @@ function renderWrongLists(state) {
       if (groups[sub]) groups[sub].push(r.label);
     }
   });
-  var html = "<p style='font-size:14px; line-height:1.7; margin:0 0 8px;'>取り戻した問題：" + state.bossRecovered + "／" + BOSS_TARGET + "件。ふくしゅうややり直しで取り戻すと、ラスボスのHPが減ります。回答もがんばりポイント（できた+10点・できなかった+3点）になって、段階アップにも効きます。</p>";
+  var html = "<p style='font-size: 13px; line-height:1.7; margin:0 0 8px;'>取り戻した問題：" + state.bossRecovered + "／" + BOSS_TARGET + "件。ふくしゅうややり直しで取り戻すと、ラスボスのHPが減ります。回答もがんばりポイント（できた+10点・できなかった+3点）になって、段階アップにも効きます。</p>";
   Object.keys(groups).forEach(function (sub) {
     if (!groups[sub].length) return;
     html += "<div class='shop-series'><span class='hw-subject subj-" + sub + "'>" + sub + "</span> " + groups[sub].length + "件</div>" +
@@ -4086,7 +4092,7 @@ function renderHomework() {
       }
       var photoBtn = "";
       var photoName = it.subject + " " + it.name;
-      if (chip !== "done" && PHOTO_ITEMS.indexOf(photoName) >= 0) {
+      if (chip !== "done" && findPhotoItem(photoName)) {
         photoBtn = "<button class='round-btn' data-hw-photo='" + photoName + "' title='写真をとる' aria-label='" + photoName + "の写真をとる'>📷</button>";
       }
       var checkBtn = hwCheckButtonHtml(g.lessonDate, it, chip === "done");
@@ -4112,7 +4118,7 @@ document.addEventListener("click", function (ev) {
   var btn = ev.target && ev.target.closest ? ev.target.closest("[data-hw-photo]") : null;
   if (!btn) return;
   var name = btn.getAttribute("data-hw-photo");
-  if (PHOTO_ITEMS.indexOf(name) >= 0) selectedPhotoItem = name;
+  selectPhotoItem(name);
   renderPhotoItems();
   renderPhotos();
   showScreen("screen-photo");
@@ -4186,7 +4192,7 @@ function startReadQuiz(subject) {
   if (MODE === "kid" && sbWritesEnabled()) {
     var card = document.getElementById("read-quiz-card");
     card.style.display = "block";
-    document.getElementById("read-quiz-area").innerHTML = "<p style='font-size:15px;'>クイズを よみこみ中…</p>";
+    document.getElementById("read-quiz-area").innerHTML = "<p style='font-size: 14px;'>クイズを よみこみ中…</p>";
     card.scrollIntoView({ behavior: "smooth", block: "center" });
     sbFetchReadQuiz(subject, quiz.week).then(function (remote) {
       if (remote && remote.questions.length > 0) startReadQuizRpc(subject, quiz, remote);
@@ -4209,11 +4215,11 @@ function renderReadQuiz() {
   var title = readQuizState.quiz.subject + "「テキストを読む」" + (readQuizState.quiz.title ? "：" + readQuizState.quiz.title : "") +
     "（" + readQuizState.quiz.week + "）";
   if (MODE !== "kid") {
-    area.innerHTML = "<p style='font-size:15px;'>" + escHtml(title) + "のクイズ（全" + readQuizState.quiz.questions.length + "問）。おうちの人モードでは回答できません。</p>";
+    area.innerHTML = "<p style='font-size: 14px;'>" + escHtml(title) + "のクイズ（全" + readQuizState.quiz.questions.length + "問）。おうちの人モードでは回答できません。</p>";
     return;
   }
   area.innerHTML = "<div class='q-progress'>" + escHtml(title) + "　" + (readQuizState.idx + 1) + "／" + readQuizState.quiz.questions.length + "問</div>" +
-    "<div class='q-prompt' style='font-size:19px;'>" + escHtml(q.prompt) + "</div>" +
+    "<div class='q-prompt' style='font-size: 17px;'>" + escHtml(q.prompt) + "</div>" +
     "<div id='rq-choices'>" + q.choices.map(function (c, i) {
       return "<button class='go-btn rq-choice' data-choice='" + i + "'>" + escHtml(c) + "</button>";
     }).join("") + "</div><div class='q-feedback' id='rq-feedback'></div>";
@@ -4225,7 +4231,7 @@ function renderReadQuiz() {
         if (readQuizState.idx + 1 >= readQuizState.quiz.questions.length) {
           DB.readQuizDone[readQuizState.quiz.subject] = true;
           saveDb(DB);
-          area.innerHTML = "<p style='font-size:17px; text-align:center;'>🎉 全問正解！「テキストを読む」は完了です。</p>";
+          area.innerHTML = "<p style='font-size: 15px; text-align:center;'>🎉 全問正解！「テキストを読む」は完了です。</p>";
           readQuizState = null;
           renderApp();
         } else {
@@ -4279,7 +4285,7 @@ function renderReadQuizRpc() {
   var q = rpc.questions[readQuizState.idx];
   var title = rpc.subject + "「テキストを読む」" + (rpc.title ? "：" + rpc.title : "") + "（" + rpc.weekLabel + "）";
   area.innerHTML = "<div class='q-progress'>" + escHtml(title) + "　" + (readQuizState.idx + 1) + "／" + rpc.questions.length + "問</div>" +
-    "<div class='q-prompt' style='font-size:19px;'>" + escHtml(q.prompt) + "</div>" +
+    "<div class='q-prompt' style='font-size: 17px;'>" + escHtml(q.prompt) + "</div>" +
     "<div id='rq-choices'>" + (q.choices || []).map(function (c, i) {
       return "<button class='go-btn rq-choice' data-choice='" + i + "'>" + escHtml(c) + "</button>";
     }).join("") + "</div><div class='q-feedback' id='rq-feedback'></div>";
@@ -4297,7 +4303,7 @@ function renderReadQuizRpc() {
 }
 function submitReadQuizRpc(rpc) {
   var area = document.getElementById("read-quiz-area");
-  area.innerHTML = "<p style='font-size:16px; text-align:center;'>答え合わせ中…</p>";
+  area.innerHTML = "<p style='font-size: 14px; text-align:center;'>答え合わせ中…</p>";
   /* 宣言（declare_unit）が先に届いている必要があるため、送信待ちを流してから採点する */
   sbFlushQueue().then(function () {
     return sbSubmitReadQuiz(rpc.unitKey, rpc.subject, rpc.weekLabel, rpc.answers);
@@ -4319,17 +4325,17 @@ function finishReadQuizRpc(res, rpc) {
   if (data.passed) {
     DB.readQuizDone[rpc.subject] = true;
     saveDb(DB);
-    area.innerHTML = "<p style='font-size:17px; text-align:center;'>🎉 全問正解！「テキストを読む」は完了です。</p>";
+    area.innerHTML = "<p style='font-size: 15px; text-align:center;'>🎉 全問正解！「テキストを読む」は完了です。</p>";
     readQuizState = null;
     renderApp();
   } else {
     var marks = {};
     (data.results || []).forEach(function (r) { marks[r.questionId] = r.correct; });
-    var html = "<p style='font-size:16px;'>答え合わせの結果：" + (data.correctCount || 0) + "／" + (data.total || rpc.questions.length) + "問 正解</p>";
+    var html = "<p style='font-size: 14px;'>答え合わせの結果：" + (data.correctCount || 0) + "／" + (data.total || rpc.questions.length) + "問 正解</p>";
     rpc.questions.forEach(function (q, i) {
       html += "<div class='log-row'>問" + (i + 1) + "：" + (marks[q.id] ? "○" : "×") + "</div>";
     });
-    html += "<p style='font-size:15px;'>もう一回テキストを読んでから、挑戦してね。</p>";
+    html += "<p style='font-size: 14px;'>もう一回テキストを読んでから、挑戦してね。</p>";
     area.innerHTML = html;
     readQuizState = null;
     setTimeout(function () {
@@ -4339,7 +4345,7 @@ function finishReadQuizRpc(res, rpc) {
 }
 function failReadQuizRpc(msg) {
   var area = document.getElementById("read-quiz-area");
-  area.innerHTML = "<p style='font-size:15px;'>答え合わせができませんでした（" + escHtml(msg) + "）。オンラインに戻ってから、もう一度挑戦してね。</p>";
+  area.innerHTML = "<p style='font-size: 14px;'>答え合わせができませんでした（" + escHtml(msg) + "）。オンラインに戻ってから、もう一度挑戦してね。</p>";
   readQuizState = null;
 }
 
@@ -4361,7 +4367,7 @@ function renderResultPanel() {
   });
   var needCount = RESULT_WARNS.length + RESULT_TODOS.length + RESULT_UNVERIFIABLES.length;
   if (needCount > 0) {
-    html = "<p style='font-size:14px; line-height:1.6; margin:0 0 8px;'>対応が必要な件だけを表示しています（未確認 " + needCount + "件）。状態が解消する新しい写真の確認が来ると、ここから消えます。</p>" + html;
+    html = "<p style='font-size: 13px; line-height:1.6; margin:0 0 8px;'>対応が必要な件だけを表示しています（未確認 " + needCount + "件）。状態が解消する新しい写真の確認が来ると、ここから消えます。</p>" + html;
   }
   RESULT_TODOS.forEach(function (t) {
     html += "<div class='result-todo'><div class='todo-title'>⚠️ まだ完了していません</div>" +
@@ -4385,7 +4391,7 @@ function renderResultPanel() {
   box.querySelectorAll("[data-todo-photo]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-todo-photo");
-      if (PHOTO_ITEMS.indexOf(name) >= 0) selectedPhotoItem = name;
+      selectPhotoItem(name);
       renderPhotoItems();
       renderPhotos();
       showScreen("screen-photo");
@@ -4407,6 +4413,37 @@ var PHOTO_ITEMS = [
 var PHOTO_KEY = "sapixProtoPhotosV1";
 var selectedPhotoItem = null;
 var memoryPhotos = null;
+
+/* 項目名の表記ゆれ（全角英数・全角空白・空白の重なり・前後の空白）を
+   吸収する正規化キー。写真の受け渡しは名称の完全一致に依存しない。 */
+function photoNameKey(name) {
+  return String(name == null ? "" : name)
+    .replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/　/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^\s+|\s+$/g, "");
+}
+function findPhotoItem(name) {
+  var key = photoNameKey(name);
+  if (!key) return null;
+  for (var i = 0; i < PHOTO_ITEMS.length; i++) {
+    if (photoNameKey(PHOTO_ITEMS[i]) === key) return PHOTO_ITEMS[i];
+  }
+  return null;
+}
+/* 項目に紐づく導線（宿題ボードの📷・結果パネルの「丸付けを行う」）から
+   写真画面を開くときの選択受け渡し。正規化して照合し、一覧に無い名前は
+   その場で一覧へ足して選択する。押した項目が必ず選択済みになり、
+   写真画面でもう一度選び直す二度手間にならない。 */
+function selectPhotoItem(name) {
+  var found = findPhotoItem(name);
+  if (found) { selectedPhotoItem = found; return; }
+  var cleaned = photoNameKey(name);
+  if (cleaned) {
+    PHOTO_ITEMS.push(cleaned);
+    selectedPhotoItem = cleaned;
+  }
+}
 
 function loadPhotos() {
   if (memoryPhotos) return memoryPhotos;
