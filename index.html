@@ -239,6 +239,48 @@
   .status-chip.warn { background: #fbd9d3; color: #a33327; }
   .status-chip.progress { background: #fff0bf; color: #8a6414; }
 
+  /* ペース表示（フェーズ1第3弾） */
+  .pace-badge {
+    flex: 0 0 auto; font-size: 12px; font-weight: bold; border-radius: 999px;
+    padding: 3px 10px; white-space: nowrap;
+  }
+  .pace-badge.done, .pace-badge.ontrack { background: #dff2d0; color: #33691e; }
+  .pace-badge.behind { background: #fbd9d3; color: #a33327; }
+  .hw-summary-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 2px; border-bottom: 1px dashed #ecd9b8; font-size: 15px;
+  }
+  .hw-summary-row:last-child { border-bottom: none; }
+  .ds-pace {
+    margin-top: 10px; border-radius: 12px; padding: 9px 12px;
+    font-size: 15px; font-weight: bold; line-height: 1.55;
+  }
+  .ds-pace.ok { background: #dff2d0; color: #33691e; }
+  .ds-pace.bad { background: #fbd9d3; color: #a33327; }
+  .ds-pace .ds-pace-sub { display: block; font-size: 12px; opacity: .85; }
+
+  /* 冒険の地図（フェーズ1第3弾） */
+  .map-legend { font-size: 12px; font-weight: bold; color: #9a7b5f; line-height: 1.7; margin: 2px 0 4px; }
+  .map-area { background: #fdf3dd; border-radius: 16px; padding: 10px; margin-top: 10px; }
+  .map-area-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: bold; color: #7a4a21; }
+  .map-opened {
+    background: #fff; border: 1px solid #ecd9b8; color: #9a7b5f;
+    font-size: 11px; font-weight: bold; border-radius: 999px; padding: 2px 9px;
+  }
+  .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  @media (min-width: 640px) { .map-grid { grid-template-columns: repeat(4, 1fr); } }
+  .map-tile { border-radius: 12px; padding: 9px 4px; text-align: center; border: 2px solid transparent; }
+  .map-tile .map-icon { font-size: 21px; line-height: 1; }
+  .map-tile .map-subject { font-size: 12px; font-weight: bold; margin-top: 4px; line-height: 1.3; }
+  .map-tile .map-rate { font-size: 17px; font-weight: bold; line-height: 1.2; }
+  .map-tile .map-state { font-size: 10px; font-weight: bold; line-height: 1.35; }
+  .map-tile .map-count { font-size: 10px; font-weight: bold; opacity: .8; line-height: 1.35; }
+  .map-tile.t-done { background: #4c9a2a; color: #fff; border-color: #3c7a1e; }
+  .map-tile.t-mid { background: #dceefb; color: #1c4e79; border-color: #a9cdea; }
+  .map-tile.t-start { background: #fff0bf; color: #8a6414; border-color: #ecd28a; }
+  .map-tile.t-none { background: #f1ece0; color: #a08b6d; border-color: #e3dac4; }
+  .map-foot { font-size: 12px; color: #a08b6d; line-height: 1.7; margin-top: 10px; }
+
   /* れんしゅう */
   .q-progress { text-align: center; font-size: 15px; color: #9a7b5f; margin-bottom: 8px; }
   .q-points {
@@ -446,6 +488,7 @@
       <div class="card">
         <h2>⚔️ 今日のクエスト</h2>
         <div id="quest-rows"></div>
+        <div id="ds-pace-kid"></div>
       </div>
 
       <div class="card">
@@ -498,8 +541,9 @@
       </div>
       <div class="card">
         <h2>📚 宿題</h2>
+        <div id="homework-summary"></div>
         <div id="homework-list"></div>
-        <p class="snapshot-note">宿題の状態は11月29日時点のスナップショットです。本番では写真の確認と練習の記録から自動で判定されます。</p>
+        <p class="snapshot-note">宿題の状態とペース表示は11月29日時点のスナップショットです。本番では写真の確認と練習の記録から自動で判定されます。</p>
       </div>
     </div>
 
@@ -517,6 +561,10 @@
         <div class="bar-outer"><div class="bar-inner boss" id="boss-hp-bar" style="width:94%"></div></div>
         <div class="bar-label" style="text-align:center" id="boss-hp-label">HP あと94%</div>
         <p class="snapshot-note" style="text-align:center">ラスボスのHPは、テスト対策（ふくしゅう・間違えた問題の取り戻し）でだけ減ります。取り戻した問題 <span id="boss-recovered">48</span>／849問。</p>
+      </div>
+      <div class="card">
+        <h2>🗺️ 冒険の地図</h2>
+        <div id="conquest-map-test"></div>
       </div>
       <div class="card">
         <h2>🗓️ 週テストのしくみ</h2>
@@ -679,6 +727,11 @@
         <p class="small-note" style="text-align:left;">攻略済み 215／849問</p>
       </div>
       <div class="card parent">
+        <h2>🗺️ 冒険の地図</h2>
+        <div id="conquest-map-progress"></div>
+        <p class="snapshot-note">地図の土地ごとの数字は11月29日時点のスナップショットです（教科ごとの合計は上の攻略状況と一致します）。本番では記録から自動で計算されます。</p>
+      </div>
+      <div class="card parent">
         <h2>🦸 勇者の段階の内訳</h2>
         <div id="progress-hero-detail" style="font-size:15px; line-height:1.9;"></div>
         <h3>逓減のルール</h3>
@@ -691,6 +744,7 @@
       <div class="card parent">
         <h2>⚔️ 今日のクエスト消化状況</h2>
         <div id="quest-rows-parent"></div>
+        <div id="ds-pace-parent"></div>
         <div class="quest-row"><span>🔁 ふくしゅう（今日の分）</span><span class="quest-count" id="review-due-count-parent">16件</span></div>
       </div>
       <div class="card parent">
@@ -1366,6 +1420,9 @@ function renderApp() {
   renderStampCal();
   renderResultPanel();
   renderHomework();
+  renderHomeworkSummary();
+  renderDsPace();
+  renderConquestMap();
   renderReview(state);
   renderPracticeRanges();
   renderRecords(state);
@@ -1506,7 +1563,7 @@ function renderResultPanel() {
 }
 
 var HOMEWORK_GROUPS = [
-  { title: "12月1日の授業に向けた宿題", items: [
+  { title: "12月1日の授業に向けた宿題", lessonDate: "2026-12-01", items: [
     { subject: "国語", name: "デイリーチェックの直し", chip: "done", chipText: "✅ 完了", reason: "" },
     { subject: "国語", name: "読解メソッド", chip: "warn", chipText: "⚠️ 未完了", reason: "テキストの丸付けを行って下さい" },
     { subject: "国語", name: "読解演習", chip: "warn", chipText: "⚠️ 未完了", reason: "テキストの丸付けを行って下さい" },
@@ -1517,7 +1574,7 @@ var HOMEWORK_GROUPS = [
     { subject: "社会", name: "デイリーステップを解く", chip: "done", chipText: "✅ 完了", reason: "" },
     { subject: "社会", name: "残っているページ", chip: "warn", chipText: "⚠️ 未完了", reason: "テキストの丸付けを行って下さい" }
   ]},
-  { title: "12月3日の授業に向けた宿題", items: [
+  { title: "12月3日の授業に向けた宿題", lessonDate: "2026-12-03", items: [
     { subject: "算数", name: "B教材の復習ページ", chip: "done", chipText: "✅ 完了", reason: "" },
     { subject: "算数", name: "B教材のステップ①②③", chip: "progress", chipText: "一部確認済み", reason: "" },
     { subject: "算数", name: "A教材の復習ページ", chip: "", chipText: "写真なし", reason: "" },
@@ -2344,6 +2401,193 @@ function renderTeach() {
       renderTeach();
     });
   });
+}
+
+/* ===== フェーズ1第3弾: 冒険の地図＋ペース表示 =====
+   ・冒険の地図: 現行アプリ ConquestMap（App.tsx）の移植。土地ごとの数字は
+     11月29日スナップショットで、教科別タリーの合計が攻略状況カードの表示
+     （算数 373問・国語 276問/142問・理科 72問/47問・社会 128問/26問）と
+     一致する配分。本番（フェーズ2）では記録から自動計算する。
+   ・宿題ペース: 現行アプリ homeworkPaceOf の移植。起算日は「その宿題が
+     紐づくサイクルの授業日」＝同じ教科の前の締切グループの授業日、
+     無ければその授業日の7日前。評価日はスナップショットに合わせて
+     2026-11-29 に固定（HW_TODAY）。
+   ・DSペース: 現行アプリ dailyStepPaceOf の移植。理科デイリーステップ
+     430-30 のサイクル（配布授業日 2026-11-26＝締切の1週間前、締切授業日
+     2026-12-03、6個中3個が確認済み）。 */
+var HW_TODAY = "2026-11-29";
+
+var CONQUEST_AREAS = [
+  { key: "w28", label: "D28", cells: [
+    { subject: "算数", total: 130, mastered: 0 },
+    { subject: "国語", total: 88, mastered: 48 },
+    { subject: "理科", total: 30, mastered: 24 },
+    { subject: "社会", total: 43, mastered: 11 } ] },
+  { key: "w29", label: "D29", cells: [
+    { subject: "算数", total: 126, mastered: 0 },
+    { subject: "国語", total: 89, mastered: 52 },
+    { subject: "理科", total: 20, mastered: 13 },
+    { subject: "社会", total: 47, mastered: 8 } ] },
+  { key: "w30", label: "D30", cells: [
+    { subject: "算数", total: 103, mastered: 0 },
+    { subject: "国語", total: 45, mastered: 15 },
+    { subject: "理科", total: 22, mastered: 10 },
+    { subject: "社会", total: 38, mastered: 7 } ] },
+  { key: "w31", label: "D31", cells: [
+    { subject: "算数", total: 0, mastered: 0 },
+    { subject: "国語", total: 0, mastered: 0 },
+    { subject: "理科", total: 0, mastered: 0 },
+    { subject: "社会", total: 0, mastered: 0 } ] },
+  { key: "special", label: "通し範囲", cells: [
+    { subject: "算数", total: 14, mastered: 0 },
+    { subject: "国語", total: 54, mastered: 27 },
+    { subject: "理科", total: 0, mastered: 0 },
+    { subject: "社会", total: 0, mastered: 0 } ] }
+];
+
+function conquestRate(c) { return c.total > 0 ? Math.round(100 * c.mastered / c.total) : null; }
+function conquestTileOf(rate, total) {
+  if (total === 0) return { icon: "🌫️", label: "まだ問題がない", cls: "t-none" };
+  if (rate !== null && rate >= 100) return { icon: "🚩", label: "開拓ずみ！", cls: "t-done" };
+  if (rate !== null && rate >= 40) return { icon: "🌤️", label: "開拓中", cls: "t-mid" };
+  if (rate !== null && rate > 0) return { icon: "🌱", label: "開拓はじめ", cls: "t-start" };
+  return { icon: "🌫️", label: "まだ開拓していない", cls: "t-none" };
+}
+function conquestMapHtml() {
+  var html = "<p class='map-legend'>終わった範囲から、地図の土地が開拓されていくよ。🚩＝開拓ずみ（全部できた）、🌤️＝開拓中、🌱＝はじめたところ、🌫️＝まだ開拓していない。</p>";
+  CONQUEST_AREAS.forEach(function (area) {
+    var opened = 0;
+    area.cells.forEach(function (c) {
+      var r = conquestRate(c);
+      if (c.total > 0 && r !== null && r >= 100) opened += 1;
+    });
+    html += "<div class='map-area'><div class='map-area-head'><span>🗺️ " + area.label +
+      "</span><span class='map-opened'>開拓ずみ " + opened + "／" + area.cells.length + "の土地</span></div><div class='map-grid'>";
+    area.cells.forEach(function (c) {
+      var rate = conquestRate(c);
+      var tile = conquestTileOf(rate, c.total);
+      html += "<div class='map-tile " + tile.cls + "'><div class='map-icon'>" + tile.icon + "</div>" +
+        "<div class='map-subject'>" + c.subject + "</div>" +
+        "<div class='map-rate'>" + (c.total === 0 ? "0%" : rate + "%") + "</div>" +
+        "<div class='map-state'>" + tile.label + "</div>" +
+        (c.total > 0 ? "<div class='map-count'>" + c.mastered + "／" + c.total + "問 できた</div>" : "") +
+        "</div>";
+    });
+    html += "</div></div>";
+  });
+  html += "<p class='map-foot'>全体と教科別の攻略率は、範囲の全エリア（週×教科）の攻略度の平均です。問題がまだ登録されていないエリアは0%として数えるので、登録が進むまでは低めに出ます。各エリアの%は、そのエリアの基礎・標準の問題のうち「できる状態」の割合です。通し範囲は基礎トレ（対象月号）と、週に紐づかない範囲の問題です。</p>";
+  return html;
+}
+function renderConquestMap() {
+  var html = conquestMapHtml();
+  var a = document.getElementById("conquest-map-test");
+  if (a) a.innerHTML = html;
+  var b = document.getElementById("conquest-map-progress");
+  if (b) b.innerHTML = html;
+}
+
+/* --- 宿題ペース（homeworkPaceOf の移植） --- */
+function fmtMd(s) { var d = strToDate(s); return (d.getMonth() + 1) + "/" + d.getDate(); }
+function hwItemDone(it) {
+  if (it.chip === "done") return true;
+  if (it.name === "テキストを読む" && DB.readQuizDone[it.subject]) return true;
+  return false;
+}
+function hwAssignments() {
+  var list = [];
+  HOMEWORK_GROUPS.forEach(function (g) {
+    var bySubj = {};
+    g.items.forEach(function (it) {
+      if (!bySubj[it.subject]) {
+        bySubj[it.subject] = { subject: it.subject, lessonDate: g.lessonDate, dueDate: addDaysStr(g.lessonDate, -1), totalCount: 0, doneCount: 0 };
+      }
+      bySubj[it.subject].totalCount += 1;
+      if (hwItemDone(it)) bySubj[it.subject].doneCount += 1;
+    });
+    Object.keys(bySubj).forEach(function (k) { list.push(bySubj[k]); });
+  });
+  return list;
+}
+function homeworkPaceOf(a, assignments, today) {
+  if (a.totalCount === 0) return "preparing";
+  if (a.doneCount >= a.totalCount) return "done";
+  var prev = null;
+  assignments.forEach(function (x) {
+    if (x.subject === a.subject && x.lessonDate < a.lessonDate && (prev === null || x.lessonDate > prev)) prev = x.lessonDate;
+  });
+  var assignedOn = prev !== null ? prev : addDaysStr(a.lessonDate, -7);
+  return diffDays(assignedOn, today) <= 2 ? "ontrack" : "behind";
+}
+function renderHomeworkSummary() {
+  var box = document.getElementById("homework-summary");
+  if (!box) return;
+  var assignments = hwAssignments();
+  var html = "";
+  ["算数", "国語", "理科", "社会"].forEach(function (subj) {
+    var mine = assignments.filter(function (a) { return a.subject === subj; });
+    var pick = null;
+    mine.forEach(function (a) { if (!pick && a.dueDate < HW_TODAY && a.lessonDate >= HW_TODAY && a.doneCount < a.totalCount) pick = a; });
+    if (!pick) mine.forEach(function (a) { if (!pick && a.dueDate === HW_TODAY) pick = a; });
+    if (!pick) mine.forEach(function (a) { if (!pick && a.dueDate > HW_TODAY) pick = a; });
+    if (!pick) return;
+    var pace = homeworkPaceOf(pick, assignments, HW_TODAY);
+    var badge = "";
+    if (pace === "done") badge = "<span class='pace-badge done'>✓ 完了・順調</span>";
+    else if (pace === "ontrack") badge = "<span class='pace-badge ontrack'>🙂 順調（ペース内）</span>";
+    else if (pace === "behind") badge = "<span class='pace-badge behind'>⚠️ 遅れている</span>";
+    var remaining = pick.totalCount - pick.doneCount;
+    var text;
+    if (pick.totalCount === 0) text = "準備中（対象がまだ登録されていないよ）";
+    else if (remaining === 0) text = "✓ 全部できた（" + fmtMd(pick.lessonDate) + "の授業に向けた分）";
+    else {
+      text = "あと" + remaining + "件 ・ 締切は" + fmtMd(pick.lessonDate) + "の授業に向けた分（" + fmtMd(pick.dueDate) + "まで）";
+      if (pick.dueDate < HW_TODAY) text += "（⏰ 期限がすぎてるよ）";
+      else if (pick.dueDate === HW_TODAY) text += "（今日まで）";
+    }
+    html += "<div class='hw-summary-row'><span class='hw-subject subj-" + subj + "'>" + subj + "</span><span>" + text + "</span>" + badge + "</div>";
+  });
+  box.innerHTML = html;
+}
+
+/* --- デイリーステップのペース（dailyStepPaceOf の移植） --- */
+var DS_PACE = { lessonDate: "2026-12-03", done: 3, total: 6 };
+function dailyStepPaceOf(lessonDate, today, done, total) {
+  var baseDate = addDaysStr(lessonDate, -7);
+  var elapsed = diffDays(baseDate, today);
+  var planned = Math.min(total, Math.max(0, elapsed));
+  return {
+    baseDate: baseDate, elapsed: elapsed, planned: planned,
+    needToday: Math.max(0, planned - done), onTrack: done >= planned,
+    inCycle: elapsed >= 0 && today < lessonDate
+  };
+}
+function dsPaceLineHtml() {
+  if (DS_PACE.total <= 0 || DS_PACE.done >= DS_PACE.total) return "";
+  var p = dailyStepPaceOf(DS_PACE.lessonDate, HW_TODAY, DS_PACE.done, DS_PACE.total);
+  if (!p.inCycle) return "";
+  if (p.onTrack) {
+    return "<div class='ds-pace ok'>" + (p.planned === 0
+      ? "🙂 ペースは順調だよ（明日から1日1個ずつ進めよう）"
+      : "🙂 ペースは順調だよ（今日までに" + p.planned + "個が予定で、" + DS_PACE.done + "個終わっているよ）") + "</div>";
+  }
+  return "<div class='ds-pace bad'>⚠️ 少し遅れているよ。今日は" + p.needToday + "個やらなきゃいけない" +
+    "<span class='ds-pace-sub'>今日までに" + p.planned + "個が予定で、" + DS_PACE.done + "個終わっているよ</span></div>";
+}
+function dsPaceTextStr() {
+  if (DS_PACE.total <= 0 || DS_PACE.done >= DS_PACE.total) return null;
+  var p = dailyStepPaceOf(DS_PACE.lessonDate, HW_TODAY, DS_PACE.done, DS_PACE.total);
+  if (!p.inCycle) return null;
+  if (!p.onTrack) return "ペース：遅れている（今日は" + p.needToday + "個やらなきゃいけない）";
+  return p.planned === 0 ? "ペース：順調（明日から1日1個ずつ）" : "ペース：順調（今日までに" + p.planned + "個が予定）";
+}
+function renderDsPace() {
+  var kid = document.getElementById("ds-pace-kid");
+  if (kid) kid.innerHTML = dsPaceLineHtml();
+  var par = document.getElementById("ds-pace-parent");
+  if (par) {
+    var t = dsPaceTextStr();
+    par.innerHTML = t ? "<p class='small-note' style='text-align:left; margin-top:8px;'>理科デイリーステップの" + t + "</p>" : "";
+  }
 }
 
 /* ===== 宿題タブ（上書き版: 未記録項目・読むクイズ導線つき） ===== */
