@@ -879,6 +879,97 @@
   .teach-btns { display: flex; gap: 8px; margin-top: 6px; }
   .teach-btns .ack-btn { margin-top: 0; }
   .teach-row.on-hold { opacity: .6; }
+/* ===== 宿題ボード（動的生成版・旧アプリの見た目に合わせた専用クラス） ===== */
+.hw2-banner{border:1px solid #6ee7b7;background:#ecfdf5;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin:0 0 10px}
+.hw2-banner.behind{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.hw2-banner.done{color:#065f46}
+.hw2-subj{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#fff;flex:none}
+.hw2-group{background:#eef1f7;border:1px solid #d7deeb;border-radius:12px;padding:10px;margin:10px 0}
+.hw2-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.hw2-group-date{font-size:13px;font-weight:700;color:#1f2a44}
+.hw2-group-count{font-size:12px;color:#52607a;margin-left:auto}
+.hw2-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+.hw2-badge.done{background:#d1fae5;color:#065f46}
+.hw2-badge.prep{background:#fef3c7;color:#92400e}
+.hw2-badge.left{background:#ffedd5;color:#9a3412}
+.hw2-heading{border-top:1px dashed #94a3b8;margin-top:8px;padding-top:8px;font-size:13px;font-weight:700;color:#334155}
+.hw2-rowwrap{margin:6px 0}
+.hw2-row{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #d7deeb;border-radius:12px;padding:10px;font:inherit;color:inherit}
+.hw2-row.done{background:#10b981;border-color:#10b981;color:#fff}
+.hw2-row.manual{cursor:pointer;align-items:center}
+.hw2-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:#f1f5f9;font-size:18px;flex:none}
+.hw2-icon.done{background:#059669;color:#fff}
+.hw2-icon.check{border:2px solid #94a3b8;background:#fff;color:transparent;font-weight:800}
+.hw2-icon.check.done{border-color:#059669;background:#059669;color:#fff}
+.hw2-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hw2-name{font-size:14px;font-weight:700}
+.hw2-name.done{text-decoration:line-through}
+.hw2-target{font-size:12px;font-weight:600;color:#52607a}
+.hw2-row.done .hw2-target{color:#d1fae5}
+.hw2-status{font-size:12px;color:#52607a}
+.hw2-row.done .hw2-status{color:#ecfdf5}
+.hw2-reason{font-size:12px;font-weight:700;color:#dc2626}
+.hw2-row.done .hw2-reason{color:#fff}
+.hw2-bar{display:block;height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:4px}
+.hw2-bar-fill{display:block;height:100%;background:#fb923c;border-radius:999px}
+.hw2-missing{display:block;background:#ffedd5;color:#9a3412;border-radius:8px;padding:6px 8px;font-size:12px;margin-top:4px}
+.hw2-act{flex:none;border:1px solid #cbd5e1;background:#fff;color:#1f2a44;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.hw2-act.sky{background:#e0f2fe;border-color:#7dd3fc;color:#075985}
+.hw2-act.ghost{background:#f8fafc}
+.hw2-cam{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:17px;cursor:pointer}
+.hw2-done-label{flex:none;font-size:12px;font-weight:800;color:#059669;align-self:center}
+.hw2-row.done .hw2-done-label{color:#fff}
+.hw2-flexrow{display:flex;align-items:stretch;gap:8px}
+.hw2-flexrow .hw2-row{flex:1}
+.hw2-flexrow .hw2-cam{align-self:center}
+.hw2-units{background:#fff;border:1px solid #d7deeb;border-radius:12px;padding:8px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.hw2-unit-row{display:flex;align-items:center;gap:8px}
+.hw2-unit-label{flex:1;font-size:12px;color:#334155}
+.hw2-pace{border-radius:8px;padding:6px 8px;font-size:12px;margin:6px 0 0}
+.hw2-pace.ok{background:#d1fae5;color:#065f46}
+.hw2-pace.bad{background:#fee2e2;color:#991b1b}
+.hw2-read{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hw2-read-chip{display:inline-flex;align-items:center;background:#e0f2fe;color:#075985;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.hw2-unreport{border:none;background:none;color:#64748b;font-size:12px;text-decoration:underline;cursor:pointer}
+.hw2-quiz{flex-basis:100%;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.hw2-quiz-q{display:flex;flex-direction:column;gap:6px}
+.hw2-quiz-prompt{font-size:13px;font-weight:700;color:#0c4a6e}
+.hw2-choice{text-align:left;border:1px solid #7dd3fc;background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer}
+.hw2-choice.sel{background:#0369a1;border-color:#0369a1;color:#fff}
+.hw2-choice:disabled{opacity:.7;cursor:default}
+.hw2-mark-ok{color:#059669;font-weight:800}
+.hw2-mark-ng{color:#dc2626;font-weight:800}
+.hw2-submit{border:none;background:#0284c7;color:#fff;border-radius:10px;padding:10px;font-size:13px;font-weight:800;cursor:pointer}
+.hw2-submit:disabled{background:#94a3b8;cursor:default}
+.hw2-quiz-pass{font-size:14px;font-weight:800;color:#065f46;margin:0}
+.hw2-quiz-retry-note{font-size:12px;color:#9a3412;margin:0}
+.hw2-quiz-error{flex-basis:100%;font-size:12px;color:#dc2626;margin:0}
+.hw2-quiz-loading{font-size:12px;color:#52607a;margin:0}
+.hw2-overdue{border:1px solid #fcd34d;background:#fffbeb;border-radius:12px;padding:10px;margin:12px 0}
+.hw2-dl-title{font-size:14px;font-weight:800;margin:0 0 4px}
+.hw2-dl-warn{font-size:13px;font-weight:700;color:#92400e;margin:0 0 6px}
+.hw2-deadline-head{font-size:14px;font-weight:800;margin:14px 0 4px}
+.hw2-today{font-size:12px;color:#dc2626}
+.hw2-celebrate{border:1px solid #6ee7b7;background:#ecfdf5;color:#065f46;border-radius:12px;padding:10px;font-size:14px;font-weight:800;margin:12px 0}
+.hw2-digest-row{border:1px solid #d7deeb;border-radius:12px;padding:10px;margin:10px 0;background:#fff}
+.hw2-digest-row.past{opacity:.7}
+.hw2-digest-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hw2-digest-date{font-size:13px;font-weight:700}
+.hw2-digest-due{font-size:12px;color:#52607a}
+.hw2-digest-autos{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.hw2-digest-auto{display:flex;align-items:flex-start;gap:8px}
+.hw2-digest-auto-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hw2-digest-auto-name{font-size:13px;font-weight:700}
+.hw2-digest-auto-status{font-size:12px;color:#52607a}
+.hw2-digest-manual{margin-top:8px;font-size:12px;color:#52607a;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hw2-digest-manual-item{display:inline-flex;align-items:center;gap:4px}
+.hw2-note{font-size:12px;color:#52607a}
+.hw2-pace-sub{display:block;font-size:11px;opacity:.8}
+.hw2-celebrate-sub{display:block;font-size:13px;margin-top:2px}
+.hw2-digest-steps{font-size:13px;font-weight:700;margin:6px 0 0}
+.hw2-digest-missing{font-size:12px;color:#52607a}
+.hw2-digest-pace{font-size:12px;color:#52607a}
+
 </style>
 </head>
 <body>
@@ -1138,8 +1229,8 @@
         <div id="read-quiz-area"></div>
       </div>
       <div class="card">
-        <h2>📚 宿題</h2>
-        <p style="font-size: 12px; line-height:1.7; margin:0 0 10px;">宿題はクエストとは別のエリアです。それぞれのグループは、書かれている日の授業に向けた宿題（前の授業で出た分）で、期限はその授業の前日まで。ペースの目安は「出てから2日くらいで終わらせる」です。</p>
+        <h2 id="hw-board-title">📚 宿題</h2>
+        <p id="hw-board-intro" style="font-size: 12px; line-height:1.7; margin:0 0 10px;">宿題はクエストとは別のエリアです。それぞれのグループは、書かれている日の授業に向けた宿題（前の授業で出た分）で、期限はその授業の前日まで。ペースの目安は「出てから2日くらいで終わらせる」です。</p>
         <div id="homework-pace-banner"></div>
         <div id="homework-summary"></div>
         <div id="homework-list"></div>
@@ -1839,12 +1930,15 @@ function sbLoadGameData() {
     ["homework_items", "id,subject,name,step_no,is_heading,sort_order", ["sort_order", "id"]],
     ["homework_checks", "lesson_date,item_id,done", null],
     ["homework_check_requests", "id,homework_item_id,lesson_date,requested_at,processed_at", ["id"]],
-    ["read_quiz_attempts", "unit_key,passed", null],
-    ["proof_photos", "id,unit_key,unit_label,status,marking_errors,wrong_problems,parent_ack_at,created_at", ["id"]],
+    ["read_quiz_attempts", "unit_key,passed,attempts,last_correct", null],
+    ["proof_photos", "id,unit_key,unit_label,status,marking_errors,wrong_problems,parent_ack_at,created_at,kakunin_full,kakunin_progress", ["id"]],
     ["kiso_patterns", "period_start,label", ["period_start"]],
     ["monster_companions", "monster_color,date", ["date"]],
     ["monster_missed", "monster_color,date", ["date"]],
     ["quest_day_snapshots", "date,cleared", ["date"]],
+    ["unit_declarations", "unit_key", null],
+    ["read_quizzes", "id,subject,week_label", null],
+    ["read_quiz_questions", "quiz_id", null],
     ["support_messages", "message,created_at", ["created_at"]],
     ["test_advices", "test_id,title,body", ["test_id"]],
     ["materials", "id,week_label,subject,material_type,title,problem_count,difficulty,note", ["id"]],
@@ -1897,6 +1991,9 @@ function sbApplyGameData(res) {
   var materialRecordRows = rows("material_records");
   var materialDiffRows = rows("material_problem_difficulties");
   var figureRows = rows("item_figures");
+  var declarationRows = rows("unit_declarations");
+  var readQuizDefRows = rows("read_quizzes");
+  var readQuizQuestionRows = rows("read_quiz_questions");
 
   var settingsMap = {};
   if (settingRows) settingRows.forEach(function (r) { settingsMap[r.key] = r.value; });
@@ -2107,6 +2204,40 @@ function sbApplyGameData(res) {
       applied = true;
     } catch (e) { /* この部分だけ失敗として他は続ける */ }
   }
+
+  /* 宿題ボードの動的生成（hwBuildBoard）用の行データ保持と、
+     スナップショット（今日やること等）へのボード由来グループの反映。
+     ボードが作れた場合は、上の信号上書きより後にこちらを正とする。 */
+  try {
+    window.SB_HW_ITEMS = hwItemRows;
+    window.SB_HW_CHECKS = hwCheckRows;
+    window.SB_HW_PHOTOS = photoRows;
+    window.SB_SETTINGS_MAP = settingsMap;
+    window.SB_DECLARED_UNITS = (declarationRows || []).map(function (r) { return String(r.unit_key || ""); });
+    var rqTotals2 = {};
+    if (readQuizDefRows) {
+      var qid2k = {};
+      readQuizDefRows.forEach(function (q) { qid2k[q.id] = String(q.subject || "") + "|" + String(q.week_label || ""); });
+      (readQuizQuestionRows || []).forEach(function (qr) {
+        var k2 = qid2k[qr.quiz_id];
+        if (k2) rqTotals2[k2] = (rqTotals2[k2] || 0) + 1;
+      });
+    }
+    window.SB_READ_QUIZ_TOTALS = rqTotals2;
+    if (quizRows) {
+      var rqa2 = {};
+      quizRows.forEach(function (r) {
+        var uk2 = String(r.unit_key || "");
+        if (uk2) rqa2[uk2] = { attempts: Number(r.attempts) || 0, lastCorrect: r.last_correct == null ? null : Number(r.last_correct), passed: !!r.passed };
+      });
+      window.SB_READ_QUIZ_ATTEMPTS = rqa2;
+    }
+    if (hwItemRows && hwItemRows.length > 0 && typeof hwDeriveSnapshotGroups === "function" &&
+        typeof HOMEWORK_GROUPS !== "undefined" && typeof HW_TODAY !== "undefined") {
+      var derived2 = hwDeriveSnapshotGroups(hwBuildBoard(HW_TODAY));
+      if (derived2 && derived2.length) { HOMEWORK_GROUPS = derived2; applied = true; }
+    }
+  } catch (e) { /* この部分だけ失敗として他は続ける */ }
 
   /* 基礎トレのパターン別集計: 期間の区切り（kiso_patterns）ごとに
      kiso_records から日数・×の数・★の数を数え直す
@@ -3480,7 +3611,7 @@ function renderApp() {
   renderStampCal();
   renderResultPanel();
   renderHomework();
-  renderHomeworkSummary();
+  renderHomeworkSummaryBoard();
   renderDsPace();
   renderConquestMap();
   renderReview(state);
@@ -5415,7 +5546,7 @@ function hwItemDone(it) {
   if (it.name === "テキストを読む" && DB.readQuizDone[it.subject]) return true;
   return false;
 }
-function hwAssignments() {
+function hwAssignmentsSnapshot() {
   var list = [];
   HOMEWORK_GROUPS.forEach(function (g) {
     var bySubj = {};
@@ -5430,6 +5561,7 @@ function hwAssignments() {
   });
   return list;
 }
+function hwAssignments() { return hwAssignmentsBoard(); }
 function homeworkPaceOf(a, assignments, today) {
   if (a.totalCount === 0) return "preparing";
   if (a.doneCount >= a.totalCount) return "done";
@@ -5440,7 +5572,7 @@ function homeworkPaceOf(a, assignments, today) {
   var assignedOn = prev !== null ? prev : addDaysStr(a.lessonDate, -7);
   return diffDays(assignedOn, today) <= 2 ? "ontrack" : "behind";
 }
-function renderHomeworkSummary() {
+function renderHomeworkSummarySnapshot() {
   var box = document.getElementById("homework-summary");
   if (!box) return;
   var assignments = hwAssignments();
@@ -5610,8 +5742,1185 @@ document.addEventListener("click", function (ev) {
   else if (go === "test") showTab("test");
 });
 
-/* ===== 宿題タブ（上書き版: 未記録項目・読むクイズ導線つき） ===== */
-function renderHomework() {
+
+/* ===== 宿題ボードの動的生成（旧サーバー getHomeworkBoard の端末内移植） =====
+   宿題ボードは、初期同期で取得した homework_items（宿題セット）＋授業
+   パターン（settings.weeklyPattern、無ければ火曜=国語・社会／木曜=
+   算数・理科）＋判定の証拠（練習の記録・教材・写真判定・宣言・読む
+   クイズの挑戦状態）から端末内で組み立てる。判定ロジック
+   （evaluateHomeworkJudge 系）は旧サーバー（actions.ts）と同一規則。
+   データが取れていない間は従来のスナップショット表示にフォールバック
+   する（renderHomework / renderHomeworkSummary の振り分け側で判定）。 */
+var HW_LESSON_DAYS = [
+  { date: "2026-09-01", dNo: "D20" }, { date: "2026-09-03", dNo: "D20" },
+  { date: "2026-09-08", dNo: "D21" }, { date: "2026-09-10", dNo: "D21" },
+  { date: "2026-09-15", dNo: "D22" }, { date: "2026-09-17", dNo: "D22" },
+  { date: "2026-09-24", dNo: "D23" }, { date: "2026-09-29", dNo: "D23" },
+  { date: "2026-10-01", dNo: "D24" }, { date: "2026-10-06", dNo: "D24" },
+  { date: "2026-10-13", dNo: "D25" }, { date: "2026-10-15", dNo: "D25" },
+  { date: "2026-10-20", dNo: "D26" }, { date: "2026-10-22", dNo: "D26" },
+  { date: "2026-10-27", dNo: "D27" }, { date: "2026-10-29", dNo: "D27" },
+  { date: "2026-11-05", dNo: "D28" }, { date: "2026-11-10", dNo: "D28" },
+  { date: "2026-11-17", dNo: "D29" }, { date: "2026-11-19", dNo: "D29" },
+  { date: "2026-11-24", dNo: "D30" }, { date: "2026-11-26", dNo: "D30" },
+  { date: "2026-12-01", dNo: "D31" }, { date: "2026-12-03", dNo: "D31" },
+  { date: "2026-12-08", dNo: "D32" }, { date: "2026-12-10", dNo: "D32" },
+  { date: "2026-12-17", dNo: "D33" }, { date: "2026-12-22", dNo: "D33" },
+  { date: "2027-01-07", dNo: "D34" }, { date: "2027-01-12", dNo: "D34" },
+  { date: "2027-01-14", dNo: "D35" }, { date: "2027-01-19", dNo: "D35" },
+  { date: "2027-01-21", dNo: "D36" }, { date: "2027-01-26", dNo: "D36" }
+];
+var HW_JUDGE_BY_ID = { 4: "kanji", 5: "kotobaNavi", 6: "kotonohaOrAdventure", 7: "rikaPoint", 14: "shakaiStep", 15: "shakaiKakunin" };
+var HW_JUDGE_BY_NAME = {
+  "算数|A教材の復習ページ": "sansuAReview", "算数|A教材の計算力コンテスト": "sansuAContest",
+  "算数|B教材の復習ページ": "sansuBReview", "算数|B教材のステップ①②③": "sansuBSteps",
+  "国語|デイリーチェックの直し": "photoItem", "国語|読解メソッド": "photoItem", "国語|読解演習": "photoItem",
+  "社会|残っているページ": "photoItem",
+  "国語|漢字の学習": "kanji", "国語|漢字の練習": "kanji",
+  "国語|言葉ナビ": "kotobaNavi", "国語|コトノハ／知の冒険": "kotonohaOrAdventure", "国語|コトノハ": "kotonohaOrAdventure",
+  "理科|ポイントチェック": "rikaPoint", "理科|確認問題を解く": "rikaKakunin", "理科|確認問題": "rikaKakunin",
+  "社会|デイリーステップを解く": "shakaiStep", "社会|デイリーステップ": "shakaiStep",
+  "社会|確認問題を解く": "shakaiKakunin", "社会|確認問題": "shakaiKakunin",
+  "理科|テキストを読む": "readText", "社会|テキストを読む": "readText"
+};
+var HW_SANSU_PATTERNS = {
+  sansuAReview: { materialType: "A教材", titleParts: ["（家庭学習 P4）", "（復習 P6）", "（復習 P8）", "（復習 P10）", "（復習 P12）"] },
+  sansuAContest: { materialType: "A教材", titleParts: ["計算力コンテスト"] },
+  sansuBReview: { materialType: "B教材", titleParts: ["（復習 P4）", "（復習 P6）", "（復習 P8）", "（復習 P10）", "（復習 P12）"] },
+  sansuBSteps: { materialType: "B教材", titleParts: ["ステップ①", "ステップ②", "ステップ③"] }
+};
+var HW_NO_MISSING = [];
+var HW_WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+var HW_SUBJECT_COLORS = { "算数": "#2563eb", "国語": "#dc2626", "理科": "#059669", "社会": "#d97706" };
+
+function hwParseWeekNo(text) {
+  var m = String(text).match(/(?:D|No\.?|第|-)\s*(\d{1,2})(?:\s*回)?/);
+  if (m && m[1]) { var n = Number(m[1]); if (n >= 15 && n <= 40) return n; }
+  var plain = String(text).trim().match(/^(\d{1,2})$/);
+  if (plain && plain[1]) { var n2 = Number(plain[1]); if (n2 >= 15 && n2 <= 40) return n2; }
+  return null;
+}
+function hwMarkingErrorsOf(p) {
+  var v = p ? p.marking_errors : null;
+  if (Array.isArray(v)) return v.filter(function (x) { return typeof x === "string" && x !== ""; });
+  if (typeof v === "string" && v) {
+    try { var arr = JSON.parse(v); if (Array.isArray(arr)) return arr.filter(function (x) { return typeof x === "string" && x !== ""; }); } catch (e) {}
+  }
+  return [];
+}
+function hwJudgeKind(item) {
+  var byId = HW_JUDGE_BY_ID[Number(item.id)];
+  if (byId) return byId;
+  return HW_JUDGE_BY_NAME[item.subject + "|" + item.name] || null;
+}
+function hwPhotoUnitKey(lessonDate, itemId) { return "homework:" + lessonDate + ":" + itemId; }
+function hwReadUnitKey(lessonDate, itemId) { return "read:" + lessonDate + ":" + itemId; }
+function hwShortTitle(title) {
+  var idx = String(title).indexOf("｜");
+  var short = idx >= 0 ? String(title).slice(idx + 1).trim() : "";
+  return short || String(title).trim();
+}
+function hwNaturalKey(s) {
+  var key = [], text = "", i = 0;
+  function flush() { if (text) { key.push(text); text = ""; } }
+  while (i < s.length) {
+    var ch = s[i], code = ch.codePointAt(0) || 0;
+    if (code >= 0x2460 && code <= 0x2473) { flush(); key.push(code - 0x2460 + 1); i += 1; continue; }
+    var isDigit = (ch >= "0" && ch <= "9") || (ch >= "０" && ch <= "９");
+    if (isDigit) {
+      flush(); var num = "";
+      while (i < s.length) {
+        var c = s[i];
+        if ((c >= "0" && c <= "9") || (c >= "０" && c <= "９")) { num += String.fromCharCode(c.charCodeAt(0) >= 0xff10 ? c.charCodeAt(0) - 0xfee0 : c.charCodeAt(0)); i += 1; } else break;
+      }
+      key.push(Number(num)); continue;
+    }
+    text += ch; i += 1;
+  }
+  flush(); return key;
+}
+function hwCompareNatural(a, b) {
+  var ka = hwNaturalKey(a), kb = hwNaturalKey(b), len = Math.max(ka.length, kb.length);
+  for (var i = 0; i < len; i++) {
+    var x = ka[i], y = kb[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (typeof x === "number" && typeof y === "number") { if (x !== y) return x - y; }
+    else { var c = String(x).localeCompare(String(y), "ja"); if (c !== 0) return c; }
+  }
+  return 0;
+}
+function hwPreparingResult() {
+  return { state: "preparing", recorded: null, total: null, noteProgress: null, hasPhoto: null,
+    practice: null, targetLabel: null, readReported: null, readQuiz: null, photoUnitKey: null,
+    photoUnitLabel: null, photoUnits: null, countUnit: null, missingItems: HW_NO_MISSING,
+    photoVerdict: null, photoBased: false };
+}
+function hwJudgeBase(partial) {
+  var result = hwPreparingResult();
+  result.state = "progress";
+  Object.keys(partial).forEach(function (k) { result[k] = partial[k]; });
+  if (result.missingItems.length > 1) result.missingItems = result.missingItems.slice().sort(hwCompareNatural);
+  return result;
+}
+function hwAggregateVerdict(deps, unitKeys) {
+  var best = null, hasMarkingErrors = false;
+  unitKeys.forEach(function (k) {
+    var v = deps.verdictByUnitKey.get(k);
+    if (!v) return;
+    if (v.hasMarkingErrors) hasMarkingErrors = true;
+    if (!best || v.latestPhotoId > best.latestPhotoId) best = v;
+  });
+  if (!best) return null;
+  return { status: best.latestStatus, hasMarkingErrors: hasMarkingErrors };
+}
+
+/* 「読んだ」報告の端末側の上書き（サーバーに undeclare の口が無いため、
+   取り消しは端末内の表示にだけ効かせる。報告は declare_unit で送る）。 */
+var HW_DECLARED_KEY = "sapixHwDeclaredV1";
+var HW_UNDECLARED_KEY = "sapixHwUndeclaredV1";
+function hwLocalKeySet(storageKey) {
+  try { var arr = JSON.parse(localStorage.getItem(storageKey) || "[]"); return new Set(Array.isArray(arr) ? arr : []); }
+  catch (e) { return new Set(); }
+}
+function hwSaveKeySet(storageKey, set) {
+  try { localStorage.setItem(storageKey, JSON.stringify(Array.from(set))); } catch (e) {}
+}
+function hwDeclaredUnitKeys() {
+  var set = new Set();
+  (SB_DECLARED_UNITS || []).forEach(function (k) { set.add(k); });
+  hwLocalKeySet(HW_DECLARED_KEY).forEach(function (k) { set.add(k); });
+  hwLocalKeySet(HW_UNDECLARED_KEY).forEach(function (k) { set.delete(k); });
+  return set;
+}
+
+function hwBuildJudgeDeps() {
+  var quizItems = [];
+  var rawItems = (typeof sbRemoteItems !== "undefined" && sbRemoteItems && sbRemoteItems.length > 0) ? sbRemoteItems : null;
+  if (rawItems) {
+    quizItems = rawItems.map(function (r) {
+      return { id: Number(r.id), subject: String(r.subject || ""), category: String(r.category || ""),
+        weekLabel: String(r.week_label || ""), title: String(r.title || ""),
+        sortOrder: r.sort_order == null ? 0 : Number(r.sort_order) };
+    });
+  } else if (typeof sbAllPracticeQuestions !== "undefined" && sbAllPracticeQuestions) {
+    quizItems = sbAllPracticeQuestions.map(function (q) {
+      return { id: Number(q.id), subject: String(q.subject || ""), category: String(q.category || ""),
+        weekLabel: String(q.week_label || ""), title: String(q.title || ""),
+        sortOrder: q.sort_order == null ? 0 : Number(q.sort_order) };
+    });
+  }
+  var attemptedItemIds = new Set();
+  var latestStatusByItemId = new Map();
+  (DB.attempts || []).forEach(function (a) {
+    if (!a || a.kind !== "item" || !a.k || a.k.indexOf("item:") !== 0) return;
+    var id = Number(a.k.slice(5));
+    if (!id) return;
+    attemptedItemIds.add(id);
+    latestStatusByItemId.set(id, a.status === "wrong" ? "wrong" : "correct");
+  });
+  var materials = (SB_MATERIALS || []).map(function (m) {
+    return { id: Number(m.id), weekLabel: String(m.week_label || ""), materialType: String(m.material_type || ""), title: String(m.title || "") };
+  });
+  var photos = (SB_HW_PHOTOS || []).map(function (p) {
+    return { id: p.id == null ? null : Number(p.id), unitKey: String(p.unit_key || ""), status: String(p.status || ""),
+      kakuninFull: (p.kakunin_full === true || p.kakunin_full === 1) ? 1 : 0,
+      kakuninProgress: Number(p.kakunin_progress) || 0, markingErrors: hwMarkingErrorsOf(p) };
+  });
+  var verifiedUnitKeys = new Set();
+  var photoUnitKeys = new Set();
+  var latestVerifiedByUnit = new Map();
+  var kakuninProgressByUnitKey = new Map();
+  var verdictByUnitKey = new Map();
+  photos.forEach(function (p) {
+    photoUnitKeys.add(p.unitKey);
+    if (p.status === "verified") {
+      verifiedUnitKeys.add(p.unitKey);
+      if (p.id != null) {
+        var hasErr = p.markingErrors.length > 0;
+        var cur = latestVerifiedByUnit.get(p.unitKey);
+        if (!cur || p.id > cur.id) latestVerifiedByUnit.set(p.unitKey, { id: p.id, hasMarkingErrors: hasErr });
+      }
+      var n = p.kakuninProgress || 0;
+      if (n > 0 && n > (kakuninProgressByUnitKey.get(p.unitKey) || 0)) kakuninProgressByUnitKey.set(p.unitKey, n);
+    }
+    if (p.id != null && (p.status === "verified" || p.status === "unchecked" || p.status === "unverifiable")) {
+      var hasErr2 = p.markingErrors.length > 0;
+      var cur2 = verdictByUnitKey.get(p.unitKey);
+      if (!cur2) {
+        verdictByUnitKey.set(p.unitKey, { latestPhotoId: p.id, latestStatus: p.status, hasMarkingErrors: hasErr2 });
+      } else {
+        if (hasErr2) cur2.hasMarkingErrors = true;
+        if (p.id > cur2.latestPhotoId) { cur2.latestPhotoId = p.id; cur2.latestStatus = p.status; }
+      }
+    }
+  });
+  var cleanVerifiedUnitKeys = new Set();
+  verifiedUnitKeys.forEach(function (k) {
+    var lv = latestVerifiedByUnit.get(k);
+    if (!lv || !lv.hasMarkingErrors) cleanVerifiedUnitKeys.add(k);
+  });
+  var kakuninFullUnitKeys = new Set();
+  photos.forEach(function (p) {
+    if (p.status === "verified" && p.kakuninFull === 1 && cleanVerifiedUnitKeys.has(p.unitKey)) kakuninFullUnitKeys.add(p.unitKey);
+  });
+  var readQuizTotalByText = new Map();
+  Object.keys(SB_READ_QUIZ_TOTALS || {}).forEach(function (k) {
+    if (SB_READ_QUIZ_TOTALS[k] > 0) readQuizTotalByText.set(k, SB_READ_QUIZ_TOTALS[k]);
+  });
+  var readQuizAttemptByKey = new Map();
+  Object.keys(SB_READ_QUIZ_ATTEMPTS || {}).forEach(function (k) { readQuizAttemptByKey.set(k, SB_READ_QUIZ_ATTEMPTS[k]); });
+  return {
+    quizItems: quizItems, attemptedItemIds: attemptedItemIds, latestStatusByItemId: latestStatusByItemId,
+    materials: materials, verifiedUnitKeys: verifiedUnitKeys, cleanVerifiedUnitKeys: cleanVerifiedUnitKeys,
+    photoUnitKeys: photoUnitKeys, kakuninFullUnitKeys: kakuninFullUnitKeys,
+    kakuninProgressByUnitKey: kakuninProgressByUnitKey, declaredUnitKeys: hwDeclaredUnitKeys(),
+    verdictByUnitKey: verdictByUnitKey, readQuizTotalByText: readQuizTotalByText, readQuizAttemptByKey: readQuizAttemptByKey
+  };
+}
+
+function hwEvaluateJudge(kind, item, lessonDate, deps) {
+  if (kind === "photoItem") {
+    var unitKey0 = hwPhotoUnitKey(lessonDate, item.id);
+    var verified0 = deps.cleanVerifiedUnitKeys.has(unitKey0);
+    return hwJudgeBase({
+      state: verified0 ? "done" : "waiting",
+      hasPhoto: deps.photoUnitKeys.has(unitKey0),
+      photoUnitKey: unitKey0,
+      photoUnitLabel: item.subject + " " + item.name + "（" + lessonDate + "の授業に向けた宿題）",
+      photoVerdict: hwAggregateVerdict(deps, [unitKey0]),
+      photoBased: true
+    });
+  }
+  var dEntry = null;
+  HW_LESSON_DAYS.forEach(function (d) { if (d.date === lessonDate) dEntry = d; });
+  var dNo = dEntry ? dEntry.dNo : null;
+  var nn = dNo ? dNo.replace(/^D/, "") : null;
+  if (!nn) return hwPreparingResult();
+  var srcNn = String(Number(nn) - 1);
+  function inWeek(weekLabel, prefix) { return weekLabel === prefix || weekLabel.indexOf(prefix + " ") === 0; }
+  function scopeItems(subject, categories, prefix) {
+    return deps.quizItems.filter(function (it) {
+      return it.subject === subject && categories.indexOf(it.category) >= 0 && inWeek(it.weekLabel, prefix);
+    }).sort(function (a, b) { return a.sortOrder - b.sortOrder || a.id - b.id; });
+  }
+  if (kind === "sansuAReview" || kind === "sansuAContest" || kind === "sansuBReview" || kind === "sansuBSteps") {
+    var spec = HW_SANSU_PATTERNS[kind];
+    var units = deps.materials.filter(function (m) {
+      return m.materialType === spec.materialType && hwParseWeekNo(m.weekLabel) === Number(srcNn) &&
+        spec.titleParts.some(function (p) { return m.title.indexOf(p) >= 0; });
+    });
+    if (units.length === 0) return hwPreparingResult();
+    var doneUnits = units.filter(function (m) { return deps.cleanVerifiedUnitKeys.has("material:" + m.id); }).length;
+    return hwJudgeBase({
+      state: doneUnits >= units.length ? "done" : "progress",
+      recorded: doneUnits, total: units.length,
+      missingItems: units.filter(function (m) { return !deps.cleanVerifiedUnitKeys.has("material:" + m.id); }).map(function (m) { return hwShortTitle(m.title); }),
+      hasPhoto: units.some(function (m) { return deps.photoUnitKeys.has("material:" + m.id); }),
+      photoUnits: units.map(function (m) { return { unitKey: "material:" + m.id, unitLabel: m.materialType + " " + m.title + "（" + lessonDate + "の授業に向けた宿題）" }; }),
+      countUnit: "単元",
+      photoVerdict: hwAggregateVerdict(deps, units.map(function (m) { return "material:" + m.id; })),
+      photoBased: true
+    });
+  }
+  if (kind === "kanji") {
+    var kItems = scopeItems("国語", ["漢字"], "42A-" + srcNn);
+    if (kItems.length === 0) return hwPreparingResult();
+    var wlSet = [];
+    kItems.forEach(function (i) { if (wlSet.indexOf(i.weekLabel) < 0) wlSet.push(i.weekLabel); });
+    var unitKeys = wlSet.map(function (wl) { return "scope:国語|漢字|" + wl; });
+    var verifiedK = unitKeys.some(function (k) { return deps.cleanVerifiedUnitKeys.has(k); });
+    return hwJudgeBase({
+      state: verifiedK ? "done" : "waiting",
+      hasPhoto: unitKeys.some(function (k) { return deps.photoUnitKeys.has(k); }),
+      photoUnitKey: unitKeys.length ? unitKeys[0] : null,
+      photoUnitLabel: item.subject + " " + item.name + "（" + lessonDate + "の授業に向けた宿題）",
+      photoVerdict: hwAggregateVerdict(deps, unitKeys),
+      photoBased: true
+    });
+  }
+  if (kind === "readText") {
+    var isRika = item.subject === "理科";
+    var prefix = (isRika ? "430" : "440") + "-" + srcNn;
+    var unitKeyR = hwReadUnitKey(lessonDate, item.id);
+    var reported = deps.declaredUnitKeys.has(unitKeyR);
+    var quizTotal = deps.readQuizTotalByText.get(item.subject + "|" + prefix);
+    if (quizTotal != null) {
+      var att = deps.readQuizAttemptByKey.get(unitKeyR) || null;
+      var passed = att ? !!att.passed : false;
+      return hwJudgeBase({
+        state: reported && passed ? "done" : "progress",
+        recorded: att ? att.lastCorrect : 0, total: quizTotal,
+        readReported: reported,
+        readQuizWeekLabel: prefix,
+        readQuiz: { total: quizTotal, attempts: att ? att.attempts : 0, lastCorrect: att ? att.lastCorrect : null, passed: passed },
+        countUnit: "問",
+        photoUnitKey: unitKeyR,
+        photoUnitLabel: item.subject + " テキストを読む（" + lessonDate + "の授業に向けた宿題）",
+        photoVerdict: hwAggregateVerdict(deps, [unitKeyR])
+      });
+    }
+    var rItems = scopeItems(item.subject, isRika ? ["本文の重要事項", "表の確認"] : ["本文の重要事項", "重要単語"], prefix);
+    if (rItems.length === 0) return hwPreparingResult();
+    var correct = rItems.filter(function (it) { return deps.latestStatusByItemId.get(it.id) === "correct"; }).length;
+    return hwJudgeBase({
+      state: "progress",
+      recorded: correct, total: rItems.length,
+      missingItems: rItems.filter(function (it) { return !deps.attemptedItemIds.has(it.id); }).map(function (it) { return hwShortTitle(it.title); }),
+      readReported: reported,
+      readQuizWeekLabel: prefix,
+      countUnit: "問",
+      photoVerdict: hwAggregateVerdict(deps, [unitKeyR])
+    });
+  }
+  var spec2 = null;
+  if (kind === "kotobaNavi") spec2 = { subject: "国語", categories: ["言葉ナビ"], prefix: "42A-" + nn, jump: true, targetLabel: null };
+  else if (kind === "kotonohaOrAdventure") {
+    var adventure = scopeItems("国語", ["知の冒険"], "42A-" + srcNn);
+    spec2 = adventure.length > 0
+      ? { subject: "国語", categories: ["知の冒険"], prefix: "42A-" + srcNn, jump: true, targetLabel: "知の冒険" }
+      : { subject: "国語", categories: ["コトノハ"], prefix: "42A-" + srcNn, jump: true, targetLabel: "コトノハ" };
+  }
+  else if (kind === "rikaPoint") spec2 = { subject: "理科", categories: ["ポイントチェック", "ポイントチェック相当"], prefix: "430-" + srcNn, jump: true, targetLabel: null };
+  else if (kind === "rikaKakunin") spec2 = { subject: "理科", categories: ["かくにん問題", "確認問題"], prefix: "430-" + srcNn, jump: false, targetLabel: null };
+  else if (kind === "shakaiStep") spec2 = { subject: "社会", categories: ["デイリーステップ"], prefix: "440-" + srcNn, jump: false, targetLabel: null };
+  else if (kind === "shakaiKakunin") spec2 = { subject: "社会", categories: ["かくにん問題", "確認問題"], prefix: "440-" + srcNn, jump: false, targetLabel: null };
+  if (!spec2) return hwPreparingResult();
+  var items = scopeItems(spec2.subject, spec2.categories, spec2.prefix);
+  if (items.length === 0) return hwPreparingResult();
+  var recorded = items.filter(function (it) { return deps.attemptedItemIds.has(it.id); }).length;
+  var missingItems = items.filter(function (it) { return !deps.attemptedItemIds.has(it.id); }).map(function (it) { return hwShortTitle(it.title); });
+  var first = items[0];
+  if (kind === "shakaiStep") {
+    var unitKeyS = hwPhotoUnitKey(lessonDate, item.id);
+    var verifiedS = deps.cleanVerifiedUnitKeys.has(unitKeyS);
+    return hwJudgeBase({
+      state: verifiedS || recorded >= items.length ? "done" : "progress",
+      recorded: recorded, total: items.length,
+      missingItems: verifiedS ? HW_NO_MISSING : missingItems,
+      hasPhoto: deps.photoUnitKeys.has(unitKeyS),
+      photoUnitKey: unitKeyS,
+      photoUnitLabel: item.subject + " " + item.name + "（" + lessonDate + "の授業に向けた宿題）",
+      countUnit: "問",
+      photoVerdict: hwAggregateVerdict(deps, [unitKeyS]),
+      photoBased: true
+    });
+  }
+  if (kind === "rikaKakunin") {
+    var unitKeyK = hwPhotoUnitKey(lessonDate, item.id);
+    var declaredK = deps.kakuninFullUnitKeys.has(unitKeyK);
+    var noteProgress = deps.kakuninProgressByUnitKey.get(unitKeyK);
+    if (noteProgress === undefined) noteProgress = null;
+    var displayRecorded = Math.max(recorded, noteProgress || 0);
+    return hwJudgeBase({
+      state: declaredK || recorded >= items.length ? "done" : "progress",
+      recorded: displayRecorded, total: items.length,
+      noteProgress: noteProgress,
+      missingItems: declaredK || (noteProgress || 0) > recorded ? HW_NO_MISSING : missingItems,
+      hasPhoto: deps.photoUnitKeys.has(unitKeyK) ? true : null,
+      countUnit: "問",
+      photoVerdict: hwAggregateVerdict(deps, [unitKeyK])
+    });
+  }
+  return hwJudgeBase({
+    state: recorded >= items.length ? "done" : "progress",
+    recorded: recorded, total: items.length,
+    missingItems: missingItems,
+    targetLabel: spec2.targetLabel,
+    countUnit: "問",
+    practice: spec2.jump && first ? { subject: first.subject, category: first.category, weekLabel: first.weekLabel, firstItemId: first.id } : null,
+    photoVerdict: hwAggregateVerdict(deps, [hwPhotoUnitKey(lessonDate, item.id)])
+  });
+}
+
+function hwWeeklyPattern() {
+  var raw = (typeof SB_SETTINGS_MAP !== "undefined" && SB_SETTINGS_MAP) ? SB_SETTINGS_MAP.weeklyPattern : null;
+  if (raw) {
+    try {
+      var parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (Array.isArray(parsed)) {
+        var pat = [];
+        parsed.forEach(function (p) {
+          if (p && typeof p.day === "number" && Array.isArray(p.subjects)) {
+            pat.push({ day: p.day, subjects: p.subjects.filter(function (s) { return typeof s === "string"; }) });
+          }
+        });
+        if (pat.length > 0) return pat;
+      }
+    } catch (e) { /* 既定パターンへ */ }
+  }
+  return [{ day: 2, subjects: ["国語", "社会"] }, { day: 4, subjects: ["算数", "理科"] }];
+}
+function hwLessonDaysInRange(pattern, from, to) {
+  var out = [];
+  for (var d = from; d <= to; d = addDaysStr(d, 1)) {
+    var dow = strToDate(d).getDay();
+    var subjects = [];
+    pattern.forEach(function (p) {
+      if (p.day !== dow) return;
+      p.subjects.forEach(function (s) { if (subjects.indexOf(s) < 0) subjects.push(s); });
+    });
+    if (subjects.length > 0) out.push({ date: d, subjects: subjects });
+  }
+  return out;
+}
+var HW_MANUAL_FIELDS = {
+  auto: false, autoState: null, progressRecorded: null, progressTotal: null, noteProgress: null,
+  hasPhoto: null, practice: null, targetLabel: null, readReported: null, readQuiz: null, readQuizWeekLabel: null,
+  photoUnitKey: null, photoUnitLabel: null, photoUnits: null, countUnit: null,
+  missingItems: HW_NO_MISSING, photoVerdict: null, photoBased: false
+};
+function hwBuildBoard(today) {
+  var itemRows = (typeof SB_HW_ITEMS !== "undefined" && SB_HW_ITEMS) ? SB_HW_ITEMS : null;
+  if (!itemRows || itemRows.length === 0) return null;
+  var pattern = hwWeeklyPattern();
+  var from = addDaysStr(today, -14), to = addDaysStr(today, 21);
+  var doneByKey = {};
+  (SB_HW_CHECKS || []).forEach(function (c) {
+    var d = String(c.lesson_date || "");
+    if (d >= from && d <= to) doneByKey[d + ":" + Number(c.item_id)] = (c.done === true || c.done === 1);
+  });
+  var deps = hwBuildJudgeDeps();
+  var itemsBySubject = {};
+  var subjectSeen = [];
+  itemRows.forEach(function (r) {
+    var it = { id: Number(r.id), subject: String(r.subject || ""), name: String(r.name || ""),
+      stepNo: r.step_no == null ? null : Number(r.step_no), isHeading: !!r.is_heading };
+    if (!itemsBySubject[it.subject]) { itemsBySubject[it.subject] = []; subjectSeen.push(it.subject); }
+    itemsBySubject[it.subject].push(it);
+  });
+  var subjectOrder = ["算数", "国語", "理科", "社会"];
+  var orderedSubjects = subjectOrder.filter(function (s) { return itemsBySubject[s]; })
+    .concat(subjectSeen.filter(function (s) { return subjectOrder.indexOf(s) < 0; }));
+  var sets = orderedSubjects.map(function (s) {
+    return { subject: s, items: itemsBySubject[s].filter(function (it) { return it.stepNo === null; }).map(function (it) {
+      var kind = hwJudgeKind(it);
+      return { id: it.id, subject: it.subject, name: it.name, stepNo: it.stepNo, isHeading: it.isHeading, auto: kind !== null, judge: kind };
+    }) };
+  });
+  var assignments = [];
+  hwLessonDaysInRange(pattern, from, to).forEach(function (day) {
+    day.subjects.forEach(function (subj) {
+      var setItems = itemsBySubject[subj] || [];
+      if (setItems.length === 0) return;
+      var dueDate = addDaysStr(day.date, -1);
+      var items = setItems.map(function (it) {
+        if (it.isHeading) {
+          var h = { itemId: it.id, name: it.name, stepNo: it.stepNo, isHeading: true, done: false };
+          Object.keys(HW_MANUAL_FIELDS).forEach(function (k) { h[k] = HW_MANUAL_FIELDS[k]; });
+          return h;
+        }
+        var kind = hwJudgeKind(it);
+        if (kind) {
+          var r = hwEvaluateJudge(kind, it, day.date, deps);
+          return { itemId: it.id, name: it.name, stepNo: it.stepNo, isHeading: false, done: r.state === "done",
+            auto: true, autoState: r.state, progressRecorded: r.recorded, progressTotal: r.total,
+            noteProgress: r.noteProgress, hasPhoto: r.hasPhoto, practice: r.practice, targetLabel: r.targetLabel,
+            readReported: r.readReported, readQuiz: r.readQuiz, readQuizWeekLabel: r.readQuizWeekLabel || null, photoUnitKey: r.photoUnitKey,
+            photoUnitLabel: r.photoUnitLabel, photoUnits: r.photoUnits, countUnit: r.countUnit,
+            missingItems: r.missingItems, photoVerdict: r.photoVerdict, photoBased: r.photoBased };
+        }
+        var manualUnitKey = hwPhotoUnitKey(day.date, it.id);
+        var m = { itemId: it.id, name: it.name, stepNo: it.stepNo, isHeading: false,
+          done: !!doneByKey[day.date + ":" + it.id] };
+        Object.keys(HW_MANUAL_FIELDS).forEach(function (k) { m[k] = HW_MANUAL_FIELDS[k]; });
+        m.hasPhoto = deps.photoUnitKeys.has(manualUnitKey);
+        m.photoVerdict = hwAggregateVerdict(deps, [manualUnitKey]);
+        m.photoBased = it.stepNo !== null;
+        return m;
+      });
+      var counted = items.filter(function (i) { return !i.isHeading && i.stepNo === null; });
+      assignments.push({
+        lessonDate: day.date, dueDate: dueDate, subject: subj, items: items,
+        doneCount: counted.filter(function (i) { return i.done && i.autoState !== "preparing"; }).length,
+        totalCount: counted.filter(function (i) { return i.autoState !== "preparing"; }).length,
+        preparingCount: counted.filter(function (i) { return i.autoState === "preparing"; }).length
+      });
+    });
+  });
+  assignments.sort(function (a, b) {
+    if (a.lessonDate !== b.lessonDate) return a.lessonDate < b.lessonDate ? -1 : 1;
+    return subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject);
+  });
+  return { sets: sets, assignments: assignments };
+}
+function hwGetBoard() { return hwBuildBoard(HW_TODAY); }
+function hwDeadlineGroups(assignments, today) {
+  var dates = [];
+  assignments.forEach(function (a) { if (a.lessonDate >= today && dates.indexOf(a.lessonDate) < 0) dates.push(a.lessonDate); });
+  dates.sort();
+  return dates.slice(0, 2).map(function (lessonDate) {
+    var list = assignments.filter(function (a) { return a.lessonDate === lessonDate; });
+    var dueDate = list.length ? list[0].dueDate : addDaysStr(lessonDate, -1);
+    var total = list.reduce(function (n, a) { return n + a.totalCount; }, 0);
+    var done = list.reduce(function (n, a) { return n + a.doneCount; }, 0);
+    return { lessonDate: lessonDate, dueDate: dueDate, overdue: dueDate < today && done < total,
+      dueToday: dueDate === today, assignments: list, remaining: total - done, done: done, total: total };
+  });
+}
+function hwDeadlineHeading(lessonDate) {
+  var d = strToDate(lessonDate);
+  return "次の" + HW_WEEKDAYS[d.getDay()] + "曜日（" + (d.getMonth() + 1) + "/" + d.getDate() + "）までの宿題";
+}
+function hwFormatDate(s) {
+  var d = strToDate(s);
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + HW_WEEKDAYS[d.getDay()] + "）";
+}
+function hwSummarizeBySubject(assignments, today) {
+  var out = [];
+  ["算数", "国語", "理科", "社会"].forEach(function (subj) {
+    var mine = assignments.filter(function (a) { return a.subject === subj; });
+    var pick = null;
+    mine.forEach(function (a) { if (!pick && a.dueDate < today && a.lessonDate >= today && a.doneCount < a.totalCount) pick = a; });
+    if (!pick) mine.forEach(function (a) { if (!pick && a.dueDate === today) pick = a; });
+    if (!pick) mine.forEach(function (a) { if (!pick && a.dueDate > today) pick = a; });
+    if (!pick) return;
+    out.push({ subject: subj, remaining: pick.totalCount - pick.doneCount, total: pick.totalCount,
+      lessonDate: pick.lessonDate, dueDate: pick.dueDate,
+      overdue: pick.dueDate < today && pick.doneCount < pick.totalCount,
+      pace: homeworkPaceOf(pick, assignments, today) });
+  });
+  return out;
+}
+
+/* ---- 状態文・理由文（旧 App.tsx の autoStatusLine 等の忠実移植） ---- */
+function hwPhotoReasonCommon(item, parent) {
+  if (item.done || item.autoState === "preparing") return null;
+  var v = item.photoVerdict;
+  if (v && v.hasMarkingErrors) return "答え合わせミスあり";
+  if (v && v.status === "unchecked") return "丸付けなし";
+  if (v && v.status === "unverifiable") return "確認できませんでした";
+  if (item.photoBased && item.hasPhoto === false) return parent ? "写真がまだ届いていません" : "写真がまだ来ていないよ";
+  return null;
+}
+function hwPhotoReason(item) { return hwPhotoReasonCommon(item, false); }
+function hwPhotoReasonParent(item) { return hwPhotoReasonCommon(item, true); }
+function hwAutoStatusLine(item) {
+  var state = item.autoState;
+  if (state === "done") {
+    if (item.readQuiz && item.readQuiz.passed) return "🎉 理解確認クイズ全問正解！読み終わったよ";
+    return item.hasPhoto != null ? "✓ 写真でかくにん済み" : "記録でかくにん済み";
+  }
+  if (state === "waiting") {
+    return item.hasPhoto ? "🕐 確認待ち（写真の確認が終わると完了になるよ）" : "🕐 確認待ち（写真をとって、確認してもらうと完了になるよ）";
+  }
+  if (state === "preparing") return "準備中（対象がまだ登録されていないよ・やらなくてOK）";
+  if (state === "progress") {
+    if (item.readQuiz) {
+      if (!item.readReported) return "まだ読んでいないよ。「読んだ！」を押すと理解確認の問題が出るよ";
+      if (item.readQuiz.attempts === 0) return "「読んだ」報告ずみ。理解確認の問題に答えよう！";
+      return "読み直し中：もう一回読んで、問題に再挑戦しよう（前回は" + item.readQuiz.total + "問中" + (item.readQuiz.lastCorrect != null ? item.readQuiz.lastCorrect : 0) + "問正解）";
+    }
+    if (item.readReported != null) {
+      var report = item.readReported ? "「読んだ」報告ずみ" : "「読んだ」報告はまだ";
+      var quiz = item.progressRecorded != null && item.progressTotal != null
+        ? "確認問題は" + item.progressRecorded + "／" + item.progressTotal + "問 ○" : "確認問題はまだ";
+      return report + " ・ " + quiz + "（完了には理解確認クイズの全問正解が必要だよ）";
+    }
+    if (item.noteProgress != null && item.noteProgress > 0 && item.progressRecorded != null && item.progressTotal != null && item.progressRecorded <= item.noteProgress) {
+      return "ノートで" + item.noteProgress + "／" + item.progressTotal + "問まで終わっているよ（写真で確認）。あと" + (item.progressTotal - item.noteProgress) + "問で全部そろうよ";
+    }
+    var target = item.targetLabel ? "対象は" + item.targetLabel + "。" : "";
+    var u = item.countUnit || "問";
+    if (item.progressRecorded != null && item.progressTotal != null) {
+      if (item.progressRecorded > 0) return target + "あと" + (item.progressTotal - item.progressRecorded) + u + "（" + item.progressRecorded + "／" + item.progressTotal + u + " " + (item.countUnit === "単元" ? "終わった" : "記録ずみ") + "）";
+      return target + "まだ" + (item.countUnit === "単元" ? "終わった単元がないよ" : "記録がないよ") + "（0／" + item.progressTotal + u + "）";
+    }
+    return target + "まだ記録がないよ";
+  }
+  return "";
+}
+function hwAutoStatusLineParent(item) {
+  var state = item.autoState;
+  if (state === "done") {
+    if (item.readQuiz && item.readQuiz.passed) return "✓ 完了（理解確認クイズ全問正解）";
+    return item.hasPhoto != null ? "✓ 完了（写真で確認済み）" : "✓ 完了（練習の記録で確認）";
+  }
+  if (state === "waiting") {
+    return item.hasPhoto ? "🕐 写真の確認待ち（完了はまだ）" : "🕐 写真待ち・確認待ち（完了はまだ）";
+  }
+  if (state === "preparing") return "準備中（対象が未登録）";
+  if (state === "progress") {
+    if (item.readQuiz) {
+      if (!item.readReported) return "まだ読んでいない（「読んだ」報告で理解確認クイズが出ます）";
+      if (item.readQuiz.attempts === 0) return "読んだ報告ずみ・理解確認クイズ未挑戦";
+      return "読み直し中（クイズ" + item.readQuiz.attempts + "回挑戦・前回" + item.readQuiz.total + "問中" + (item.readQuiz.lastCorrect != null ? item.readQuiz.lastCorrect : 0) + "問正解）";
+    }
+    if (item.readReported != null) {
+      var report2 = item.readReported ? "読んだ報告ずみ" : "読んだ報告はまだ";
+      var quiz2 = item.progressRecorded != null && item.progressTotal != null
+        ? "確認問題 ○ " + item.progressRecorded + "／" + item.progressTotal + "問" : "確認問題はまだ";
+      return report2 + " ・ " + quiz2 + "（完了には理解確認クイズの全問正解が必要）";
+    }
+    var target2 = item.targetLabel ? "対象：" + item.targetLabel + "。" : "";
+    if (item.noteProgress != null && item.noteProgress > 0 && item.progressRecorded != null && item.progressTotal != null && item.progressRecorded <= item.noteProgress) {
+      return target2 + "ノートで" + item.noteProgress + "／" + item.progressTotal + "問まで確認済み（写真判定の進捗宣言・○×記録は未作成。あと" + (item.progressTotal - item.noteProgress) + "問）";
+    }
+    var u2 = item.countUnit || "問";
+    if (item.progressRecorded != null && item.progressTotal != null) {
+      return target2 + item.progressRecorded + "／" + item.progressTotal + u2 + " " + (item.countUnit === "単元" ? "確認済み" : "記録ずみ") + "（あと" + (item.progressTotal - item.progressRecorded) + u2 + "）";
+    }
+    return target2 + "まだ記録なし";
+  }
+  return "";
+}
+function hwAutoStateIcon(item) {
+  if (item.autoState === "done") return "✓";
+  if (item.autoState === "waiting") return "🕐";
+  if (item.autoState === "preparing") return "⏳";
+  return "✏️";
+}
+function hwShowMissing(item) {
+  return item.autoState !== "done" && item.missingItems.length > 0 && item.missingItems.length <= 3;
+}
+function hwStepItems(a) { return a.items.filter(function (i) { return i.stepNo !== null; }); }
+function hwDsPaceTextStr(lessonDate, done, total) {
+  if (total <= 0 || done >= total) return null;
+  var p = dailyStepPaceOf(lessonDate, HW_TODAY, done, total);
+  if (!p.inCycle) return null;
+  if (!p.onTrack) return "ペース：遅れている（今日は" + p.needToday + "個やらなきゃいけない）";
+  return p.planned === 0 ? "ペース：順調（明日から1日1個ずつ）" : "ペース：順調（今日までに" + p.planned + "個が予定）";
+}
+function hw2DsPaceLineHtml(lessonDate, done, total) {
+  if (total <= 0 || done >= total) return "";
+  var p = dailyStepPaceOf(lessonDate, HW_TODAY, done, total);
+  if (!p.inCycle) return "";
+  if (p.onTrack) {
+    return "<p class='hw2-pace ok'>" + (p.planned === 0
+      ? "🙂 ペースは順調だよ（明日から1日1個ずつ進めよう）"
+      : "🙂 ペースは順調だよ（今日までに" + p.planned + "個が予定で、" + done + "個終わっているよ）") + "</p>";
+  }
+  return "<p class='hw2-pace bad'>⚠️ 少し遅れているよ。今日は" + p.needToday + "個やらなきゃいけない" +
+    "<span class='hw2-pace-sub'>今日までに" + p.planned + "個が予定で、" + done + "個終わっているよ</span></p>";
+}
+function hwSubjectChipHtml(subject) {
+  var c = HW_SUBJECT_COLORS[subject] || "#475569";
+  return "<span class='hw2-subj' style='background:" + c + "'>" + escHtml(subject) + "</span>";
+}
+
+/* ---- 子の宿題ボード描画 ---- */
+var HW2_OPEN_UNITS = {};
+var HW2_QUIZ = { openKey: null, quiz: null, answers: {}, result: null, busy: false, error: "" };
+function hw2QuizKey(lessonDate, itemId) { return lessonDate + ":" + itemId; }
+function hw2Shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function hw2CameraButtonHtml(unitKey, unitLabel, declare) {
+  return "<button type='button' class='hw2-cam' data-hw2-camera data-unit='" + escHtml(unitKey) +
+    "' data-label='" + escHtml(unitLabel) + "' data-declare='" + (declare ? "1" : "") +
+    "' aria-label='この宿題の写真を撮る' title='この宿題の写真を撮る'>📷</button>";
+}
+function hw2ReadControlHtml(a, item) {
+  var unitKey = hwReadUnitKey(a.lessonDate, item.itemId);
+  var key = hw2QuizKey(a.lessonDate, item.itemId);
+  var html = "<div class='hw2-read'>";
+  if (item.readReported) {
+    html += "<span class='hw2-read-chip'>📖 「読んだ」報告ずみ</span>";
+    if (item.readQuiz && !item.readQuiz.passed && HW2_QUIZ.openKey !== key) {
+      html += "<button type='button' class='hw2-act sky' data-hw2-quiz-open data-key='" + key + "' data-subject='" +
+        escHtml(a.subject) + "' data-week='" + escHtml(item.readQuizWeekLabel || "") + "'>" +
+        (item.readQuiz.attempts > 0 ? "🔁 もう一回挑戦する" : "✏️ 理解確認の問題に挑戦する") + "</button>";
+    }
+    html += "<button type='button' class='hw2-unreport' data-hw2-unreport data-unit='" + escHtml(unitKey) + "'>報告を取り消す</button>";
+  } else {
+    html += "<button type='button' class='hw2-act sky' data-hw2-report data-unit='" + escHtml(unitKey) +
+      "' data-label='" + escHtml(item.photoUnitLabel || "") + "' data-key='" + key + "' data-subject='" + escHtml(a.subject) +
+      "' data-week='" + escHtml(item.readQuizWeekLabel || "") + "'>📖 読んだ！</button>";
+  }
+  if (HW2_QUIZ.openKey === key) html += hw2QuizPanelHtml(key, item);
+  if (HW2_QUIZ.openKey === key && HW2_QUIZ.error) html += "<p class='hw2-quiz-error'>" + escHtml(HW2_QUIZ.error) + "</p>";
+  html += "</div>";
+  return html;
+}
+function hw2QuizPanelHtml(key, item) {
+  var qz = HW2_QUIZ.quiz;
+  if (!qz) return "<div class='hw2-quiz'><p class='hw2-quiz-loading'>読み込み中…</p></div>";
+  var questions = qz.questions || [];
+  if (questions.length === 0) {
+    return "<div class='hw2-quiz'><p>このテキストの問題はまだ登録されていないよ</p></div>";
+  }
+  var html = "<div class='hw2-quiz'>";
+  questions.forEach(function (q, qi) {
+    var ans = HW2_QUIZ.answers[q.id] || "";
+    var res = HW2_QUIZ.result;
+    var mark = res && res.marks ? res.marks[q.id] : null;
+    html += "<div class='hw2-quiz-q'><div class='hw2-quiz-prompt'>問" + (qi + 1) + "： " + escHtml(q.prompt) +
+      (mark === true ? " <span class='hw2-mark-ok'>○</span>" : mark === false ? " <span class='hw2-mark-ng'>×</span>" : "") + "</div>";
+    (q.choices || []).forEach(function (c) {
+      var sel = ans === c;
+      html += "<button type='button' class='hw2-choice" + (sel ? " sel" : "") + "' data-hw2-choice data-qid='" +
+        escHtml(String(q.id)) + "' data-choice='" + escHtml(c) + "'" + (res ? " disabled" : "") + ">" + escHtml(c) + "</button>";
+    });
+    html += "</div>";
+  });
+  var unanswered = questions.filter(function (q) { return !(HW2_QUIZ.answers[q.id] || ""); }).length;
+  if (!HW2_QUIZ.result) {
+    html += "<button type='button' class='hw2-submit' data-hw2-quiz-submit" + (unanswered > 0 || HW2_QUIZ.busy ? " disabled" : "") + ">" +
+      (HW2_QUIZ.busy ? "答え合わせ中…" : unanswered > 0 ? "あと" + unanswered + "問答えると答え合わせができるよ" : "答え合わせをする") + "</button>";
+  } else if (HW2_QUIZ.result.passed) {
+    html += "<p class='hw2-quiz-pass'>🎉 全問正解！読み終わったよ</p>";
+  } else {
+    html += "<p class='hw2-quiz-retry-note'>読み直し中：もう一回読んで、問題に再挑戦しよう（" + questions.length + "問中" + HW2_QUIZ.result.correct + "問正解）</p>";
+    html += "<button type='button' class='hw2-act sky' data-hw2-quiz-retry>🔁 もう一回挑戦する</button>";
+  }
+  html += "</div>";
+  return html;
+}
+function hw2AutoRowHtml(a, item) {
+  var done = item.done;
+  var html = "<div class='hw2-rowwrap'><div class='hw2-row" + (done ? " done" : "") + "'>";
+  html += "<span class='hw2-icon" + (done ? " done" : "") + "'>" + hwAutoStateIcon(item) + "</span>";
+  html += "<span class='hw2-main'><span class='hw2-name" + (done ? " done" : "") + "'>" + escHtml(item.name) +
+    (item.targetLabel ? "<span class='hw2-target'>（対象：" + escHtml(item.targetLabel) + "）</span>" : "") + "</span>";
+  html += "<span class='hw2-status'>" + escHtml(hwAutoStatusLine(item)) + "</span>";
+  var reason = hwPhotoReason(item);
+  if (reason) html += "<span class='hw2-reason'>⚠️ " + escHtml(reason) + "</span>";
+  if (item.autoState === "progress" && item.progressTotal != null && item.progressTotal > 0 && item.progressRecorded != null) {
+    var pct = Math.min(100, Math.max(0, Math.round(item.progressRecorded / item.progressTotal * 100)));
+    html += "<span class='hw2-bar'><span class='hw2-bar-fill' style='width:" + pct + "%'></span></span>";
+  }
+  if (hwShowMissing(item)) {
+    var unit = item.countUnit === "単元" ? "単元" : "";
+    html += "<span class='hw2-missing'>" + (unit ? "まだ終わっていないのは：" : "まだ記録がないのは：") + escHtml(item.missingItems.join("、")) + "</span>";
+  }
+  html += "</span>";
+  var isPointCheck = a.subject === "理科" && item.name.indexOf("ポイントチェック") >= 0;
+  if (isPointCheck) {
+    if (!done) html += "<button type='button' class='hw2-act' data-hw2-pointcheck data-key='" + escHtml(hwPhotoUnitKey(a.lessonDate, item.itemId)) + "' data-label='" + escHtml(item.photoUnitLabel || "") + "'>終わったよ</button>";
+    else html += "<span class='hw2-done-label'>できた！</span>";
+  } else {
+    if (item.practice) {
+      if (!done) {
+        html += "<button type='button' class='hw2-act' data-hw2-practice data-subject='" + escHtml(item.practice.subject) +
+          "' data-category='" + escHtml(item.practice.category) + "' data-week='" + escHtml(item.practice.weekLabel) + "'>練習する →</button>";
+      } else html += "<span class='hw2-done-label'>できた！</span>";
+    }
+    if (item.photoUnits && item.photoUnits.length > 0) {
+      var ukey = a.lessonDate + ":" + item.itemId;
+      html += "<button type='button' class='hw2-act ghost' data-hw2-units data-key='" + escHtml(ukey) + "' aria-label='単元ごとに写真を撮る' title='単元ごとに写真を撮る'>🗂️</button>";
+    } else {
+      var singleKey = item.photoUnitKey || hwPhotoUnitKey(a.lessonDate, item.itemId);
+      var singleLabel = item.photoUnitLabel || (item.name + "（" + a.lessonDate + "の授業に向けた宿題）");
+      var declare = !!item.photoUnitKey && (item.photoUnitKey.indexOf("homework:") === 0 || item.photoUnitKey.indexOf("scope:") === 0);
+      html += hw2CameraButtonHtml(singleKey, singleLabel, declare);
+    }
+  }
+  html += hwCheckButtonHtml(a.lessonDate, { subject: a.subject, name: item.name }, done);
+  html += "</div>";
+  if (item.photoUnits && item.photoUnits.length > 0 && HW2_OPEN_UNITS[a.lessonDate + ":" + item.itemId]) {
+    html += "<div class='hw2-units'>";
+    item.photoUnits.forEach(function (u) {
+      html += "<div class='hw2-unit-row'><span class='hw2-unit-label'>" + escHtml(u.unitLabel) + "</span>" +
+        hw2CameraButtonHtml(u.unitKey, u.unitLabel, true) + "</div>";
+    });
+    html += "</div>";
+  }
+  if (a.subject === "社会" && item.name.indexOf("デイリーステップ") >= 0 && item.autoState === "progress" && item.progressTotal != null && item.progressTotal > 0) {
+    html += hw2DsPaceLineHtml(a.lessonDate, item.progressRecorded || 0, item.progressTotal);
+  }
+  if (!done && item.readReported != null) html += hw2ReadControlHtml(a, item);
+  html += "</div>";
+  return html;
+}
+function hw2ManualRowHtml(a, item) {
+  var unitKey = hwPhotoUnitKey(a.lessonDate, item.itemId);
+  var label = a.subject + " " + item.name + "（" + hwFormatDate(a.lessonDate) + "の授業に向けた宿題）";
+  var html = "<div class='hw2-rowwrap'><div class='hw2-flexrow'>";
+  html += "<button type='button' class='hw2-row manual" + (item.done ? " done" : "") + "' data-hw2-toggle data-lesson='" +
+    escHtml(a.lessonDate) + "' data-item='" + item.itemId + "' data-done='" + (item.done ? "1" : "") + "'>";
+  html += "<span class='hw2-icon check" + (item.done ? " done" : "") + "'>✓</span>";
+  html += "<span class='hw2-name" + (item.done ? " done" : "") + "'>" + escHtml(item.name) + "</span>";
+  if (item.done) html += "<span class='hw2-done-label'>できた！</span>";
+  html += "</button>";
+  html += hw2CameraButtonHtml(unitKey, label, false);
+  html += hwCheckButtonHtml(a.lessonDate, { subject: a.subject, name: item.name }, item.done);
+  html += "</div></div>";
+  return html;
+}
+function hw2GroupHtml(a) {
+  var main = a.items.filter(function (i) { return i.stepNo === null; });
+  var html = "<div class='hw2-group'><div class='hw2-group-head'>";
+  html += hwSubjectChipHtml(a.subject);
+  html += "<span class='hw2-group-date'>" + hwFormatDate(a.lessonDate) + "の授業に向けた宿題</span>";
+  html += "<span class='hw2-group-count'>";
+  if (a.totalCount === 0 && a.preparingCount > 0) html += "準備中";
+  else html += a.doneCount + "／" + a.totalCount + "できた";
+  html += "</span>";
+  if (a.totalCount > 0 && a.doneCount >= a.totalCount) html += "<span class='hw2-badge done'>全部できた！</span>";
+  if (a.preparingCount > 0) html += "<span class='hw2-badge prep'>準備中 " + a.preparingCount + "こ</span>";
+  html += "</div>";
+  main.forEach(function (item) {
+    if (item.isHeading) { html += "<div class='hw2-heading'>📚 " + escHtml(item.name) + "</div>"; return; }
+    html += item.auto ? hw2AutoRowHtml(a, item) : hw2ManualRowHtml(a, item);
+  });
+  html += "</div>";
+  return html;
+}
+function hw2RenderKidBoard(board) {
+  var box = document.getElementById("homework-list");
+  if (!box) return;
+  var setsEmpty = board.sets.every(function (s) { return s.items.length === 0; });
+  if (setsEmpty) {
+    box.innerHTML = "<div class='empty-note'>宿題セットがまだ登録されていません。おうちの人モードの「スケジュール」タブで登録してもらおう。</div>";
+    return;
+  }
+  var groups = hwDeadlineGroups(board.assignments, HW_TODAY);
+  var dueTodayList = board.assignments.filter(function (a) { return a.dueDate === HW_TODAY; });
+  var allDueTodayDone = dueTodayList.length > 0 && dueTodayList.some(function (a) { return a.totalCount > 0; }) &&
+    dueTodayList.every(function (a) { return a.totalCount === 0 || a.doneCount >= a.totalCount; });
+  var html = "";
+  groups.forEach(function (g) {
+    if (g.overdue) {
+      html += "<div class='hw2-overdue'><p class='hw2-dl-title'>" + escHtml(hwDeadlineHeading(g.lessonDate)) + "</p>" +
+        "<p class='hw2-dl-warn'>⏰ まだ終わっていない宿題があるよ。今日やっちゃおう！</p>";
+      g.assignments.forEach(function (a) { html += hw2GroupHtml(a); });
+      html += "</div>";
+    } else {
+      html += "<p class='hw2-deadline-head'>" + escHtml(hwDeadlineHeading(g.lessonDate)) +
+        (g.dueToday ? " <span class='hw2-today'>今日まで</span>" : "") + "</p>";
+      g.assignments.forEach(function (a) { html += hw2GroupHtml(a); });
+    }
+  });
+  if (groups.some(function (g) { return g.dueToday; }) && allDueTodayDone) {
+    html += "<div class='hw2-celebrate'>🎉 今日の宿題は全部できた！<span class='hw2-celebrate-sub'>すごい！計画どおりに終わらせられたね。</span></div>";
+  }
+  box.innerHTML = html;
+}
+
+/* ---- おうちの人モードの消化状況 ---- */
+function hw2DigestHtml(board) {
+  var html = "";
+  if (board.assignments.length === 0) {
+    return "<div class='empty-note'>宿題セットが登録されていないか、対象期間に授業がありません。宿題セットは「スケジュール」タブで編集できます。</div>";
+  }
+  board.assignments.forEach(function (a) {
+    var past = a.lessonDate < HW_TODAY;
+    html += "<div class='hw2-digest-row" + (past ? " past" : "") + "'><div class='hw2-digest-head'>";
+    html += hwSubjectChipHtml(a.subject);
+    html += "<span class='hw2-digest-date'>" + hwFormatDate(a.lessonDate) + "の授業に向けた宿題</span>";
+    html += "<span class='hw2-digest-due'>期限：" + hwFormatDate(a.dueDate) + "</span>";
+    if (a.totalCount > 0 && a.doneCount >= a.totalCount) html += "<span class='hw2-badge done'>✓ 全部できた（" + a.doneCount + "／" + a.totalCount + "）</span>";
+    else if (a.totalCount === 0 && a.preparingCount > 0) html += "<span class='hw2-badge prep'>準備中（対象の問題が未登録）</span>";
+    else html += "<span class='hw2-badge left'>あと" + (a.totalCount - a.doneCount) + "こ（" + a.doneCount + "／" + a.totalCount + "）</span>";
+    if (a.preparingCount > 0 && a.totalCount > 0) html += "<span class='hw2-badge prep'>準備中 " + a.preparingCount + "こ</span>";
+    html += "</div>";
+    var steps = hwStepItems(a);
+    if (steps.length > 0) {
+      var stepsDone = steps.filter(function (i) { return i.done; }).length;
+      var stepsLine = "デイリーステップ " + stepsDone + "／" + steps.length + "個終わった";
+      var stepsLeft = steps.filter(function (i) { return !i.done; });
+      if (stepsLeft.length > 0) stepsLine += "（残り：" + stepsLeft.map(function (i) { return i.name.replace("デイリーステップ", ""); }).join("・") + "）";
+      var stepsPace = hwDsPaceTextStr(a.lessonDate, stepsDone, steps.length);
+      if (stepsPace) stepsLine += "（" + stepsPace + "）";
+      html += "<p class='hw2-digest-steps'>" + escHtml(stepsLine) + "</p>";
+    }
+    var autos = a.items.filter(function (i) { return i.auto; });
+    if (autos.length > 0) {
+      html += "<div class='hw2-digest-autos'>";
+      autos.forEach(function (item) {
+        html += "<div class='hw2-digest-auto'><div class='hw2-digest-auto-main'><span class='hw2-digest-auto-name'>" +
+          escHtml(item.name) + "</span><span class='hw2-digest-auto-status'>" + escHtml(hwAutoStatusLineParent(item)) + "</span>";
+        var reason = hwPhotoReasonParent(item);
+        if (reason) html += "<span class='hw2-reason'>⚠️ " + escHtml(reason) + "</span>";
+        if (hwShowMissing(item)) {
+          html += "<span class='hw2-digest-missing'>" + (item.countUnit === "単元" ? "未完了の単元：" : "未記録：") + escHtml(item.missingItems.join("、")) + "</span>";
+        }
+        if (a.subject === "社会" && item.name.indexOf("デイリーステップ") >= 0 && item.progressTotal != null && item.progressRecorded != null) {
+          var p2 = hwDsPaceTextStr(a.lessonDate, item.progressRecorded, item.progressTotal);
+          if (p2) html += "<span class='hw2-digest-pace'>（" + escHtml(p2) + "）</span>";
+        }
+        html += "</div>" + hwCheckButtonHtml(a.lessonDate, { subject: a.subject, name: item.name }, item.done) + "</div>";
+      });
+      html += "</div>";
+    }
+    var undoneManual = a.items.filter(function (i) { return !i.auto && !i.isHeading && i.stepNo === null && !i.done; });
+    if (undoneManual.length > 0) {
+      html += "<div class='hw2-digest-manual'><span class='hw2-digest-manual-label'>未完了：</span>";
+      undoneManual.forEach(function (item) {
+        html += "<span class='hw2-digest-manual-item'>" + escHtml(item.name) +
+          hwCheckButtonHtml(a.lessonDate, { subject: a.subject, name: item.name }, false) + "</span>";
+      });
+      html += "</div>";
+    }
+    html += "</div>";
+  });
+  html += "<p class='hw2-note'>宿題セット（教科ごとの項目）の追加・削除・名前変更は「スケジュール」タブでできます。</p>";
+  return html;
+}
+
+/* ---- 振り分け（ボード優先・スナップショットはフォールバック） ---- */
+function hwBoardReady() {
+  return (typeof SB_HW_ITEMS !== "undefined" && SB_HW_ITEMS && SB_HW_ITEMS.length > 0);
+}
+function renderHomeworkBoard() {
+  var titleEl = document.getElementById("hw-board-title");
+  var introEl = document.getElementById("hw-board-intro");
+  if (MODE === "parent") {
+    var sumBox = document.getElementById("homework-summary");
+    if (sumBox) sumBox.innerHTML = "";
+    var banBox = document.getElementById("homework-pace-banner");
+    if (banBox) banBox.innerHTML = "";
+    if (titleEl) titleEl.textContent = "宿題の消化状況";
+    if (introEl) introEl.textContent = "表示では未完了なのに本人は全部やったと言っているような食い違いがあるときは、各項目のうさぎのアイコン（Museに確認してもらう）から確認を頼めます。";
+    var box = document.getElementById("homework-list");
+    if (box) box.innerHTML = hwBoardReady() ? hw2DigestHtml(hwGetBoard()) : "<div class='empty-note'>読み込み中…</div>";
+    return;
+  }
+  if (titleEl) titleEl.textContent = "宿題ボード";
+  if (introEl) introEl.textContent = "宿題はクエストとは別のエリアです。それぞれのグループは、書かれている日の授業に向けた宿題（前の授業で出た分）で、期限はその授業の前日まで。内容は、前の授業の教材・テキストに基づいています。完了は、写真の確認や練習の記録で決まります。「テキストを読む」は、「読んだ！」と報告すると理解確認の問題（5問）が出て、全問正解で読み終わったことになります。ペースの目安は「出てから2日くらいで終わらせる」です。";
+  if (!hwBoardReady()) { renderHomeworkSnapshot(); return; }
+  hw2RenderKidBoard(hwGetBoard());
+}
+function renderHomeworkSummaryBoard() {
+  var box = document.getElementById("homework-summary");
+  var bannerBox = document.getElementById("homework-pace-banner");
+  if (MODE === "parent") {
+    if (box) box.innerHTML = "";
+    if (bannerBox) bannerBox.innerHTML = "";
+    return;
+  }
+  if (!box) return;
+  if (!hwBoardReady()) { renderHomeworkSummarySnapshot(); return; }
+  var board = hwGetBoard();
+  var summaries = hwSummarizeBySubject(board.assignments, HW_TODAY);
+  if (summaries.length === 0) {
+    box.innerHTML = "";
+    if (bannerBox) bannerBox.innerHTML = "";
+    return;
+  }
+  var totalRemaining = summaries.reduce(function (n, s) { return n + s.remaining; }, 0);
+  var behind = summaries.filter(function (s) { return s.pace === "behind"; }).map(function (s) { return s.subject; });
+  if (bannerBox) {
+    if (totalRemaining === 0) bannerBox.innerHTML = "<div class='hw2-banner done'>🎉 宿題は全部終わっているよ。ペースもばっちり！</div>";
+    else if (behind.length > 0) bannerBox.innerHTML = "<div class='hw2-banner behind'>⚠️ " + escHtml(behind.join("・")) + "の宿題が遅れているよ（出てから2日をすぎても残っている分があるよ）。今日やっちゃおう！</div>";
+    else bannerBox.innerHTML = "<div class='hw2-banner ok'>🙂 ペースは順調だよ（宿題はあと" + totalRemaining + "件）</div>";
+  }
+  var html = "";
+  summaries.forEach(function (s) {
+    var text;
+    if (s.total === 0) text = "準備中（対象がまだ登録されていないよ）";
+    else if (s.remaining === 0) text = "✓ 全部できた（" + hwFormatDate(s.lessonDate) + "の授業に向けた分）";
+    else text = "あと" + s.remaining + "件 ・ 締切は" + hwFormatDate(s.lessonDate) + "の授業に向けた分（" + hwFormatDate(s.dueDate) + "まで）" +
+      (s.overdue ? "（⏰ 期限がすぎてるよ）" : s.dueDate === HW_TODAY ? "（今日まで）" : "");
+    var badge = "";
+    if (s.pace === "done") badge = "<span class='pace-badge done'>✓ 完了・順調</span>";
+    else if (s.pace === "behind") badge = "<span class='pace-badge behind'>⚠️ 遅れている</span>";
+    else if (s.pace === "ontrack") badge = "<span class='pace-badge ontrack'>🙂 順調（ペース内）</span>";
+    html += "<div class='hw-summary-row'>" + hwSubjectChipHtml(s.subject) + "<span>" + escHtml(text) + "</span>" + badge + "</div>";
+  });
+  box.innerHTML = html;
+}
+function hwAssignmentsBoard() {
+  if (!hwBoardReady()) return hwAssignmentsSnapshot();
+  return hwGetBoard().assignments.map(function (a) {
+    return { subject: a.subject, lessonDate: a.lessonDate, dueDate: a.dueDate,
+      totalCount: a.totalCount, doneCount: a.doneCount };
+  });
+}
+
+/* ---- スナップショット（今日やること等）へのボード反映 ---- */
+function hwDeriveSnapshotGroups(board) {
+  if (!board) return null;
+  var groups = hwDeadlineGroups(board.assignments, HW_TODAY);
+  if (groups.length === 0) return null;
+  var out = groups.map(function (g) {
+    var items = [];
+    g.assignments.forEach(function (a) {
+      a.items.forEach(function (item) {
+        if (item.isHeading || item.stepNo !== null) return;
+        var chip, chipText;
+        if (item.autoState === "preparing") { chip = "prep"; chipText = "準備中"; }
+        else if (item.done) { chip = "done"; chipText = "✓ できた"; }
+        else if (item.autoState === "waiting") { chip = "wait"; chipText = "確認待ち"; }
+        else {
+          chip = "left";
+          if (item.progressRecorded != null && item.progressTotal != null) {
+            chipText = "あと" + (item.progressTotal - item.progressRecorded) + (item.countUnit || "問");
+          } else chipText = "あと1件";
+        }
+        var reason = hwPhotoReason(item);
+        items.push({ subject: a.subject, name: item.name, chip: chip, chipText: chipText,
+          reason: reason ? "⚠️ " + reason : null,
+          missing: hwShowMissing(item) ? item.missingItems.join("、") : "" });
+      });
+    });
+    return { title: hwDeadlineHeading(g.lessonDate), lessonDate: g.lessonDate, items: items };
+  });
+  return out;
+}
+
+/* 写真の送信先ユニットの直接指定（sbUploadProofPhoto が参照する）。
+   宿題ボードのカメラボタンが selectPhotoItem（名前での選択）と併せて
+   設定し、送信時はこの unit_key で proof_photos に記録される。 */
+var SB_PHOTO_UNIT = null;
+function selectPhotoUnit(unitKey, unitLabel, declareOnUpload) {
+  SB_PHOTO_UNIT = unitKey ? { unitKey: unitKey, unitLabel: unitLabel || "", declare: !!declareOnUpload } : null;
+}
+
+/* ---- 操作（クリック委譲） ---- */
+document.addEventListener("click", function (ev) {
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  var el;
+  if ((el = t.closest("[data-hw2-camera]"))) {
+    var camLabel = el.getAttribute("data-label") || "";
+    selectPhotoUnit(el.getAttribute("data-unit") || "", camLabel, el.getAttribute("data-declare") === "1");
+    selectPhotoItem(camLabel);
+    renderPhotoItems();
+    renderPhotos();
+    showScreen("screen-photo");
+    return;
+  }
+  if ((el = t.closest("[data-hw2-units]"))) {
+    var k = el.getAttribute("data-key");
+    HW2_OPEN_UNITS[k] = !HW2_OPEN_UNITS[k];
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-practice]"))) {
+    sbSelectPracticeGroup(sbPracticeGroupKey(el.getAttribute("data-subject"), el.getAttribute("data-category"), el.getAttribute("data-week")));
+    showTab("practice");
+    return;
+  }
+  if ((el = t.closest("[data-hw2-pointcheck]"))) {
+    sbQueueOp({ action: "declare_unit", unit_key: el.getAttribute("data-key"), unit_label: el.getAttribute("data-label") || "" });
+    var set = hwLocalKeySet(HW_DECLARED_KEY);
+    set.add(el.getAttribute("data-key"));
+    hwSaveKeySet(HW_DECLARED_KEY, set);
+    sbFlushQueue();
+    renderApp();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-toggle]"))) {
+    var itemId = Number(el.getAttribute("data-item"));
+    var lesson = el.getAttribute("data-lesson");
+    var done = el.getAttribute("data-done") === "1";
+    if (typeof SB_HW_ITEMS_BY_ID !== "undefined" && SB_HW_ITEMS_BY_ID[itemId]) {
+      sbQueueOp({ action: "set_homework_check", lesson_date: lesson, item_id: itemId, done: !done });
+      var cRows = (typeof SB_HW_CHECKS !== "undefined" && SB_HW_CHECKS) ? SB_HW_CHECKS : null;
+      if (cRows) {
+        var fr = null;
+        cRows.forEach(function (c) { if (String(c.lesson_date) === lesson && Number(c.item_id) === itemId) fr = c; });
+        if (fr) fr.done = !done; else cRows.push({ lesson_date: lesson, item_id: itemId, done: !done });
+      }
+      sbFlushQueue();
+    }
+    renderApp();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-report]"))) {
+    var unit = el.getAttribute("data-unit");
+    sbQueueOp({ action: "declare_unit", unit_key: unit, unit_label: el.getAttribute("data-label") || "" });
+    var set2 = hwLocalKeySet(HW_DECLARED_KEY); set2.add(unit); hwSaveKeySet(HW_DECLARED_KEY, set2);
+    var un = hwLocalKeySet(HW_UNDECLARED_KEY); if (un.has(unit)) { un.delete(unit); hwSaveKeySet(HW_UNDECLARED_KEY, un); }
+    sbFlushQueue();
+    var week = el.getAttribute("data-week");
+    if (week) {
+      HW2_QUIZ.openKey = el.getAttribute("data-key");
+      HW2_QUIZ.quiz = null; HW2_QUIZ.answers = {}; HW2_QUIZ.result = null; HW2_QUIZ.error = "";
+      hw2LoadQuiz(el.getAttribute("data-subject"), week);
+    }
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-unreport]"))) {
+    var unit2 = el.getAttribute("data-unit");
+    var set3 = hwLocalKeySet(HW_UNDECLARED_KEY); set3.add(unit2); hwSaveKeySet(HW_UNDECLARED_KEY, set3);
+    var set4 = hwLocalKeySet(HW_DECLARED_KEY); if (set4.has(unit2)) { set4.delete(unit2); hwSaveKeySet(HW_DECLARED_KEY, set4); }
+    HW2_QUIZ.openKey = null; HW2_QUIZ.quiz = null; HW2_QUIZ.result = null;
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-quiz-open]"))) {
+    HW2_QUIZ.openKey = el.getAttribute("data-key");
+    HW2_QUIZ.quiz = null; HW2_QUIZ.answers = {}; HW2_QUIZ.result = null; HW2_QUIZ.error = "";
+    hw2LoadQuiz(el.getAttribute("data-subject"), el.getAttribute("data-week"));
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-choice]"))) {
+    if (HW2_QUIZ.result) return;
+    HW2_QUIZ.answers[el.getAttribute("data-qid")] = el.getAttribute("data-choice");
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-quiz-retry]"))) {
+    if (HW2_QUIZ.quiz) {
+      HW2_QUIZ.quiz = { id: HW2_QUIZ.quiz.id, questions: HW2_QUIZ.quiz.questions.map(function (q) {
+        return { id: q.id, prompt: q.prompt, choices: hw2Shuffle(q.choices || []) };
+      }) };
+    }
+    HW2_QUIZ.answers = {}; HW2_QUIZ.result = null; HW2_QUIZ.error = "";
+    renderHomeworkBoard();
+    return;
+  }
+  if ((el = t.closest("[data-hw2-quiz-submit]"))) {
+    hw2SubmitQuiz();
+    return;
+  }
+});
+function hw2LoadQuiz(subject, weekLabel) {
+  var key = HW2_QUIZ.openKey;
+  sbFetchReadQuiz(subject, weekLabel).then(function (quiz) {
+    if (HW2_QUIZ.openKey !== key) return;
+    if (quiz) {
+      HW2_QUIZ.quiz = { id: quiz.id, questions: (quiz.questions || []).map(function (q) {
+        return { id: q.id, prompt: q.prompt, choices: hw2Shuffle(q.choices || []) };
+      }) };
+    } else {
+      HW2_QUIZ.quiz = { id: null, questions: [] };
+    }
+    renderHomeworkBoard();
+  }).catch(function () {
+    if (HW2_QUIZ.openKey !== key) return;
+    HW2_QUIZ.quiz = { id: null, questions: [] };
+    HW2_QUIZ.error = "読み込みに失敗しました";
+    renderHomeworkBoard();
+  });
+}
+function hw2SubmitQuiz() {
+  var qz = HW2_QUIZ.quiz;
+  if (!qz || HW2_QUIZ.busy) return;
+  var key = HW2_QUIZ.openKey;
+  var parts = key.split(":");
+  var lessonDate = parts[0], itemId = Number(parts[1]);
+  var board = hwGetBoard();
+  var found = null;
+  board.assignments.forEach(function (a) {
+    if (a.lessonDate !== lessonDate) return;
+    a.items.forEach(function (it) { if (it.itemId === itemId) found = { a: a, item: it }; });
+  });
+  if (!found) return;
+  var answers = qz.questions.map(function (q) { return { question_id: q.id, choice: HW2_QUIZ.answers[q.id] || "" }; });
+  HW2_QUIZ.busy = true;
+  renderHomeworkBoard();
+  sbSubmitReadQuiz(hwReadUnitKey(lessonDate, itemId), found.a.subject, found.item.readQuizWeekLabel || "", answers).then(function (res) {
+    HW2_QUIZ.busy = false;
+    if (!res || !res.ok) { HW2_QUIZ.error = "送信できませんでした。通信状態を確認してください"; renderHomeworkBoard(); return; }
+    var marks = {};
+    (res.marks || []).forEach(function (m) { marks[m.question_id] = !!m.correct; });
+    HW2_QUIZ.result = { passed: !!res.passed, correct: res.correct != null ? res.correct : 0, marks: marks };
+    var unitKey = hwReadUnitKey(lessonDate, itemId);
+    SB_READ_QUIZ_ATTEMPTS[unitKey] = { attempts: (found.item.readQuiz ? found.item.readQuiz.attempts : 0) + 1,
+      lastCorrect: res.correct != null ? res.correct : 0, passed: !!res.passed };
+    if (res.passed) { HW2_QUIZ.openKey = null; HW2_QUIZ.quiz = null; HW2_QUIZ.result = null; }
+    renderApp();
+  }).catch(function () {
+    HW2_QUIZ.busy = false;
+    HW2_QUIZ.error = "送信できませんでした。通信状態を確認してください";
+    renderHomeworkBoard();
+  });
+}
+
+function renderHomework() { renderHomeworkBoard(); }
+
+/* ===== 宿題タブ（スナップショット版: ボードが作れない間のフォールバック） ===== */
+function renderHomeworkSnapshot() {
   var box = document.getElementById("homework-list");
   var html = "";
   HOMEWORK_GROUPS.forEach(function (g) {
@@ -6117,7 +7426,9 @@ function sbUploadProofPhoto(itemName, blob) {
   if (!sbWritesEnabled()) return Promise.resolve({ ok: false });
   var client = sbInit();
   if (!client) return Promise.resolve({ ok: false });
-  var unitKey = sbPhotoUnitKey(itemName);
+  var unitOverride = (typeof SB_PHOTO_UNIT !== "undefined") ? SB_PHOTO_UNIT : null;
+  if (unitOverride && unitOverride.unitLabel) itemName = unitOverride.unitLabel;
+  var unitKey = unitOverride ? unitOverride.unitKey : sbPhotoUnitKey(itemName);
   var path = sbPhotoStoragePath(unitKey);
   return client.storage.from(SB_PROOF_BUCKET)
     .upload(path, blob, { contentType: "image/jpeg", upsert: false })
@@ -6130,6 +7441,10 @@ function sbUploadProofPhoto(itemName, blob) {
     })
     .then(function (ins) {
       if (ins && ins.error) throw ins.error;
+      if (unitOverride && unitOverride.declare) {
+        sbQueueOp({ action: "declare_unit", unit_key: unitOverride.unitKey, unit_label: itemName });
+        sbFlushQueue();
+      }
       return { ok: true, path: path };
     })
     .then(null, function () {
