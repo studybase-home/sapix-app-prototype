@@ -3269,30 +3269,148 @@ function renderPhotos() {
     grid.appendChild(div);
   });
 }
+/* ===== Supabase写真アップロード（フェーズ2第6弾） =====
+   接続が有効なときは、撮った写真を Storage の proof-photos バケットへ
+   アップロードし、proof_photos テーブルへ status='pending'（未判定）で
+   行を作る（設計書第4章の運用: アップロード成功後に行を pending で挿入）。
+   unit_key は試作版に宿題項目IDが無いため `photo:proto:<項目名>` の
+   プレースホルダ（読みクイズの `read:<授業日>:proto-<教科>` と同じ考え方。
+   本番では項目IDを含む正式な単位キーを使う）。
+   オフライン時・送信失敗時は、現行アプリと同じく写真を送らず
+   「オンラインに戻ってから撮ってね」と明示して止める（後送キューには積まない）。
+   端末内の写真一覧（表示用キャッシュ）へは、クラウド送信が成功した
+   ときだけ従来どおり追加する。接続が無効なときは従来動作のまま。
+   判定（set_photo_verdict）は運用側の仕組みなので対象外。 */
+var SB_PROOF_BUCKET = "proof-photos";
+
+function sbPhotoUnitKey(itemName) { return "photo:proto:" + itemName; }
+
+/* Storage のパス用に単位キーを安全化する（英数字以外は「-」へ寄せ、
+   日本語部分の区別が消えないよう短いハッシュを付ける）。 */
+function sbSafePathPart(s) {
+  var str = String(s);
+  var safe = str.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  var h = 0;
+  for (var i = 0; i < str.length; i++) { h = ((h * 31) + str.charCodeAt(i)) >>> 0; }
+  return (safe ? safe + "-" : "") + h.toString(36);
+}
+function sbPhotoStoragePath(unitKey) {
+  var now = new Date();
+  var stamp = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) +
+    "-" + pad2(now.getHours()) + pad2(now.getMinutes()) + pad2(now.getSeconds());
+  var rand = Math.floor(Math.random() * 1000000000).toString(36) +
+    Math.floor(Math.random() * 1000000000).toString(36);
+  return sbSafePathPart(unitKey) + "/" + stamp + "-" + rand + ".jpg";
+}
+function sbDataUrlToBlob(dataUrl) {
+  var parts = String(dataUrl).split(",");
+  var mime = "image/jpeg";
+  var m = (parts[0] || "").match(/^data:([^;]+)/);
+  if (m) mime = m[1];
+  var bin = atob(parts.slice(1).join(","));
+  var arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+function sbCanvasToBlob(canvas) {
+  return new Promise(function (resolve) {
+    if (typeof canvas.toBlob === "function") {
+      try {
+        canvas.toBlob(function (b) {
+          resolve(b || sbDataUrlToBlob(canvas.toDataURL("image/jpeg", 0.7)));
+        }, "image/jpeg", 0.7);
+        return;
+      } catch (e) { /* 下の代替へ */ }
+    }
+    resolve(sbDataUrlToBlob(canvas.toDataURL("image/jpeg", 0.7)));
+  });
+}
+/* 写真を Storage へ上げ、proof_photos へ pending で行を作る。
+   成功したら { ok: true, path }、失敗したら { ok: false } を返す（例外は投げない）。 */
+function sbUploadProofPhoto(itemName, blob) {
+  var client = sbInit();
+  if (!client) return Promise.resolve({ ok: false });
+  var unitKey = sbPhotoUnitKey(itemName);
+  var path = sbPhotoStoragePath(unitKey);
+  return client.storage.from(SB_PROOF_BUCKET)
+    .upload(path, blob, { contentType: "image/jpeg", upsert: false })
+    .then(function (up) {
+      if (up && up.error) throw up.error;
+      return client.from("proof_photos").insert({
+        unit_key: unitKey, unit_label: itemName,
+        storage_path: path, status: "pending"
+      });
+    })
+    .then(function (ins) {
+      if (ins && ins.error) throw ins.error;
+      return { ok: true, path: path };
+    })
+    .then(null, function () {
+      /* 行が作れなかった場合は、上げた実体を消せる範囲で消す
+         （削除ポリシーは parent のみのため、消えなくても害はない）。 */
+      try {
+        var c = sbInit();
+        if (c) c.storage.from(SB_PROOF_BUCKET).remove([path]);
+      } catch (e) { /* 片付けは任意 */ }
+      return { ok: false };
+    });
+}
+function photoCanvas(src, max) {
+  var scale = Math.min(1, max / Math.max(src.width, src.height));
+  var canvas = document.createElement("canvas");
+  canvas.width = Math.round(src.width * scale);
+  canvas.height = Math.round(src.height * scale);
+  var ctx = canvas.getContext("2d");
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 document.getElementById("photo-input").addEventListener("change", function (ev) {
   var file = ev.target.files && ev.target.files[0];
   if (!file || !selectedPhotoItem) return;
+  var itemName = selectedPhotoItem;
+  /* Supabase接続が有効なとき、写真はクラウドへ送るものとする。
+     オフラインなら現行アプリと同じく、送らずに明示して止める。 */
+  if (sbEnabled() && typeof navigator !== "undefined" && navigator.onLine === false) {
+    alert("いまはオフラインだよ。オンラインに戻ってから撮ってね。");
+    ev.target.value = "";
+    return;
+  }
   var reader = new FileReader();
   reader.onload = function () {
     var img = new Image();
     img.onload = function () {
-      var max = 480;
-      var scale = Math.min(1, max / Math.max(img.width, img.height));
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      var ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      var dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+      var sbOn = sbEnabled();
+      /* 接続時は判定に使うため長辺1600px（設計書第4章の現行規約）で送り、
+         端末内の一覧表示用は従来どおり長辺480pxのサムネイルにする。
+         接続が無効なときは従来動作（480px）のまま。 */
+      var fullCanvas = photoCanvas(img, sbOn ? 1600 : 480);
+      var dataUrl = sbOn
+        ? photoCanvas(fullCanvas, 480).toDataURL("image/jpeg", 0.7)
+        : fullCanvas.toDataURL("image/jpeg", 0.7);
       var now = new Date();
       var at = (now.getMonth() + 1) + "月" + now.getDate() + "日 " +
         ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
-      var list = loadPhotos();
-      list.push({ item: selectedPhotoItem, at: at, dataUrl: dataUrl });
-      savePhotos(list);
-      renderPhotos();
-      showScreen("screen-photo");
-      window.scrollTo(0, document.body.scrollHeight);
+      function saveLocal(sbPath) {
+        var list = loadPhotos();
+        var entry = { item: itemName, at: at, dataUrl: dataUrl };
+        if (sbPath) entry.sbPath = sbPath;
+        list.push(entry);
+        savePhotos(list);
+        renderPhotos();
+        showScreen("screen-photo");
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+      if (!sbOn) { saveLocal(null); return; }
+      sbCanvasToBlob(fullCanvas).then(function (blob) {
+        if (!blob) return { ok: false };
+        return sbUploadProofPhoto(itemName, blob);
+      }).then(function (res) {
+        if (res && res.ok) { saveLocal(res.path); return; }
+        alert("写真を送れなかったよ。オンラインに戻ってから、もう一度撮ってね。");
+      }, function () {
+        alert("写真を送れなかったよ。オンラインに戻ってから、もう一度撮ってね。");
+      });
     };
     img.src = reader.result;
   };
