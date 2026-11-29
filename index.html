@@ -922,12 +922,30 @@ document.querySelectorAll("[data-logout]").forEach(function (b) {
    ログイン後は tests / scores / items を読み取り、データがあれば
    スナップショットより優先する（フェーズ3のデータ移行までの併用）。
    書き込みは RPC 経由（apply_client_op への後送キュー、submit_read_quiz、
-   exchange_coin_item）。詳しくは「Supabase書き込みレイヤー」の節。 */
+   exchange_coin_item）。詳しくは「Supabase書き込みレイヤー」の節。
+   ただし書き込みは SB_WRITES_ENABLED が true のときだけ有効
+   （2026-11-29の決定で切り替えまで停止中。上のスイッチの節を参照）。 */
 var SUPABASE_URL = "https://ojuhkndnxwwjwlkxzirb.supabase.co";
 var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qdWhrbmRueHd3andsa3h6aXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTk1MjksImV4cCI6MjExMTQ5NTUyOX0.0v-mhnYZpIzwsoSvSRwCKmVtnv9AqEJO3W_IZLIKxIc"; /* anon public key（公開キー。保護はRLS前提） */
 var sbClient = null;
 var sbRemoteLoaded = false;
 var sbRemoteItems = null; /* items の取得結果（保持のみ。練習画面の差し替えは項目の形がそろう次段階で行う） */
+
+/* ===== 書き込み停止スイッチ（2026-11-29 ちひろさんの決定） =====
+   切り替えまでの間、試作版から Supabase への書き込みは全て止める
+   （現行アプリと試作版の両方で記録すると、記録が2か所に分かれて
+   切り替え時の移行で漏れるため）。
+   対象は書き込み経路の全部: 記録のRPC送信（apply_client_op の
+   キュー送信・再送を含む）、読みクイズのRPC採点（submit_read_quiz と
+   declare_unit 送信）、コイン交換のRPC（exchange_coin_item）、
+   写真のStorageアップロードと proof_photos への行作成。
+   ログイン（Supabase Auth）と読み取り（tests/scores/items の取得と
+   差し替え）は止めない。書き込みが止まっている間、各機能は従来の
+   端末内動作（ローカル記録・ローカル採点・端末内保存）だけを行う。
+   切り替え時に SB_WRITES_ENABLED を true へ戻せば、書き込みは
+   そのまま復活する（各書き込み経路は sbWritesEnabled() を見ている）。 */
+var SB_WRITES_ENABLED = false;
+function sbWritesEnabled() { return SB_WRITES_ENABLED && sbEnabled(); }
 
 function sbEnabled() {
   return !!SUPABASE_ANON_KEY &&
@@ -1080,9 +1098,10 @@ function sbNewOpId() {
 }
 function sbPendingCount() { return sbQueueLoad().ops.length; }
 
-/* op をキューへ積み、送信を試みる。接続が無効なときは何もしない。 */
+/* op をキューへ積み、送信を試みる。接続が無効なとき、または
+   書き込み停止中（SB_WRITES_ENABLED=false）は何もしない。 */
 function sbQueueOp(action, payload) {
-  if (!sbEnabled()) return null;
+  if (!sbWritesEnabled()) return null;
   var st = sbQueueLoad();
   var op = {
     op_id: sbNewOpId(), action: action, payload: payload,
@@ -1102,7 +1121,7 @@ function sbIsPermanentOpError(message) {
 }
 
 function sbFlushQueue() {
-  if (!sbEnabled() || sbFlushing) return Promise.resolve(false);
+  if (!sbWritesEnabled() || sbFlushing) return Promise.resolve(false);
   var client = sbInit();
   if (!client) return Promise.resolve(false);
   var st = sbQueueLoad();
@@ -1147,7 +1166,7 @@ function sbFlushQueue() {
    練習記録とふくしゅう結果の両方を送る（RPC側で二重送信が安全な設計）。
    label: キーはサーバー側の problem_key（item:/material:）へ解決できないため送らない。 */
 function sbSyncAttempt(a) {
-  if (!sbEnabled() || !a) return;
+  if (!sbWritesEnabled() || !a) return;
   var date = a.date;
   var m;
   if (a.kind === "kiso") {
@@ -1177,7 +1196,7 @@ function sbSyncAttempt(a) {
 
 /* 基礎トレの★（致命的）の切り替えをサーバーへも送る（今日の記録がある場合だけ） */
 function sbKisoCriticalChanged(num) {
-  if (!sbEnabled() || typeof DB === "undefined") return;
+  if (!sbWritesEnabled() || typeof DB === "undefined") return;
   var st = kisoStatusToday(DB, num);
   if (!st) return;
   sbQueueOp("set_kiso_record", {
@@ -1227,6 +1246,7 @@ function sbFetchReadQuiz(subject, weekLabel) {
     }, function () { return null; });
 }
 function sbSubmitReadQuiz(unitKey, subject, weekLabel, answers) {
+  if (!sbWritesEnabled()) return Promise.resolve({ data: null, error: { message: "書き込み停止中" } });
   var client = sbInit();
   if (!client) return Promise.resolve({ data: null, error: { message: "Supabaseへ接続できません" } });
   return client.rpc("submit_read_quiz", {
@@ -1234,6 +1254,7 @@ function sbSubmitReadQuiz(unitKey, subject, weekLabel, answers) {
   });
 }
 function sbExchangeCoinItem(itemKey) {
+  if (!sbWritesEnabled()) return Promise.resolve({ data: null, error: { message: "書き込み停止中" } });
   var client = sbInit();
   if (!client) return Promise.resolve({ data: null, error: { message: "Supabaseへ接続できません" } });
   return client.rpc("exchange_coin_item", { p_item_key: itemKey });
@@ -2466,8 +2487,8 @@ function renderShop(state) {
       SHOP_ITEMS.forEach(function (x) { if (x.key === key) it = x; });
       if (!it || MODE !== "kid") return;
       if (coinBalance(DB) < it.price) return;
-      if (sbEnabled()) {
-        /* 接続時は RPC exchange_coin_item で交換する（現行仕様どおりオンライン必須）。
+      if (sbWritesEnabled()) {
+        /* 書き込み有効時は RPC exchange_coin_item で交換する（現行仕様どおりオンライン必須）。
            成功したら端末内の残高・所持も従来どおり更新する。
            失敗したら理由を表示し、端末内の残高・所持は変えない。 */
         btn.disabled = true;
@@ -2999,10 +3020,11 @@ function startReadQuiz(subject) {
     if (q.subject === subject && (q.week === "440-30" || q.week === "430-30")) quiz = q;
   });
   if (!quiz) return;
-  /* Supabase接続時（虎太郎モード）は、サーバー側クイズの取得と
+  /* Supabase書き込み有効時（虎太郎モード）は、サーバー側クイズの取得と
      RPC submit_read_quiz での採点を試みる。サーバーにクイズが無い・
-     取得できない場合は、従来のローカル方式にそのまま切り替える。 */
-  if (MODE === "kid" && sbEnabled()) {
+     取得できない場合は、従来のローカル方式にそのまま切り替える。
+     書き込み停止中は最初からローカル方式で採点する。 */
+  if (MODE === "kid" && sbWritesEnabled()) {
     var card = document.getElementById("read-quiz-card");
     card.style.display = "block";
     document.getElementById("read-quiz-area").innerHTML = "<p style='font-size:15px;'>クイズを よみこみ中…</p>";
@@ -3328,6 +3350,7 @@ function sbCanvasToBlob(canvas) {
 /* 写真を Storage へ上げ、proof_photos へ pending で行を作る。
    成功したら { ok: true, path }、失敗したら { ok: false } を返す（例外は投げない）。 */
 function sbUploadProofPhoto(itemName, blob) {
+  if (!sbWritesEnabled()) return Promise.resolve({ ok: false });
   var client = sbInit();
   if (!client) return Promise.resolve({ ok: false });
   var unitKey = sbPhotoUnitKey(itemName);
@@ -3369,9 +3392,10 @@ document.getElementById("photo-input").addEventListener("change", function (ev) 
   var file = ev.target.files && ev.target.files[0];
   if (!file || !selectedPhotoItem) return;
   var itemName = selectedPhotoItem;
-  /* Supabase接続が有効なとき、写真はクラウドへ送るものとする。
-     オフラインなら現行アプリと同じく、送らずに明示して止める。 */
-  if (sbEnabled() && typeof navigator !== "undefined" && navigator.onLine === false) {
+  /* Supabase書き込みが有効なとき、写真はクラウドへ送るものとする。
+     オフラインなら現行アプリと同じく、送らずに明示して止める。
+     書き込み停止中は従来どおり端末内保存だけを行う。 */
+  if (sbWritesEnabled() && typeof navigator !== "undefined" && navigator.onLine === false) {
     alert("いまはオフラインだよ。オンラインに戻ってから撮ってね。");
     ev.target.value = "";
     return;
@@ -3380,10 +3404,10 @@ document.getElementById("photo-input").addEventListener("change", function (ev) 
   reader.onload = function () {
     var img = new Image();
     img.onload = function () {
-      var sbOn = sbEnabled();
-      /* 接続時は判定に使うため長辺1600px（設計書第4章の現行規約）で送り、
+      var sbOn = sbWritesEnabled();
+      /* 書き込み有効時は判定に使うため長辺1600px（設計書第4章の現行規約）で送り、
          端末内の一覧表示用は従来どおり長辺480pxのサムネイルにする。
-         接続が無効なときは従来動作（480px）のまま。 */
+         書き込み停止中・接続が無効なときは従来動作（480px・端末内保存のみ）のまま。 */
       var fullCanvas = photoCanvas(img, sbOn ? 1600 : 480);
       var dataUrl = sbOn
         ? photoCanvas(fullCanvas, 480).toDataURL("image/jpeg", 0.7)
