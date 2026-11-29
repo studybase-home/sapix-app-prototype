@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="SAPIX">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>SAPIX対策アプリ（試作版）</title>
+<title>SAPIX対策アプリ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -407,7 +407,6 @@
 </style>
 </head>
 <body>
-<div class="badge">試作版（データは11月29日時点）</div>
 <div class="wrap">
 
   <!-- ============ ログイン画面 ============ -->
@@ -538,7 +537,7 @@
       <div class="card">
         <h2>📅 かんりょうスタンプ（11月）</h2>
         <div class="stamp-cal" id="stamp-cal"></div>
-        <p class="snapshot-note">全部完了の日は大きな緑の✓、途中の日は小さい点。11月20日〜29日は11月29日時点の記録、それ以外は試作版の表示例です。</p>
+        <p class="snapshot-note">全部完了の日は大きな緑の✓、途中の日は小さい点。11月20日〜29日は11月29日時点の記録、それ以外は表示例です。</p>
       </div>
 
       <button class="nav-btn nav-photo" id="btn-to-photo">📷 写真をとる</button>
@@ -798,7 +797,7 @@
       <div class="photo-items" id="photo-items"></div>
       <label class="file-label disabled" id="file-label" for="photo-input">📸 カメラでとる／写真を選ぶ</label>
       <input type="file" id="photo-input" accept="image/*" capture="environment" disabled>
-      <p class="photo-note">試作版では写真はこの端末の中だけに保存されます。本番ではクラウドに保存されて、おうちの人が確認できます。</p>
+      <p class="photo-note">写真はクラウドに保存されて、おうちの人が確認できます。</p>
     </div>
     <div class="card">
       <h2>🖼️ とった写真</h2>
@@ -1016,7 +1015,7 @@ var sbSelectedPracticeGroupKey = null; /* 現在選択中のグループのキ�
    端末内動作（ローカル記録・ローカル採点・端末内保存）だけを行う。
    切り替え時に SB_WRITES_ENABLED を true へ戻せば、書き込みは
    そのまま復活する（各書き込み経路は sbWritesEnabled() を見ている）。 */
-var SB_WRITES_ENABLED = false;
+var SB_WRITES_ENABLED = true;
 function sbWritesEnabled() { return SB_WRITES_ENABLED && sbEnabled(); }
 
 function sbEnabled() {
