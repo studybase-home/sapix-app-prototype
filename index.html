@@ -1237,6 +1237,59 @@ button.rec-cell { cursor: pointer; }
 .rec-scope-name { font-size: 13px; font-weight: 800; }
 .rec-scope-count { font-size: 11px; font-weight: 700; color: var(--dim); }
 
+
+/* ===== バッチE: 進捗タブ ===== */
+.pv-rate-flex { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+.pv-big-rate { font-size: 44px; font-weight: 900; line-height: 1; margin: 0; }
+.pv-big-rate span { font-size: 20px; }
+.pv-rate-side { font-size: 13px; font-weight: 700; line-height: 1.7; }
+.pv-rate-side p { margin: 0; }
+.pv-dim { color: var(--dim); }
+.pv-bar-row { margin-top: 10px; }
+.pv-bar-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; gap: 8px; }
+.pv-bar { height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 3px; }
+.pv-bar-fill { height: 100%; border-radius: 999px; }
+.pv-note { font-size: 12px; color: var(--dim); line-height: 1.7; margin-top: 8px; }
+.pv-lines { font-size: 13px; font-weight: 700; line-height: 1.8; }
+.pv-lines p { margin: 0 0 4px; }
+.pv-boss-test { margin-top: 10px; }
+.pv-boss-head { font-size: 14px; font-weight: 900; margin: 0; }
+.pv-boss-date { color: var(--dim); font-size: 12px; font-weight: 700; margin-left: 8px; }
+.pv-boss-total { font-size: 12px; font-weight: 900; margin-left: 8px; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.pv-chip { background: var(--bg); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
+.pv-stumble { border-top: 1px dashed var(--border); padding: 10px 0 4px; }
+.pv-stumble-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pv-stumble-place { font-size: 12px; font-weight: 800; }
+.pv-scope-badge { background: #f97316; color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 800; }
+.pv-stumble-title { font-size: 14px; font-weight: 900; margin: 5px 0 0; }
+.pv-stumble-type { color: var(--dim); font-size: 11px; font-weight: 700; margin-left: 8px; }
+.pv-stumble-count { color: #dc2626; font-size: 12px; font-weight: 800; margin: 3px 0 0; }
+.pv-teach { background: var(--bg); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.7; margin: 7px 0; }
+.pv-support-btn { background: #ec4899; color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 900; cursor: pointer; min-height: 42px; margin-top: 10px; width: 100%; }
+.pv-support-list { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.pv-support-row { background: var(--bg); border-radius: 12px; padding: 7px 10px; }
+.pv-support-text { font-size: 12px; font-weight: 700; }
+.pv-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (min-width: 700px) { .pv-tiles { grid-template-columns: repeat(4, 1fr); } }
+.pv-tile { border: 1px solid var(--border); background: var(--surface); border-radius: 16px; padding: 12px; text-align: center; }
+.pv-tile-value { font-size: 26px; font-weight: 900; margin: 0; }
+.pv-tile-unit { font-size: 14px; }
+.pv-tile-label { font-size: 11px; font-weight: 700; color: var(--dim); margin: 2px 0 0; }
+.pv-kiso-period { margin-top: 12px; }
+.pv-kiso-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pv-kiso-label { font-size: 13px; font-weight: 900; }
+.pv-kiso-input { flex: 1; min-width: 160px; }
+.pv-weak-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--bg); border: none; border-radius: 12px; padding: 8px 10px; margin-top: 6px; cursor: pointer; font-family: inherit; }
+.pv-weak-main { flex: 1; min-width: 0; }
+.pv-weak-title { display: block; font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-weak-sub { display: block; font-size: 11px; color: var(--dim); font-weight: 700; }
+.pv-weak-count { color: #dc2626; font-size: 11px; font-weight: 800; }
+.pv-recent-row { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 12px; padding: 6px 10px; margin-top: 5px; }
+.pv-recent-date { font-size: 11px; color: var(--dim); font-weight: 700; white-space: nowrap; }
+.pv-recent-label { flex: 1; font-size: 12px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-recent-mark { font-size: 14px; font-weight: 900; }
+
 .pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
 .pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -1722,36 +1775,12 @@ button.rec-cell { cursor: pointer; }
 
     <!-- ===== 進捗（おうちの人専用） ===== -->
     <div class="tab-panel" id="tab-progress">
+      <h2 class="tp-heading">虎太郎の進捗</h2>
       <div class="card parent">
-        <h2>🎯 次のテスト</h2>
-        <div class="test-line">12月度マンスリー確認テスト（12月15日）</div>
-        <div class="test-line" style="font-size: 20px; margin-top:4px;" id="test-countdown-parent">あと16日</div>
+        <h3 class="tp-sec-title">写真で確認の状況</h3>
+        <div id="result-panel-parent"></div>
       </div>
-      <div class="card parent">
-        <h2>📊 攻略状況（テスト範囲 全体29%）</h2>
-        <div class="rate-row">
-          <div class="rate-head"><span>🔢 算数</span><span>0%（0／373問）</span></div>
-          <div class="rate-bar"><div class="rate-fill" style="width:0%"></div></div>
-        </div>
-        <div class="rate-row">
-          <div class="rate-head"><span>📚 国語</span><span>53%（142／276問）</span></div>
-          <div class="rate-bar"><div class="rate-fill" style="width:53%"></div></div>
-        </div>
-        <div class="rate-row">
-          <div class="rate-head"><span>🔬 理科</span><span>48%（47／72問）</span></div>
-          <div class="rate-bar"><div class="rate-fill" style="width:48%"></div></div>
-        </div>
-        <div class="rate-row">
-          <div class="rate-head"><span>🌏 社会</span><span>14%（26／128問）</span></div>
-          <div class="rate-bar"><div class="rate-fill" style="width:14%"></div></div>
-        </div>
-        <p class="small-note" style="text-align:left;">攻略済み 215／849問</p>
-      </div>
-      <div class="card parent">
-        <h2>🗺️ 冒険の地図</h2>
-        <div id="conquest-map-progress"></div>
-        <p class="snapshot-note">地図の土地ごとの数字は11月29日時点のスナップショットです（教科ごとの合計は上の攻略状況と一致します）。本番では記録から自動で計算されます。</p>
-      </div>
+      <div id="progress-main"></div>
       <div class="card parent">
         <h2>🦸 勇者の段階の内訳</h2>
         <div id="progress-hero-detail" style="font-size: 13px; line-height:1.9;"></div>
@@ -1767,38 +1796,6 @@ button.rec-cell { cursor: pointer; }
         <div id="quest-rows-parent"></div>
         <div id="ds-pace-parent"></div>
         <div class="quest-row"><span>🔁 ふくしゅう（今日の分）</span><span class="quest-count" id="review-due-count-parent">16件</span></div>
-      </div>
-      <div class="card parent">
-        <h2>🏃 基礎トレのパターン別</h2>
-        <div id="progress-kiso-patterns"></div>
-      </div>
-      <div class="card parent">
-        <h2>🔁 ふくしゅうの状況</h2>
-        <div id="progress-review-status"></div>
-      </div>
-      <div class="card parent">
-        <h2>👹 ボス戦（テスト）の結果</h2>
-        <div id="progress-boss-results"></div>
-      </div>
-      <div class="card parent">
-        <h2>📝 最近の記録</h2>
-        <div id="progress-recent"></div>
-      </div>
-      <div class="card parent">
-        <h2>🗄️ データの状態</h2>
-        <div id="progress-data-state"></div>
-      </div>
-      <div class="card parent">
-        <h2>📷 写真の確認状況</h2>
-        <div id="result-panel-parent"></div>
-      </div>
-      <div class="card parent">
-        <h2>🎯 苦手な問題トップ10</h2>
-        <div id="progress-weak-top10"></div>
-      </div>
-      <div class="card parent">
-        <h2>🧩 間違いの型</h2>
-        <div id="progress-mistake-types"></div>
       </div>
     </div>
 
@@ -3978,6 +3975,7 @@ function renderApp() {
   renderQuestHomework();
   renderDsPace();
   renderTestPrep(state);
+  renderProgress(state);
   renderConquestMap();
   renderReview(state);
   renderPracticeRanges();
@@ -10093,6 +10091,359 @@ function recTapMaterial(mid, no) {
     (r ? "<div style='margin-top:4px;'>" + (r.status === "correct" ? "○ 解けた" : "× 解けなかった") + (r.critical ? "（★クリティカル）" : "") + "（" + fmtDateJP(r.date) + "）</div>" : "") +
     "<div style='margin-top:6px;'>この問題の問題文は、テキストで確認してください。</div>");
 }
+
+/* ===== バッチE: 進捗タブの旧形化（ProgressView の構成） ===== */
+var pvSupportMsg = "";
+var pvKisoExample = null; /* { periodStart, no } */
+var pvKisoLabelMsg = "";
+
+function pvItemStats() {
+  var stats = {};
+  DB.attempts.forEach(function (a) {
+    if (a.k.indexOf("item:") !== 0) return;
+    var id = +a.k.slice(5);
+    if (!stats[id]) stats[id] = { attempts: 0, corrects: 0, wrongs: 0, criticals: 0, lastStatus: null, lastSeq: -1, firstCorrectDate: null };
+    var s = stats[id];
+    s.attempts++;
+    if (a.status === "correct") { s.corrects++; if (!s.firstCorrectDate || a.date < s.firstCorrectDate) s.firstCorrectDate = a.date; }
+    else s.wrongs++;
+    if (a.seq > s.lastSeq) { s.lastSeq = a.seq; s.lastStatus = a.status; }
+  });
+  Object.keys(stats).forEach(function (id) {
+    var st = (typeof sbReviewStateOf === "function") ? sbReviewStateOf(+id) : null;
+    if (st && st.critical) stats[id].criticals = 1;
+    if (st && st.lastMistakeType) stats[id].lastMistakeType = st.lastMistakeType;
+  });
+  return stats;
+}
+function pvRangeWeeks(rangeText) {
+  var weeks = [];
+  var text = String(rangeText || "");
+  var re = /(?:No\.?|デイリーサピックス)\s*(\d{1,2})\s*[〜~～]\s*(\d{1,2})/g, m;
+  while ((m = re.exec(text))) { for (var n = +m[1]; n <= +m[2]; n++) if (weeks.indexOf(n) < 0) weeks.push(n); }
+  var re2 = /(?:No\.?|デイリーサピックス)\s*(\d{1,2})(?!\s*[〜~～]\s*\d)/g;
+  while ((m = re2.exec(text))) { if (weeks.indexOf(+m[1]) < 0) weeks.push(+m[1]); }
+  return weeks;
+}
+function pvTeachComment(p) {
+  var placeText = p.place ? "テキストのこの場面（" + p.place + "）の問題です。" : "テキストのこの場面の問題です。";
+  var byType = p.mistakeType === "計算ミス"
+    ? "計算の途中で落としています。途中式を一緒に声に出して確認してあげると進みます。"
+    : p.mistakeType === "式が立てられない"
+      ? "式を立てる段で止まっています。答えまで行かず、式を一緒に立てるところまで手伝ってあげると進みます。"
+      : p.mistakeType === "知識不足"
+        ? "必要な知識がまだ入っていません。テキストのこの場面を一緒に読み直してから解き直すと進みます。"
+        : p.mistakeType === "読み違い"
+          ? "問題文の読み取りで落としています。文に線を引きながら一緒に読んであげると進みます。"
+          : "ここを一緒に解いてあげると進みます。";
+  var repeat = p.count >= 3 ? "繰り返しつまずいているので、短時間でよいので優先して見てあげてください。" : "";
+  return placeText + byType + repeat;
+}
+function pvBarRow(labelHtml, rightText, pct, color) {
+  return "<div class='pv-bar-row'><div class='pv-bar-head'>" + labelHtml + "<span>" + rightText + "</span></div>" +
+    "<div class='pv-bar'><div class='pv-bar-fill' style='width:" + Math.max(0, Math.min(100, pct)) + "%;background:" + color + ";'></div></div></div>";
+}
+function pvSubjectChip(s) { return "<span class='hw-subject' style='background:" + SUBJECT_COLORS[s] + ";'>" + s + "</span>"; }
+
+function renderProgress(state) {
+  var box = document.getElementById("progress-main");
+  if (!box) return;
+  var stats = pvItemStats();
+  var questions = (typeof prQuestionsAll === "function") ? prQuestionsAll() : [];
+  var qById = {};
+  questions.forEach(function (q) { qById[q.id] = q; });
+  var nt = (typeof sbNextTestInfo === "function") ? sbNextTestInfo() : null;
+  var h = "";
+  /* --- 攻略率 --- */
+  if (nt && nt.id != null) {
+    var scope = questions.filter(function (q) { return q.test_id === nt.id && q.difficulty !== "★★★"; });
+    var mastered = scope.filter(function (q) { return stats[q.id] && stats[q.id].lastStatus === "correct"; }).length;
+    var rate = scope.length ? Math.round(mastered / scope.length * 100) : 0;
+    var weekAgo = addDaysStr(todayStr(), -6);
+    var masteredWeek = scope.filter(function (q) {
+      var s = stats[q.id];
+      return s && s.lastStatus === "correct" && s.firstCorrectDate && s.firstCorrectDate >= weekAgo;
+    }).length;
+    h += "<div class='card parent'><h3 class='tp-sec-title'>攻略率（" + escHtml(nt.name) + "・あと" + nt.days + "日）</h3>" +
+      "<div class='pv-rate-flex'><p class='pv-big-rate'>" + rate + "<span>%</span></p>" +
+      "<div class='pv-rate-side'><p>範囲の基礎・標準 " + mastered + "／" + scope.length + " 問が「できる状態」</p>" +
+      "<p class='pv-dim'>直近7日で新しくできるようになった問題：" + masteredWeek + "件（攻略率の伸び）／ Lv." + state.baseStage + "（" + state.points + " XP）</p></div></div>";
+    ["算数", "国語", "理科", "社会"].forEach(function (subj) {
+      var list = scope.filter(function (q) { return q.subject === subj; });
+      if (!list.length) return;
+      var m = list.filter(function (q) { return stats[q.id] && stats[q.id].lastStatus === "correct"; }).length;
+      h += pvBarRow(pvSubjectChip(subj), m + "／" + list.length + "問", list.length ? Math.round(m / list.length * 100) : 0, SUBJECT_COLORS[subj]);
+    });
+    h += "<div id='conquest-map-progress'></div></div>";
+  }
+  /* --- 間違いの型 --- */
+  var typeCounts = {};
+  RV_MISTAKE_TYPES.forEach(function (t) { typeCounts[t] = 0; });
+  var matLatest = {};
+  (typeof SB_MATERIAL_RECORDS !== "undefined" && SB_MATERIAL_RECORDS ? SB_MATERIAL_RECORDS : []).forEach(function (r) {
+    var key = r.material_id + "|" + r.problem_no;
+    if (!matLatest[key] || String(r.recorded_on) >= String(matLatest[key].recorded_on)) matLatest[key] = r;
+  });
+  Object.keys(matLatest).forEach(function (k) { var r = matLatest[k]; if (r.mistake_type && typeCounts[r.mistake_type] != null) typeCounts[r.mistake_type]++; });
+  Object.keys(stats).forEach(function (id) { var t = stats[id].lastMistakeType; if (t && typeCounts[t] != null) typeCounts[t]++; });
+  var maxType = Math.max.apply(null, RV_MISTAKE_TYPES.map(function (t) { return typeCounts[t]; }).concat([1]));
+  var allZero = RV_MISTAKE_TYPES.every(function (t) { return typeCounts[t] === 0; });
+  h += "<div class='card parent'><h3 class='tp-sec-title'>間違いの型（型別の件数）</h3>";
+  RV_MISTAKE_TYPES.forEach(function (t) {
+    h += pvBarRow("<span>" + escHtml(t) + "</span>", typeCounts[t] + "件", Math.round(typeCounts[t] / maxType * 100), "#f59e0b");
+  });
+  h += "<p class='pv-note'>" + (allZero
+    ? "まだ型の記録はありません。算数の問題・教材問題で「できなかった」を記録するときに型を選ぶと、ここに集計されます。"
+    : "型が多いところが、いまの教えどきです。下の「つまずきポイント」で具体的な問題が見られます。") + "</p></div>";
+  /* --- ふくしゅうの状況 --- */
+  var due = reviewDueList(DB);
+  var dueItems = due.filter(function (e) { return e.key.indexOf("item:") === 0; }).length;
+  var dueMats = due.length - dueItems;
+  var queue = Object.keys(DB.review).map(function (k) { return DB.review[k]; }).filter(function (st) { return !st.graduated; });
+  var byStage = [0, 0, 0, 0, 0];
+  queue.forEach(function (st) { byStage[Math.min(4, Math.max(0, st.stage || 0))]++; });
+  var waiting = queue.filter(function (st) { return st.lastStatus === "wrong"; }).length;
+  var gradTotal = (typeof rvSummary === "function") ? rvSummary().graduatedTotal : 0;
+  var recovered = (typeof sbRecoveredItems === "function") ? sbRecoveredItems().length : 0;
+  var stageLabels = ["翌日", "3日後", "7日後", "14日後", "30日後"];
+  h += "<div class='card parent'><h3 class='tp-sec-title'>ふくしゅうの状況</h3><div class='pv-lines'>" +
+    "<p>今日が期限のふくしゅう " + due.length + "問（問題 " + dueItems + "問・教材 " + dueMats + "問）</p>" +
+    "<p>復習キュー " + queue.length + "問<span class='pv-dim'>（" + stageLabels.map(function (l, i) { return "階段" + (i + 1) + "（" + l + "）" + byStage[i] + "問"; }).join("・") + "）</span></p>" +
+    "<p>🎓 卒業した問題 " + gradTotal + "問<span class='pv-dim'>（今のテストのサイクルで卒業した分だけ。テストごとに0から数え直します）</span></p>" +
+    "<p class='pv-dim'>間違えた問題は、翌日→3日後→7日後→14日後→30日後の間隔で再出題され、間隔を空けて2回連続で正解すると卒業します。不正解では階段が1つ戻ります。卒業した問題そのものは次のサイクルでも復習キューには戻りません（数だけがリセットされます）。直近の結果が×のままの問題は " + waiting + "問、取り戻した問題は " + recovered + "件です。</p>" +
+    "</div></div>";
+  /* --- ボス戦（テスト）の結果 --- */
+  var today = todayStr();
+  var pastTests = (typeof SCORES_DATA !== "undefined" ? SCORES_DATA : []).filter(function (t) { return t.date < today; })
+    .slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+  h += "<div class='card parent'><h3 class='tp-sec-title'>ボス戦（テスト）の結果</h3>";
+  if (!pastTests.length) {
+    h += "<p class='small-note' style='text-align:left;'>終わったテストがまだありません。</p>";
+  } else {
+    pastTests.forEach(function (t) {
+      var total = 0, totalMax = 0;
+      t.scores.forEach(function (s) { total += s.score; if (s.max) totalMax += s.max; });
+      h += "<div class='pv-boss-test'><p class='pv-boss-head'>" + escHtml(t.name) + "<span class='pv-boss-date'>" + fmtDateJP(t.date) + "</span>" +
+        (t.scores.length && totalMax ? "<span class='pv-boss-total'>合計 " + total + "／" + totalMax + "</span>" : "") + "</p>";
+      if (!t.scores.length) h += "<p class='pv-dim'>成績はまだ登録されていません。</p>";
+      else {
+        h += "<div class='pv-chips'>" + t.scores.map(function (s) {
+          return "<span class='pv-chip'>" + s.subject + " " + s.score + (s.max ? "／" + s.max : "") + (s.dev != null ? "（偏差値" + s.dev + "）" : "") + "</span>";
+        }).join("") + "</div>";
+      }
+      h += "</div>";
+    });
+  }
+  h += "</div>";
+  /* --- つまずきポイント --- */
+  var weeks = nt ? pvRangeWeeks(nt.rangeText || nt.range || "") : [];
+  var points = [];
+  Object.keys(stats).forEach(function (idStr) {
+    var s = stats[idStr], q = qById[+idStr];
+    if (!q) return;
+    if (!(s.wrongs >= 2 || s.criticals >= 1)) return;
+    var wk = null;
+    var wm = String(q.week_label || "").match(/(\d{1,2})/);
+    if (wm) wk = +wm[1];
+    points.push({
+      key: "item:" + q.id, subject: q.subject, place: q.week_label || "", title: q.title || "",
+      typeLabel: (q.category || "") + "・" + (q.difficulty || ""), count: s.wrongs, criticals: s.criticals,
+      mistakeType: s.lastMistakeType || null,
+      inScope: (nt && q.test_id === nt.id) || (wk != null && weeks.indexOf(wk) >= 0), itemId: q.id
+    });
+  });
+  var matById = {};
+  (typeof SB_MATERIALS !== "undefined" && SB_MATERIALS ? SB_MATERIALS : []).forEach(function (m) { matById[m.id] = m; });
+  Object.keys(matLatest).forEach(function (k) {
+    var r = matLatest[k];
+    if (r.status !== "wrong") return;
+    var m = matById[r.material_id];
+    if (!m) return;
+    var wk = null;
+    var wm = String(m.title || "").match(/(\d{1,2})/);
+    if (wm) wk = +wm[1];
+    points.push({
+      key: "material:" + r.material_id + ":" + r.problem_no, subject: m.subject, place: m.title || "",
+      title: (m.title || "") + " " + r.problem_no + "番",
+      typeLabel: (m.material_type || "") + "・" + (prMatDiff(m, r.problem_no) || ""),
+      count: 1, criticals: r.critical ? 1 : 0, mistakeType: r.mistake_type || null,
+      inScope: wk != null && weeks.indexOf(wk) >= 0, itemId: null
+    });
+  });
+  points.sort(function (a, b) {
+    return Number(b.inScope) - Number(a.inScope) || (b.count + b.criticals * 2) - (a.count + a.criticals * 2) || b.count - a.count;
+  });
+  h += "<div class='card parent'><h3 class='tp-sec-title'>虎太郎のつまずきポイント（教えどき）</h3>" +
+    "<p class='pv-note'>複数回つまずいている問題と、重要なミスのある問題を集めました。短い時間で教えるときの優先順位に使えます（テスト範囲のものを上に表示）。</p>";
+  if (!points.length) {
+    h += "<p class='small-note' style='text-align:left;'>まだ記録がありません。記録がたまると、ここに教えどきの問題が出ます</p>";
+  } else {
+    points.forEach(function (p) {
+      h += "<div class='pv-stumble'><div class='pv-stumble-head'>" + pvSubjectChip(p.subject) +
+        "<span class='pv-stumble-place'>" + escHtml(p.place || "場所の指定なし") + "</span>" +
+        (p.inScope ? "<span class='pv-scope-badge'>次のテスト範囲</span>" : "") + "</div>" +
+        "<p class='pv-stumble-title'>" + escHtml(p.title) + "<span class='pv-stumble-type'>" + escHtml(p.typeLabel) + "</span></p>" +
+        "<p class='pv-stumble-count'>つまずき " + p.count + "回" + (p.criticals > 0 ? " ・ ★クリティカル" + p.criticals + "件" : "") + (p.mistakeType ? " ・ 型：" + escHtml(p.mistakeType) : " ・ 型：未記録") + "</p>" +
+        "<p class='pv-teach'><b>教えどきメモ（記録から）：</b>" + escHtml(pvTeachComment(p)) + "</p>" +
+        (p.itemId != null ? "<button type='button' class='tm-mini-btn' onclick='goPracticeItem(" + p.itemId + ")'>練習で開く</button>" : "") +
+        "</div>";
+    });
+  }
+  h += "</div>";
+  /* --- 援軍メッセージ --- */
+  h += "<div class='card parent'><h3 class='tp-sec-title'>援軍メッセージを送る</h3>" +
+    "<p class='pv-note'>短い応援メッセージが、虎太郎のホーム画面に表示されます。問題に答えるのではなく、応援で支える形です。</p>" +
+    "<label class='tm-label' for='pv-support-input'>メッセージ（100文字まで）</label>" +
+    "<input id='pv-support-input' class='tm-input' maxlength='100' placeholder='例：理科のクエスト、あと少しだね。応援してるよ！'>" +
+    "<button type='button' class='pv-support-btn' onclick='pvSendSupport()'>💌 援軍メッセージを送る</button>" +
+    (pvSupportMsg ? "<p class='tm-msg'>" + escHtml(pvSupportMsg) + "</p>" : "") +
+    "<div class='pv-support-list'>" + (typeof SUPPORT_MESSAGES !== "undefined" ? SUPPORT_MESSAGES : []).slice(0, 5).map(function (m) {
+      return "<div class='pv-support-row'><span class='pv-support-text'>" + escHtml(typeof m === "string" ? m : (m.message || "")) + "</span></div>";
+    }).join("") + "</div></div>";
+  /* --- データの状態 --- */
+  h += "<div class='card parent'><h3 class='tp-sec-title'>データの状態</h3><div id='progress-data-state'></div></div>";
+  /* --- 集計タイル --- */
+  var itemAttempts = DB.attempts.filter(function (a) { return a.k.indexOf("item:") === 0; });
+  var itemCorrects = itemAttempts.filter(function (a) { return a.status === "correct"; }).length;
+  var kisoAttempts = DB.attempts.filter(function (a) { return a.kind === "kiso"; });
+  var kisoDays = {};
+  kisoAttempts.forEach(function (a) { kisoDays[a.date] = true; });
+  var kisoCorrects = kisoAttempts.filter(function (a) { return a.status === "correct"; }).length;
+  function tile(value, label, color) {
+    return "<div class='pv-tile'><p class='pv-tile-value' style='color:" + color + ";'>" + value + "</p><p class='pv-tile-label'>" + label + "</p></div>";
+  }
+  h += "<div class='pv-tiles'>" +
+    tile(itemAttempts.length, "問題の記録（回）", "var(--text)") +
+    tile(itemAttempts.length ? Math.round(itemCorrects / itemAttempts.length * 100) + "%" : "—", "問題の「できた」率", "#059669") +
+    tile(Object.keys(kisoDays).length + "<span class='pv-tile-unit'>日</span>", "基礎トレをやった日", "var(--text)") +
+    tile(kisoAttempts.length ? Math.round(kisoCorrects / kisoAttempts.length * 100) + "%" : "—", "基礎トレの「できた」率", "#2563eb") +
+    "</div>";
+  /* --- 教科ごとの進み具合 --- */
+  h += "<div class='card parent'><h3 class='tp-sec-title'>教科ごとの進み具合</h3>";
+  ["算数", "国語", "理科", "社会"].forEach(function (subj) {
+    var list = questions.filter(function (q) { return q.subject === subj; });
+    var mastered2 = list.filter(function (q) { return stats[q.id] && stats[q.id].lastStatus === "correct"; }).length;
+    var wrongTotal = list.reduce(function (a, q) { return a + (stats[q.id] ? stats[q.id].wrongs : 0); }, 0);
+    h += pvBarRow(pvSubjectChip(subj),
+      list.length === 0 ? "問題なし" : mastered2 + "／" + list.length + " できた ・ ×記録" + wrongTotal + "件",
+      list.length ? Math.round(mastered2 / list.length * 100) : 0, SUBJECT_COLORS[subj]);
+  });
+  var wrongMats = Object.keys(matLatest).filter(function (k) { return matLatest[k].status === "wrong"; }).length;
+  h += "<p class='pv-note'>教材（A教材・B教材）で解けなかった問題：" + wrongMats + "件</p></div>";
+  /* --- 基礎トレのパターン別 --- */
+  h += "<div class='card parent'><h3 class='tp-sec-title'>基礎トレのパターン別（間違いの多い順に注意）</h3>" +
+    "<p class='pv-note'>番号をタップすると、その期間のその番号がどんな問題か、例がポップアップで見られます。</p>";
+  var kisoByDate = {};
+  DB.attempts.forEach(function (a) {
+    if (a.kind !== "kiso") return;
+    var no = +a.k.split(":")[1];
+    if (!kisoByDate[a.date]) kisoByDate[a.date] = {};
+    var cur = kisoByDate[a.date][no];
+    if (!cur || a.seq > cur.seq) kisoByDate[a.date][no] = a;
+  });
+  var kisoPeriods = {};
+  Object.keys(kisoByDate).forEach(function (d) {
+    var p = kisoPeriodStartOf(d);
+    if (!kisoPeriods[p]) kisoPeriods[p] = {};
+    for (var no = 1; no <= 10; no++) {
+      var a = kisoByDate[d][no];
+      if (!a) continue;
+      if (!kisoPeriods[p][no]) kisoPeriods[p][no] = { attempts: 0, wrongs: 0, criticals: 0 };
+      kisoPeriods[p][no].attempts++;
+      if (a.status === "wrong") kisoPeriods[p][no].wrongs++;
+      if (a.critical) kisoPeriods[p][no].criticals++;
+    }
+  });
+  var periodStarts = Object.keys(kisoPeriods).sort().reverse();
+  if (!periodStarts.length) {
+    h += "<p class='small-note' style='text-align:left;'>基礎トレの記録がまだありません。</p>";
+  } else {
+    periodStarts.forEach(function (p) {
+      var label = (typeof SB_KISO_PERIOD_LABELS !== "undefined" && SB_KISO_PERIOD_LABELS && SB_KISO_PERIOD_LABELS[p]) || "";
+      h += "<div class='pv-kiso-period'><div class='pv-kiso-head'><span class='pv-kiso-label'>" + sbPeriodLabel(p) + "</span>" +
+        "<input class='tm-input pv-kiso-input' id='pv-kiso-label-" + p + "' value='" + escHtml(label) + "' placeholder='パターン名（例：分数のたし算）' aria-label='" + sbPeriodLabel(p) + "のパターン名'>" +
+        "<button type='button' class='tm-mini-btn' onclick='pvSaveKisoLabel(\"" + p + "\")'>保存</button></div><div class='rec-grid kiso'>";
+      for (var no = 1; no <= 10; no++) {
+        var n = kisoPeriods[p][no] || { attempts: 0, wrongs: 0, criticals: 0 };
+        var cls = n.attempts === 0 ? " none" : n.wrongs === 0 ? " ok" : " ng";
+        h += "<button type='button' class='rec-cell" + cls + "' onclick='pvKisoExampleOpen(\"" + p + "\", " + no + ")'><span class='rec-cell-label'>" + no + "番</span>" +
+          "<span class='rec-cell-sub'>" + (n.attempts > 0 ? "×" + n.wrongs + "/" + n.attempts : "—") + (n.criticals > 0 ? " ★" : "") + "</span></button>";
+      }
+      h += "</div></div>";
+    });
+    if (pvKisoLabelMsg) h += "<p class='tm-msg'>" + escHtml(pvKisoLabelMsg) + "</p>";
+    if (pvKisoExample) {
+      var ep = pvKisoExample.periodStart, eno = pvKisoExample.no;
+      var en = (kisoPeriods[ep] && kisoPeriods[ep][eno]) || { attempts: 0, wrongs: 0, criticals: 0 };
+      var elabel = (typeof SB_KISO_PERIOD_LABELS !== "undefined" && SB_KISO_PERIOD_LABELS && SB_KISO_PERIOD_LABELS[ep]) || "";
+      h += "<div class='result-todo'><div class='todo-title'>" + sbPeriodLabel(ep) + " の" + eno + "番</div>" +
+        "<div>" + (elabel ? "パターン：" + escHtml(elabel) : "パターン名は未登録") +
+        (en.attempts > 0 ? " ／ この期間の記録：" + en.attempts + "回中 ×" + en.wrongs + "回" + (en.criticals > 0 ? "（★" + en.criticals + "）" : "") : " ／ この期間の記録はまだありません") + "</div>" +
+        "<div style='margin-top:6px;'>この番号の問題文は、テキストで確認してください。</div>" +
+        "<div style='margin-top:8px;'><button type='button' class='tm-cancel-btn' onclick='pvKisoExampleClose()'>閉じる</button></div></div>";
+    }
+  }
+  h += "</div>";
+  /* --- 苦手な問題トップ10 --- */
+  var weak = Object.keys(stats).map(function (id) { return { q: qById[+id], s: stats[id] }; })
+    .filter(function (e) { return e.q && e.s.wrongs > 0; })
+    .sort(function (a, b) { return b.s.criticals - a.s.criticals || b.s.wrongs - a.s.wrongs; }).slice(0, 10);
+  h += "<div class='card parent'><h3 class='tp-sec-title'>苦手な問題トップ10</h3>";
+  if (!weak.length) {
+    h += "<p class='small-note' style='text-align:left;'>間違いの記録はまだありません。練習を始めると、ここに苦手な問題が集まります。</p>";
+  } else {
+    weak.forEach(function (e) {
+      h += "<button type='button' class='pv-weak-row' onclick='goPracticeItem(" + e.q.id + ")'>" + pvSubjectChip(e.q.subject) +
+        "<span class='pv-weak-main'><span class='pv-weak-title'>" + escHtml(e.q.title || "") + "</span>" +
+        "<span class='pv-weak-sub'>" + escHtml(e.q.category || "") + (e.q.week_label ? " ・ " + escHtml(e.q.week_label) : "") + "</span></span>" +
+        "<span class='pv-weak-count'>×" + e.s.wrongs + "回" + (e.s.criticals > 0 ? " ★" + e.s.criticals : "") + "</span></button>";
+    });
+  }
+  h += "</div>";
+  /* --- 最近の記録 --- */
+  var recent = DB.attempts.slice().sort(function (a, b) { return b.seq - a.seq; }).slice(0, 30);
+  h += "<div class='card parent'><h3 class='tp-sec-title'>最近の記録</h3>";
+  if (!recent.length) {
+    h += "<p class='small-note' style='text-align:left;'>まだ記録がありません。</p>";
+  } else {
+    recent.forEach(function (a) {
+      h += "<div class='pv-recent-row'><span class='pv-recent-date'>" + fmtDateJP(a.date) + "</span>" +
+        "<span class='pv-recent-label'>" + escHtml(sbAttemptLabel(a.k)) + "</span>" +
+        "<span class='pv-recent-mark' style='color:" + (a.status === "correct" ? "#059669" : "#dc2626") + ";'>" + (a.status === "correct" ? "○" : "×") + "</span></div>";
+    });
+  }
+  h += "</div>";
+  box.innerHTML = h;
+  if (typeof renderExtras === "function") renderExtras(state);
+}
+function pvSendSupport() {
+  var input = document.getElementById("pv-support-input");
+  var msg = input ? input.value.trim() : "";
+  if (!msg) { pvSupportMsg = "メッセージを入力してください"; renderProgress(computeGameState(DB)); return; }
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { pvSupportMsg = "ログインすると送れます。"; renderProgress(computeGameState(DB)); return; }
+  client.from("support_messages").insert({ message: msg }).then(function (res) {
+    if (res.error) { pvSupportMsg = "送れませんでした：" + res.error.message; renderProgress(computeGameState(DB)); return; }
+    if (typeof SUPPORT_MESSAGES !== "undefined") SUPPORT_MESSAGES.unshift(msg);
+    pvSupportMsg = "送りました。虎太郎のホームに表示されます。";
+    renderProgress(computeGameState(DB));
+    renderApp();
+  }, function () { pvSupportMsg = "送れませんでした。"; renderProgress(computeGameState(DB)); });
+}
+function pvSaveKisoLabel(periodStart) {
+  var input = document.getElementById("pv-kiso-label-" + periodStart);
+  var label = input ? input.value.trim() : "";
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { pvKisoLabelMsg = "ログインすると保存できます。"; renderProgress(computeGameState(DB)); return; }
+  client.from("kiso_patterns").upsert({ period_start: periodStart, label: label }, { onConflict: "period_start" }).then(function (res) {
+    if (res.error) { pvKisoLabelMsg = "保存できませんでした：" + res.error.message; renderProgress(computeGameState(DB)); return; }
+    if (typeof SB_KISO_PERIOD_LABELS !== "undefined" && SB_KISO_PERIOD_LABELS) SB_KISO_PERIOD_LABELS[periodStart] = label;
+    pvKisoLabelMsg = "保存しました ✓";
+    renderProgress(computeGameState(DB));
+  }, function () { pvKisoLabelMsg = "保存できませんでした。"; renderProgress(computeGameState(DB)); });
+}
+function pvKisoExampleOpen(periodStart, no) { pvKisoExample = { periodStart: periodStart, no: no }; renderProgress(computeGameState(DB)); }
+function pvKisoExampleClose() { pvKisoExample = null; renderProgress(computeGameState(DB)); }
 
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
