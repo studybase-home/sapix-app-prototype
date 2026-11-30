@@ -1180,6 +1180,63 @@
 .pr-subj-chip.on { color: #fff; border-color: transparent; }
 .pr-cat-chip { min-height: 32px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--dim); cursor: pointer; }
 .pr-cat-chip.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+
+/* ===== バッチD: スケジュール・記録 ===== */
+.sch-rows { display: flex; flex-direction: column; }
+.sch-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; flex-wrap: wrap; }
+.sch-row.today { background: #eaf1ff; }
+.sch-day { font-weight: 800; font-size: 13px; min-width: 74px; }
+.sch-today-label { background: #2563eb; color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 10px; margin-left: 6px; }
+.sch-subjects { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.sch-rest { color: var(--dim); font-size: 12px; font-weight: 700; }
+.sch-toggle { border: 2px solid var(--border); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 32px; }
+.sch-note-view { white-space: pre-wrap; font-size: 12px; font-weight: 700; background: var(--bg); border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+.tm-label { display: block; font-size: 12px; font-weight: 800; margin: 10px 0 4px; }
+.tm-input { display: block; width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 8px 10px; font-size: 13px; color: var(--text); }
+.tm-btn-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.tm-save-btn { background: #1f2a44; color: #fff; border: none; border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 800; cursor: pointer; min-height: 38px; }
+.tm-cancel-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 34px; }
+.tm-mini-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 32px; }
+.tm-mini-btn.danger { color: #b91c1c; border-color: #f3c1c1; }
+.tm-del-confirm { background: #dc2626; color: #fff; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 32px; }
+.tm-msg { font-size: 12px; font-weight: 700; color: #166534; margin-top: 8px; }
+.tm-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; background: var(--bg); border-radius: 12px; margin-top: 6px; flex-wrap: wrap; }
+.tm-row-main { flex: 1; font-weight: 800; font-size: 13px; min-width: 140px; }
+.tm-row-date { color: var(--dim); font-size: 11px; font-weight: 700; margin-left: 8px; }
+.hwset-subject { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.hwset-count { font-size: 12px; font-weight: 700; color: var(--dim); }
+.sch-test-row { padding: 8px 4px; border-bottom: 1px dashed var(--border); }
+.sch-test-row:last-child { border-bottom: none; }
+.sch-test-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sch-test-name { font-weight: 800; font-size: 13px; }
+.sch-test-date { color: var(--dim); font-size: 12px; font-weight: 700; }
+.sch-badge { color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
+.sch-test-sub { font-size: 12px; color: var(--dim); margin-top: 3px; white-space: pre-wrap; }
+.rec-intro { font-size: 12px; line-height: 1.7; color: var(--dim); margin: 2px 0 10px; }
+.rec-period { font-size: 13px; font-weight: 800; margin: 12px 0 0; }
+.rec-period-label { color: var(--dim); font-size: 11px; font-weight: 700; margin-left: 8px; }
+.rec-day { font-size: 11px; font-weight: 700; color: var(--dim); margin: 10px 0 0; }
+.rec-day-wrong { color: #dc2626; margin-left: 8px; }
+.rec-day-ok { color: #059669; margin-left: 8px; }
+.rec-grid { display: grid; gap: 6px; margin-top: 6px; }
+.rec-grid.kiso { grid-template-columns: repeat(5, 1fr); }
+.rec-grid.items { grid-template-columns: repeat(3, 1fr); }
+.rec-grid.mats { grid-template-columns: repeat(5, 1fr); }
+.rec-cell { border-radius: 12px; padding: 7px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid var(--border); background: var(--surface); font-family: inherit; }
+button.rec-cell { cursor: pointer; }
+.rec-cell.ok { background: #e7f8ee; border-color: #a7e8c0; }
+.rec-cell.ng { background: #fdecec; border-color: #f5b8b8; }
+.rec-cell.none { opacity: 0.55; }
+.rec-cell-label { font-size: 11px; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-cell-star { color: #d97706; margin-left: 2px; }
+.rec-cell-mark { font-size: 14px; font-weight: 900; }
+.rec-cell.ok .rec-cell-mark { color: #059669; }
+.rec-cell.ng .rec-cell-mark { color: #dc2626; }
+.rec-cell-sub { font-size: 10px; color: var(--dim); font-weight: 700; }
+.rec-scope-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
+.rec-scope-name { font-size: 13px; font-weight: 800; }
+.rec-scope-count { font-size: 11px; font-weight: 700; color: var(--dim); }
+
 .pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
 .pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -1602,35 +1659,8 @@
     </div>
 
     <div class="tab-panel" id="tab-schedule">
-      <div class="card">
-        <h2>毎週の授業</h2>
-        <table class="data-table">
-          <tr><th>曜日</th><th>教科</th></tr>
-          <tr><td>火曜日</td><td>国語・社会</td></tr>
-          <tr><td>木曜日</td><td>算数・理科</td></tr>
-        </table>
-        <p class="snapshot-note">テスト後のクラス替えで変わることがあります。</p>
-      </div>
-      <div class="card">
-        <h2>テストの予定</h2>
-        <div id="schedule-tests"></div>
-        <button class="ack-btn" id="btn-toggle-past-tests" style="background:#a08b6d; box-shadow:0 3px 0 #7a6a55; display:none;">終了したものも表示</button>
-      </div>
-      <div class="card">
-        <h2>🔢 D番号カレンダー</h2>
-        <table class="data-table">
-          <tr><th>No.</th><th>火曜（国語・社会）</th><th>木曜（算数・理科）</th></tr>
-          <tr><td>D28</td><td>11/10</td><td>11/5</td></tr>
-          <tr><td>D29</td><td>11/17</td><td>11/19</td></tr>
-          <tr><td>D30</td><td>11/24</td><td>11/26</td></tr>
-          <tr><td>D31</td><td>12/1</td><td>12/3</td></tr>
-          <tr><td>D32</td><td>12/8</td><td>12/10</td></tr>
-          <tr><td>D33</td><td>12/17</td><td>12/22</td></tr>
-          <tr><td>D34</td><td>1/7</td><td>1/12</td></tr>
-          <tr><td>D35</td><td>1/14</td><td>1/19</td></tr>
-          <tr><td>D36</td><td>1/21</td><td>1/26</td></tr>
-        </table>
-      </div>
+      <h2 class="tp-heading">スケジュール</h2>
+      <div id="schedule-main"></div>
     </div>
 
     <!-- ===== 成績 ===== -->
@@ -1668,28 +1698,8 @@
 
     <!-- ===== 記録 ===== -->
     <div class="tab-panel" id="tab-records">
-      <div class="card">
-        <h2>📊 直近7日間のがんばりポイント</h2>
-        <div id="records-chart"></div>
-        <div id="records-week"></div>
-      </div>
-      <div class="card">
-        <h2>🧮 ポイントの内訳（直近7日間）</h2>
-        <div id="records-breakdown"></div>
-      </div>
-      <div class="card">
-        <h2>🏃 基礎トレの記録</h2>
-        <div id="records-kiso"></div>
-      </div>
-      <div class="card">
-        <h2>✏️ 今日の記録</h2>
-        <div id="records-today"></div>
-      </div>
-      <div class="card">
-        <h2>📚 記録の一覧（タップで問題文）</h2>
-        <div id="records-all"></div>
-        <div id="record-sheet" style="margin-top:10px;"></div>
-      </div>
+      <div id="records-main"></div>
+      <div id="record-sheet" style="margin-top:10px;"></div>
     </div>
 
     <!-- ===== 教材（おうちの人専用） ===== -->
@@ -3878,7 +3888,7 @@ function renderApp() {
   var state = computeGameState(DB);
   sbMoveCommonPanels();
   buildTabbar(state);
-  renderScheduleTests();
+  renderSchedule();
 
   /* 勇者カード */
   var def = HERO_STAGES[state.stage - 1];
@@ -5613,7 +5623,7 @@ function renderScores() {
   var withScores = SCORES_DATA.filter(function (t) { return t.scores.length > 0; })
     .slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   /* --- グラフ --- */
-  var series = [{ name: "合計偏差値", color: "#d946ef", width: 3.5, vals: withScores.map(totalDevOf) }];
+  var series = [{ name: "合計偏差値（4科・2科）", color: "#d946ef", width: 3.5, vals: withScores.map(totalDevOf) }];
   ["算数", "国語", "理科", "社会"].forEach(function (sub) {
     series.push({
       name: sub, color: SUBJECT_COLORS[sub], width: 2,
@@ -5627,7 +5637,7 @@ function renderScores() {
   var allVals = [];
   series.forEach(function (s) { s.vals.forEach(function (v) { if (v != null) allVals.push(v); }); });
   if (allVals.length) {
-    var W = 660, H = 300, pL = 38, pR = 14, pT = 14, pB = 46;
+    var W = 660, H = 300, pL = 54, pR = 14, pT = 14, pB = 46;
     var yMin = Math.floor((Math.min.apply(null, allVals) - 5) / 5) * 5;
     var yMax = Math.ceil((Math.max.apply(null, allVals) + 5) / 5) * 5;
     function X(i) { return pL + (W - pL - pR) * (withScores.length === 1 ? 0.5 : i / (withScores.length - 1)); }
@@ -5651,6 +5661,7 @@ function renderScores() {
         if (v != null) svg += "<circle cx='" + X(i) + "' cy='" + Y(v) + "' r='" + (s.width > 3 ? 5 : 3.5) + "' fill='" + s.color + "'><title>" + s.name + " " + v + "</title></circle>";
       });
     });
+    svg += "<text x='16' y='" + (H / 2) + "' font-size='12' text-anchor='middle' fill='#7a6a55' transform='rotate(-90 16 " + (H / 2) + ")'>偏差値</text>";
     svg += "</svg>";
     var legend = "<div class='legend-row'>" + series.map(function (s) {
       return "<span><span class='legend-dot' style='background:" + s.color + "'></span>" + s.name + "</span>";
@@ -5661,6 +5672,7 @@ function renderScores() {
   }
   /* --- テストごとのカード（新しい順） --- */
   var desc = withScores.slice().reverse();
+  if (!desc.length) { listBox.innerHTML = "<div class='card'><p class='small-note' style='text-align:left;'>まだ成績が登録されていません。テストが返ってきたら、" + (MODE === "parent" ? "下のフォームから教科ごとに点数を登録してください。" : "おうちの人に登録してもらおう。") + "</p></div>"; return; }
   listBox.innerHTML = desc.map(function (t) {
     var total = 0, totalMax = 0;
     t.scores.forEach(function (s) { total += s.score; if (s.max) totalMax += s.max; });
@@ -9582,6 +9594,505 @@ showTab = function (id) {
   if (id === "scores") { sbLoadScoreForm(); }
   if (id === "teach") { sbLoadTeachRecords(); }
 };
+
+/* ===== バッチD: スケジュール・成績・記録の旧形化（ScheduleView / ScoresView / RecordsView） ===== */
+var SCH_WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+var schEdit = null; /* { pattern: [{day, subjects}], note } */
+var schMsg = "";
+var tmEditId = null, tmConfirmId = null, tmMsg = "";
+var hwSetEditId = null, hwSetConfirmId = null, hwSetMsg = "";
+var recSelected = null; /* {kind:"kiso"|"item"|"material", ...} */
+
+function schClassNote() {
+  var m = (typeof SB_SETTINGS_MAP !== "undefined" && SB_SETTINGS_MAP) ? SB_SETTINGS_MAP.classNote : null;
+  return m ? String(m) : "";
+}
+function schPatternNow() {
+  if (schEdit) return schEdit.pattern;
+  return hwWeeklyPattern();
+}
+function schSubjectsOn(pattern, day) {
+  var out = [];
+  pattern.forEach(function (p) { if (p.day === day) p.subjects.forEach(function (s) { if (out.indexOf(s) < 0) out.push(s); }); });
+  return out;
+}
+function schEnsureEdit() {
+  if (schEdit) return;
+  var pat = hwWeeklyPattern().map(function (p) { return { day: p.day, subjects: p.subjects.slice() }; });
+  for (var d = 0; d < 7; d++) if (!pat.some(function (p) { return p.day === d; })) pat.push({ day: d, subjects: [] });
+  pat.sort(function (a, b) { return a.day - b.day; });
+  schEdit = { pattern: pat, note: schClassNote() };
+}
+function schToggle(day, subject) {
+  schEnsureEdit();
+  var row = schEdit.pattern.filter(function (p) { return p.day === day; })[0];
+  var i = row.subjects.indexOf(subject);
+  if (i >= 0) row.subjects.splice(i, 1); else row.subjects.push(subject);
+  schMsg = "";
+  renderSchedule();
+}
+function schSave() {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { schMsg = "ログインすると保存できます。"; renderSchedule(); return; }
+  schEnsureEdit();
+  var ta = document.getElementById("sch-note-input");
+  if (ta) schEdit.note = ta.value;
+  var rows = [
+    { key: "weeklyPattern", value: JSON.stringify(schEdit.pattern.filter(function (p) { return p.subjects.length > 0; })) },
+    { key: "classNote", value: schEdit.note || "" }
+  ];
+  schMsg = "保存しています…";
+  renderSchedule();
+  client.from("settings").upsert(rows, { onConflict: "key" }).then(function (res) {
+    if (res.error) { schMsg = "保存できませんでした：" + res.error.message; renderSchedule(); return; }
+    if (typeof SB_SETTINGS_MAP === "undefined" || !SB_SETTINGS_MAP) window.SB_SETTINGS_MAP = {};
+    SB_SETTINGS_MAP.weeklyPattern = rows[0].value;
+    SB_SETTINGS_MAP.classNote = rows[1].value;
+    schEdit = null;
+    schMsg = "保存しました ✓";
+    renderSchedule();
+    renderApp();
+  }, function () { schMsg = "保存できませんでした。"; renderSchedule(); });
+}
+
+function renderSchedule() {
+  var box = document.getElementById("schedule-main");
+  if (!box) return;
+  var parent = MODE === "parent";
+  var pattern = schPatternNow();
+  var todayDow = strToDate(todayStr()).getDay();
+  var h = "<div class='card'><h3 class='tp-sec-title'>毎週の授業</h3><div class='sch-rows'>";
+  for (var d = 0; d < 7; d++) {
+    var subs = schSubjectsOn(pattern, d);
+    h += "<div class='sch-row" + (d === todayDow ? " today" : "") + "'><span class='sch-day'>" + SCH_WEEKDAYS[d] + "曜日" + (d === todayDow ? "<span class='sch-today-label'>今日</span>" : "") + "</span><span class='sch-subjects'>";
+    if (parent) {
+      ["算数", "国語", "理科", "社会"].forEach(function (s) {
+        var on = subs.indexOf(s) >= 0;
+        h += "<button type='button' class='sch-toggle" + (on ? " on" : "") + "' style='" + (on ? "background:" + SUBJECT_COLORS[s] + ";border-color:" + SUBJECT_COLORS[s] + ";color:#fff;" : "") + "' onclick='schToggle(" + d + ", \"" + s + "\")'>" + s + "</button>";
+      });
+    } else if (subs.length) {
+      subs.forEach(function (s) { h += "<span class='hw-subject' style='background:" + SUBJECT_COLORS[s] + ";'>" + s + "</span>"; });
+    } else {
+      h += "<span class='sch-rest'>お休み</span>";
+    }
+    h += "</span></div>";
+  }
+  h += "</div>";
+  if (parent) {
+    h += "<label class='tm-label' for='sch-note-input'>クラス替えなどのメモ</label>" +
+      "<textarea id='sch-note-input' class='tm-input' rows='2' placeholder='例：〇月〇日のテスト後にクラス替え。曜日が変わる可能性あり'>" + escHtml(schEdit ? schEdit.note : schClassNote()) + "</textarea>" +
+      "<button type='button' class='tm-save-btn' onclick='schSave()'>授業パターンを保存する</button>" +
+      (schMsg ? "<p class='tm-msg'>" + escHtml(schMsg) + "</p>" : "");
+  } else if (schClassNote()) {
+    h += "<p class='sch-note-view'>" + escHtml(schClassNote()) + "</p>";
+  }
+  h += "</div>";
+  /* テストの予定 */
+  h += "<div class='card'><h3 class='tp-sec-title'>テストの予定</h3><div id='schedule-tests'></div>" +
+    "<button class='ack-btn' id='btn-toggle-past-tests' style='background:#a08b6d; box-shadow:0 3px 0 #7a6a55; display:none;'>終了したものも表示</button></div>";
+  if (parent) h += tmHtml() + hwSetHtml();
+  box.innerHTML = h;
+  renderScheduleTests();
+}
+
+/* --- テストの登録・編集・削除（おうちの人。書き込みは成績登録フォームと同じ直接REST） --- */
+function tmTestById(id) {
+  var found = null;
+  (typeof SCORES_DATA !== "undefined" ? SCORES_DATA : []).forEach(function (t) { if (t.id === id) found = t; });
+  return found;
+}
+function tmHtml() {
+  var editing = tmEditId != null ? tmTestById(tmEditId) : null;
+  var h = "<div class='card'><h3 class='tp-sec-title'>" + (editing ? "テストを編集" : "テストを登録") + "</h3>" +
+    "<label class='tm-label' for='tm-name'>テスト名</label>" +
+    "<input id='tm-name' class='tm-input' type='text' placeholder='例：マンスリーテスト' value='" + (editing ? escHtml(editing.name) : "") + "'>" +
+    "<label class='tm-label' for='tm-date'>日付</label>" +
+    "<input id='tm-date' class='tm-input' type='date' value='" + (editing ? escHtml(editing.date) : "") + "'>" +
+    "<label class='tm-label' for='tm-range'>テスト範囲</label>" +
+    "<textarea id='tm-range' class='tm-input' rows='2'>" + (editing ? escHtml(editing.rangeText || editing.range || "") : "") + "</textarea>" +
+    "<label class='tm-label' for='tm-note'>メモ（任意）</label>" +
+    "<textarea id='tm-note' class='tm-input' rows='2'>" + (editing ? escHtml(editing.note || "") : "") + "</textarea>" +
+    "<div class='tm-btn-row'><button type='button' class='tm-save-btn' onclick='tmSave()'>" + (editing ? "保存する" : "登録する") + "</button>" +
+    (editing ? "<button type='button' class='tm-cancel-btn' onclick='tmCancelEdit()'>やめる</button>" : "") + "</div>" +
+    (tmMsg ? "<p class='tm-msg'>" + escHtml(tmMsg) + "</p>" : "") + "</div>";
+  h += "<div class='card'><h3 class='tp-sec-title'>テストの編集・削除</h3>";
+  var list = (typeof SCORES_DATA !== "undefined" ? SCORES_DATA : []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  if (!list.length) h += "<p class='small-note' style='text-align:left;'>テストはまだ登録されていません。</p>";
+  list.forEach(function (t) {
+    h += "<div class='tm-row'><span class='tm-row-main'>" + escHtml(t.name) + "<span class='tm-row-date'>" + fmtDateJP(t.date) + "</span></span>";
+    if (tmConfirmId === t.id) {
+      h += "<button type='button' class='tm-del-confirm' onclick='tmDelete(" + t.id + ")'>本当に削除（成績も消えます）</button>" +
+        "<button type='button' class='tm-cancel-btn' onclick='tmCancelDelete()'>やめる</button>";
+    } else {
+      h += "<button type='button' class='tm-mini-btn' onclick='tmStartEdit(" + t.id + ")'>編集</button>" +
+        "<button type='button' class='tm-mini-btn danger' onclick='tmAskDelete(" + t.id + ")'>削除</button>";
+    }
+    h += "</div>";
+  });
+  h += "</div>";
+  return h;
+}
+function tmStartEdit(id) { tmEditId = id; tmConfirmId = null; tmMsg = ""; renderSchedule(); }
+function tmCancelEdit() { tmEditId = null; tmMsg = ""; renderSchedule(); }
+function tmAskDelete(id) { tmConfirmId = id; tmMsg = ""; renderSchedule(); }
+function tmCancelDelete() { tmConfirmId = null; renderSchedule(); }
+function tmSave() {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { tmMsg = "ログインすると保存できます。"; renderSchedule(); return; }
+  var name = document.getElementById("tm-name").value.trim();
+  var date = document.getElementById("tm-date").value;
+  var range = document.getElementById("tm-range").value;
+  var note = document.getElementById("tm-note").value;
+  if (!name || !date) { tmMsg = "テスト名と日付を入れてください。"; renderSchedule(); return; }
+  var payload = { name: name, test_date: date, range_text: range, note: note };
+  var done = function (res, idForLocal) {
+    if (res.error) { tmMsg = "保存できませんでした：" + res.error.message; renderSchedule(); return; }
+    if (tmEditId != null) {
+      var t = tmTestById(tmEditId);
+      if (t) { t.name = name; t.date = date; t.rangeText = range; t.range = range; t.note = note; t.short = name; }
+      tmMsg = "保存しました ✓";
+    } else {
+      var nid = res.data && res.data[0] ? res.data[0].id : null;
+      if (nid != null && typeof SCORES_DATA !== "undefined") SCORES_DATA.push({ id: nid, name: name, date: date, rangeText: range, range: range, note: note, short: name, scores: [] });
+      tmMsg = "登録しました ✓";
+    }
+    tmEditId = null;
+    renderSchedule(); renderApp();
+  };
+  if (tmEditId != null) {
+    client.from("tests").update(payload).eq("id", tmEditId).select("id").then(function (res) { done(res); }, function () { tmMsg = "保存できませんでした。"; renderSchedule(); });
+  } else {
+    client.from("tests").insert(payload).select("id").then(function (res) { done(res); }, function () { tmMsg = "保存できませんでした。"; renderSchedule(); });
+  }
+}
+function tmDelete(id) {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { tmMsg = "ログインすると削除できます。"; renderSchedule(); return; }
+  var fail = function (res) { tmMsg = "削除できませんでした：" + (res && res.error ? res.error.message : ""); renderSchedule(); };
+  client.from("scores").delete().eq("test_id", id).then(function (r1) {
+    if (r1.error) { fail(r1); return; }
+    client.from("test_advices").delete().eq("test_id", id).then(function (r2) {
+      if (r2.error) { fail(r2); return; }
+      client.from("tests").delete().eq("id", id).then(function (r3) {
+        if (r3.error) { fail(r3); return; }
+        if (typeof SCORES_DATA !== "undefined") {
+          for (var i = SCORES_DATA.length - 1; i >= 0; i--) if (SCORES_DATA[i].id === id) SCORES_DATA.splice(i, 1);
+        }
+        if (typeof SB_TEST_ADVICES !== "undefined" && SB_TEST_ADVICES) delete SB_TEST_ADVICES[id];
+        tmConfirmId = null;
+        if (tmEditId === id) tmEditId = null;
+        tmMsg = "削除しました ✓";
+        renderSchedule(); renderApp();
+      }, function () { fail(null); });
+    }, function () { fail(null); });
+  }, function () { fail(null); });
+}
+
+/* --- 宿題セット編集（おうちの人） --- */
+function hwSetItems() {
+  return (typeof SB_HW_ITEMS !== "undefined" && SB_HW_ITEMS) ? SB_HW_ITEMS : [];
+}
+function hwSetHtml() {
+  var h = "<div class='card'><h3 class='tp-sec-title'>宿題セット（教科ごとの項目）</h3>" +
+    "<p class='small-note' style='text-align:left;'>授業日ごとに、この項目が宿題エリアに出ます（期限は次の同じ教科の授業の前日）。実際の宿題に合わせて、項目の追加・削除・名前変更ができます。判定方法のバッジが付いた項目は手でチェックできず、写真の確認（算数の教材単元・国語の直し/読解・社会の残っているページ・漢字の学習）や練習の記録（言葉ナビ・コトノハ／知の冒険・理科/社会の確認問題など）で自動的に完了になります。社会「デイリーステップを解く」は写真ベースの認定で、項目の写真が確認済み（解いた状態の確認でよく、丸付けの印は不要。判定側が採点して○×を取り込み、間違えた問題は番号つきで残ります）でも完了します（従来の全項目記録でも完了のまま）。「テキストを読む」（理科・社会）は、「読んだ」報告のあとに出る理解確認クイズ（選択式5問・全問正解）で完了します。クイズは教材取り込み時に、そのテキストの本文の重要事項から5問作って登録する運用で、まだ登録されていないテキストは従来どおり「報告＋確認問題が全て○」で完了します。基礎トレと理科デイリーステップ1〜6は宿題ではなく「毎日の勉強」側の項目なので、このセットには含まれません（理科デイリーステップは手動チェックでは完了にならず、ステップの写真が確認済みになった時点で自動でチェックが付いて完了します）。「見出し行」はグループの区切りで、チェック対象ではありません。</p>";
+  ["算数", "国語", "理科", "社会"].forEach(function (subj) {
+    var items = hwSetItems().filter(function (it) { return it.subject === subj; })
+      .sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0) || a.id - b.id; });
+    h += "<div class='hwset-subject'><span class='hw-subject' style='background:" + SUBJECT_COLORS[subj] + ";'>" + subj + "</span><span class='hwset-count'>" + items.length + "項目</span></div>";
+    items.forEach(function (it) {
+      h += "<div class='tm-row'>";
+      if (hwSetEditId === it.id) {
+        h += "<input id='hwset-edit-input' class='tm-input' style='flex:1;' value='" + escHtml(it.name) + "'>" +
+          "<button type='button' class='tm-mini-btn' onclick='hwSetRename(" + it.id + ")'>保存</button>" +
+          "<button type='button' class='tm-cancel-btn' onclick='hwSetCancelEdit()'>やめる</button>";
+      } else {
+        h += "<span class='tm-row-main'>" + escHtml(it.name) +
+          (it.is_heading ? "<span class='tm-row-date'>見出し行</span>" : "") +
+          (it.step_no != null ? "<span class='tm-row-date'>番号付き（次の授業まで）</span>" : "") + "</span>";
+        if (hwSetConfirmId === it.id) {
+          h += "<button type='button' class='tm-del-confirm' onclick='hwSetDelete(" + it.id + ")'>本当に削除</button>" +
+            "<button type='button' class='tm-cancel-btn' onclick='hwSetCancelDelete()'>やめる</button>";
+        } else {
+          h += "<button type='button' class='tm-mini-btn' onclick='hwSetStartEdit(" + it.id + ")'>名前変更</button>" +
+            "<button type='button' class='tm-mini-btn danger' onclick='hwSetAskDelete(" + it.id + ")'>削除</button>";
+        }
+      }
+      h += "</div>";
+    });
+    h += "<div class='tm-btn-row'><input id='hwset-new-" + subj + "' class='tm-input' style='flex:1;' placeholder='新しい項目名'>" +
+      "<button type='button' class='tm-mini-btn' onclick='hwSetAdd(\"" + subj + "\")'>追加</button></div>";
+  });
+  if (hwSetMsg) h += "<p class='tm-msg'>" + escHtml(hwSetMsg) + "</p>";
+  h += "</div>";
+  return h;
+}
+function hwSetStartEdit(id) { hwSetEditId = id; hwSetConfirmId = null; renderSchedule(); }
+function hwSetCancelEdit() { hwSetEditId = null; renderSchedule(); }
+function hwSetAskDelete(id) { hwSetConfirmId = id; renderSchedule(); }
+function hwSetCancelDelete() { hwSetConfirmId = null; renderSchedule(); }
+function hwSetLocalRename(id, name) {
+  hwSetItems().forEach(function (it) { if (it.id === id) it.name = name; });
+  if (typeof SB_HW_ITEMS_BY_ID !== "undefined" && SB_HW_ITEMS_BY_ID[id]) SB_HW_ITEMS_BY_ID[id].name = name;
+  if (typeof SB_HW_ITEM_IDS !== "undefined") {
+    Object.keys(SB_HW_ITEM_IDS).forEach(function (k) { if (SB_HW_ITEM_IDS[k] === id) delete SB_HW_ITEM_IDS[k]; });
+    var it = hwSetItems().filter(function (x) { return x.id === id; })[0];
+    if (it) SB_HW_ITEM_IDS[it.subject + "|" + it.name] = id;
+  }
+}
+function hwSetAdd(subj) {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  var input = document.getElementById("hwset-new-" + subj);
+  var name = input ? input.value.trim() : "";
+  if (!name) { hwSetMsg = "項目名を入れてください。"; renderSchedule(); return; }
+  if (!client) { hwSetMsg = "ログインすると追加できます。"; renderSchedule(); return; }
+  var maxOrder = 0;
+  hwSetItems().forEach(function (it) { if (it.subject === subj && (it.sort_order || 0) > maxOrder) maxOrder = it.sort_order || 0; });
+  client.from("homework_items").insert({ subject: subj, name: name, sort_order: maxOrder + 1 }).select("id").then(function (res) {
+    if (res.error) { hwSetMsg = "追加できませんでした：" + res.error.message; renderSchedule(); return; }
+    var nid = res.data && res.data[0] ? res.data[0].id : null;
+    if (nid != null) {
+      var row = { id: nid, subject: subj, name: name, step_no: null, is_heading: false, sort_order: maxOrder + 1 };
+      if (typeof SB_HW_ITEMS !== "undefined" && SB_HW_ITEMS) SB_HW_ITEMS.push(row);
+      if (typeof SB_HW_ITEMS_BY_ID !== "undefined") SB_HW_ITEMS_BY_ID[nid] = { subject: subj, name: name };
+      if (typeof SB_HW_ITEM_IDS !== "undefined") SB_HW_ITEM_IDS[subj + "|" + name] = nid;
+    }
+    hwSetMsg = "追加しました ✓";
+    renderSchedule(); renderApp();
+  }, function () { hwSetMsg = "追加できませんでした。"; renderSchedule(); });
+}
+function hwSetRename(id) {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  var input = document.getElementById("hwset-edit-input");
+  var name = input ? input.value.trim() : "";
+  if (!name) { hwSetMsg = "項目名を入れてください。"; renderSchedule(); return; }
+  if (!client) { hwSetMsg = "ログインすると変更できます。"; renderSchedule(); return; }
+  client.from("homework_items").update({ name: name }).eq("id", id).then(function (res) {
+    if (res.error) { hwSetMsg = "変更できませんでした：" + res.error.message; renderSchedule(); return; }
+    hwSetLocalRename(id, name);
+    hwSetEditId = null;
+    hwSetMsg = "変更しました ✓";
+    renderSchedule(); renderApp();
+  }, function () { hwSetMsg = "変更できませんでした。"; renderSchedule(); });
+}
+function hwSetDelete(id) {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { hwSetMsg = "ログインすると削除できます。"; renderSchedule(); return; }
+  client.from("homework_items").delete().eq("id", id).then(function (res) {
+    if (res.error) { hwSetMsg = "削除できませんでした：" + res.error.message; renderSchedule(); return; }
+    if (typeof SB_HW_ITEMS !== "undefined" && SB_HW_ITEMS) {
+      for (var i = SB_HW_ITEMS.length - 1; i >= 0; i--) if (SB_HW_ITEMS[i].id === id) SB_HW_ITEMS.splice(i, 1);
+    }
+    if (typeof SB_HW_ITEMS_BY_ID !== "undefined") delete SB_HW_ITEMS_BY_ID[id];
+    if (typeof SB_HW_ITEM_IDS !== "undefined") Object.keys(SB_HW_ITEM_IDS).forEach(function (k) { if (SB_HW_ITEM_IDS[k] === id) delete SB_HW_ITEM_IDS[k]; });
+    hwSetConfirmId = null;
+    hwSetMsg = "削除しました ✓";
+    renderSchedule(); renderApp();
+  }, function () { hwSetMsg = "削除できませんでした。"; renderSchedule(); });
+}
+
+/* テストの予定リスト（旧 ScheduleView の行形式。renderScheduleTests の差し替え） */
+function renderScheduleTests() {
+  var box = document.getElementById("schedule-tests");
+  if (!box) return;
+  var btn = document.getElementById("btn-toggle-past-tests");
+  var today = todayStr();
+  var list = (typeof SCORES_DATA !== "undefined" ? SCORES_DATA : []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var past = list.filter(function (t) { return t.date < today; });
+  var shown = sbShowPastTests ? list : list.filter(function (t) { return t.date >= today; });
+  if (btn) {
+    btn.style.display = past.length ? "" : "none";
+    btn.textContent = sbShowPastTests ? "終了したものを隠す" : "終了したものも表示（" + past.length + "件）";
+    if (!btn.dataset.bound) { btn.dataset.bound = "1"; btn.addEventListener("click", function () { sbShowPastTests = !sbShowPastTests; renderScheduleTests(); }); }
+  }
+  if (!list.length) {
+    box.innerHTML = "<p class='small-note' style='text-align:left;'>テストはまだ登録されていません。" + (MODE === "parent" ? "下のフォームから登録できます。" : "") + "</p>";
+    return;
+  }
+  if (!shown.length) { box.innerHTML = "<p class='small-note' style='text-align:left;'>今後のテストはまだ登録されていません。</p>"; return; }
+  box.innerHTML = shown.map(function (t) {
+    var dd = Math.round((new Date(t.date + "T00:00:00") - new Date(today + "T00:00:00")) / 86400000);
+    var badge, bg;
+    if (dd < 0) { badge = "終了"; bg = "#94a3b8"; }
+    else if (dd <= 14) { badge = "あと" + dd + "日"; bg = "#dc2626"; }
+    else if (dd <= 21) { badge = "あと" + dd + "日"; bg = "#ea580c"; }
+    else { badge = "あと" + dd + "日"; bg = "#94a3b8"; }
+    var range = t.rangeText || t.range || "";
+    return "<div class='sch-test-row'><div class='sch-test-main'><span class='sch-test-name'>" + escHtml(t.name) + "</span>" +
+      "<span class='sch-test-date'>" + fmtDateJP(t.date) + "</span>" +
+      "<span class='sch-badge' style='background:" + bg + ";'>" + badge + "</span></div>" +
+      (range ? "<div class='sch-test-sub'>範囲：" + escHtml(range) + "</div>" : "") +
+      (t.note ? "<div class='sch-test-sub'>" + escHtml(t.note) + "</div>" : "") + "</div>";
+  }).join("");
+}
+
+/* ===== 記録タブ（RecordsView の構成） ===== */
+function recShortDate(dstr) {
+  if (!dstr) return "";
+  var p = String(dstr).split("-");
+  return p.length === 3 ? Number(p[1]) + "/" + Number(p[2]) : String(dstr);
+}
+function recCellHtml(label, status, critical, sub, tapAttr) {
+  var cls = status === "correct" ? " ok" : status === "wrong" ? " ng" : " none";
+  var inner = "<span class='rec-cell-label'>" + escHtml(label) + (critical ? "<span class='rec-cell-star'>★</span>" : "") + "</span>" +
+    "<span class='rec-cell-mark'>" + (status === "correct" ? "○" : status === "wrong" ? "×" : "・") + "</span>" +
+    (sub ? "<span class='rec-cell-sub'>" + escHtml(sub) + "</span>" : "");
+  if (tapAttr) return "<button type='button' class='rec-cell" + cls + "' " + tapAttr + ">" + inner + "</button>";
+  return "<div class='rec-cell" + cls + "'>" + inner + "</div>";
+}
+function renderRecords(state) {
+  var box = document.getElementById("records-main");
+  if (!box) return;
+  var parent = MODE === "parent";
+  var h = "<p class='rec-intro'>" + (parent
+    ? "基礎トレ・項目・教材の最新の○×をまとめて表示します（見る専用）。★はクリティカルです。○×のセルをタップすると、その問題の問題文が見られます。"
+    : "いままでの ○ と × が全部見られるよ。ここは見るだけのページで、記録は「れんしゅう」や「毎日の勉強」でつけてね。★は クリティカル（とくに大事な間違い）だよ。マスをタップすると、そのもんだいが見られるよ。") + "</p>";
+  /* --- 基礎トレ --- */
+  var kisoLatest = {}; /* date -> no -> attempt */
+  DB.attempts.forEach(function (a) {
+    if (a.kind !== "kiso") return;
+    var no = a.k.split(":")[1];
+    if (!kisoLatest[a.date]) kisoLatest[a.date] = {};
+    var cur = kisoLatest[a.date][no];
+    if (!cur || a.seq > cur.seq) kisoLatest[a.date][no] = a;
+  });
+  var kisoDates = Object.keys(kisoLatest).sort().reverse();
+  var periods = {};
+  kisoDates.forEach(function (d) {
+    var p = kisoPeriodStartOf(d);
+    if (!periods[p]) periods[p] = [];
+    periods[p].push(d);
+  });
+  var periodStarts = Object.keys(periods).sort().reverse();
+  h += "<div class='card'><h3 class='tp-sec-title'>基礎トレ</h3>";
+  if (!periodStarts.length) {
+    h += "<p class='small-note' style='text-align:left;'>まだ基礎トレの記録がありません。</p>";
+  } else {
+    periodStarts.forEach(function (p) {
+      var label = (typeof SB_KISO_PERIOD_LABELS !== "undefined" && SB_KISO_PERIOD_LABELS && SB_KISO_PERIOD_LABELS[p]) || "";
+      h += "<p class='rec-period'>" + sbPeriodLabel(p) + (label ? "<span class='rec-period-label'>" + escHtml(label) + "</span>" : "") + "</p>";
+      periods[p].forEach(function (d) {
+        var byNo = kisoLatest[d];
+        var wrong = Object.keys(byNo).filter(function (n) { return byNo[n].status === "wrong"; }).length;
+        h += "<p class='rec-day'>" + fmtDateJP(d) + (wrong > 0 ? "<span class='rec-day-wrong'>× " + wrong + "こ</span>" : "<span class='rec-day-ok'>全部 ○！</span>") + "</p><div class='rec-grid kiso'>";
+        for (var no = 1; no <= 10; no++) {
+          var a = byNo[no];
+          h += recCellHtml(no + "番", a ? a.status : null, a ? !!a.critical : false, null,
+            a ? "onclick='recTapKiso(\"" + d + "\", " + no + ")'" : null);
+        }
+        h += "</div>";
+      });
+    });
+  }
+  h += "</div>";
+  /* --- 項目（れんしゅうの記録） --- */
+  var itemLatest = {};
+  DB.attempts.forEach(function (a) {
+    if (a.k.indexOf("item:") !== 0) return;
+    var id = +a.k.slice(5);
+    if (!itemLatest[id] || a.seq > itemLatest[id].seq) itemLatest[id] = a;
+  });
+  var questions = (typeof prQuestionsAll === "function") ? prQuestionsAll() : [];
+  var qById = {};
+  questions.forEach(function (q) { qById[q.id] = q; });
+  var scopeMap = {};
+  Object.keys(itemLatest).forEach(function (idStr) {
+    var q = qById[+idStr];
+    if (!q) return;
+    var key = q.subject + "|" + q.category + "|" + (q.week_label || "");
+    if (!scopeMap[key]) scopeMap[key] = { key: key, subject: q.subject, category: q.category, weekLabel: q.week_label || "", rows: [], latest: "" };
+    scopeMap[key].rows.push({ q: q, a: itemLatest[+idStr] });
+    if (itemLatest[+idStr].date > scopeMap[key].latest) scopeMap[key].latest = itemLatest[+idStr].date;
+  });
+  var scopes = Object.keys(scopeMap).map(function (k) { return scopeMap[k]; }).sort(function (x, y) { return x.latest < y.latest ? 1 : -1; });
+  h += "<div class='card'><h3 class='tp-sec-title'>" + (parent ? "項目の記録" : "れんしゅうの記録") + "</h3><div id='records-scopes'>";
+  if (!scopes.length) {
+    h += "<p class='small-note' style='text-align:left;'>まだ項目の記録がありません。</p>";
+  } else {
+    scopes.forEach(function (sc) {
+      var sorted = sc.rows.slice().sort(function (x, y) { return x.q.id - y.q.id; });
+      var okCount = sorted.filter(function (r) { return r.a.status === "correct"; }).length;
+      var ngCount = sorted.length - okCount;
+      h += "<p class='rec-scope-head'><span class='hw-subject' style='background:" + SUBJECT_COLORS[sc.subject] + ";'>" + sc.subject + "</span>" +
+        "<span class='rec-scope-name'>" + escHtml(sc.category) + (sc.weekLabel ? "｜" + escHtml(sc.weekLabel) : "") + "</span>" +
+        "<span class='rec-scope-count'>○ " + okCount + "こ" + (ngCount > 0 ? "<span class='rec-day-wrong'>× " + ngCount + "こ</span>" : "") + "</span></p><div class='rec-grid items'>";
+      sorted.forEach(function (r, idx) {
+        var label = parent ? (idx + 1) + "．" + (r.q.title || "") : (idx + 1) + "ばん";
+        var crit = !!r.a.critical || (typeof sbReviewStateOf === "function" && sbReviewStateOf(r.q.id) ? !!sbReviewStateOf(r.q.id).critical : false);
+        h += recCellHtml(label, r.a.status, crit, recShortDate(r.a.date), "onclick='recTapItem(" + r.q.id + ")'");
+      });
+      h += "</div>";
+    });
+  }
+  h += "</div></div>";
+  /* --- 教材の記録 --- */
+  h += "<div class='card'><h3 class='tp-sec-title'>" + (parent ? "教材の記録（算数など）" : "教材の記録") + "</h3>";
+  var mats = (typeof SB_MATERIALS !== "undefined" && SB_MATERIALS ? SB_MATERIALS : []).filter(function (m) {
+    for (var no = 1; no <= (m.problem_count || 0); no++) if (prMatLatest(m, no)) return true;
+    return false;
+  });
+  if (!mats.length) {
+    h += "<p class='small-note' style='text-align:left;'>まだ教材の記録がありません。</p>";
+  } else {
+    mats.forEach(function (m) {
+      var okCount = 0, ngCount = 0;
+      for (var no = 1; no <= (m.problem_count || 0); no++) { var r0 = prMatLatest(m, no); if (r0) { if (r0.status === "correct") okCount++; else ngCount++; } }
+      h += "<p class='rec-scope-head'><span class='hw-subject' style='background:" + SUBJECT_COLORS[m.subject] + ";'>" + m.subject + "</span>" +
+        "<span class='rec-scope-name'>" + escHtml(m.material_type || "") + "｜" + escHtml(m.title || "") + (m.week_label ? "（" + escHtml(m.week_label) + "）" : "") + "</span>" +
+        "<span class='rec-scope-count'>○ " + okCount + "こ" + (ngCount > 0 ? "<span class='rec-day-wrong'>× " + ngCount + "こ</span>" : "") + "</span></p><div class='rec-grid mats'>";
+      for (var no2 = 1; no2 <= (m.problem_count || 0); no2++) {
+        var r = prMatLatest(m, no2);
+        h += recCellHtml(no2 + "番", r ? r.status : null, r ? !!r.critical : false, r ? recShortDate(r.date) : null,
+          r ? "onclick='recTapMaterial(" + m.id + ", " + no2 + ")'" : null);
+      }
+      h += "</div>";
+    });
+  }
+  h += "</div>";
+  box.innerHTML = h;
+  recRenderSheet();
+}
+function recSheetOpen(title, bodyHtml) {
+  var sheet = document.getElementById("record-sheet");
+  if (!sheet) return;
+  sheet.innerHTML = "<div class='result-todo'><div class='todo-title'>" + escHtml(title) + "</div>" + bodyHtml +
+    "<div style='margin-top:8px;'><button type='button' class='tm-cancel-btn' onclick='recCloseSheet()'>閉じる</button></div></div>";
+  sheet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function recCloseSheet() { recSelected = null; var sheet = document.getElementById("record-sheet"); if (sheet) sheet.innerHTML = ""; }
+function recRenderSheet() { /* シートはタップ時に描画する（再描画で消さない） */ }
+function recTapKiso(date, no) {
+  var a = null;
+  DB.attempts.forEach(function (x) { if (x.kind === "kiso" && x.date === date && x.k === "kiso:" + no) { if (!a || x.seq > a.seq) a = x; } });
+  if (!a) return;
+  recSelected = { kind: "kiso", date: date, no: no };
+  recSheetOpen("基礎トレ " + fmtDateJP(date) + " " + no + "番",
+    "<div>" + (a.status === "correct" ? "○ できた" : "× できなかった") + (a.critical ? "（★クリティカル）" : "") + "</div>" +
+    "<div style='margin-top:6px;'>この問題の問題文は、テキストで確認してください。</div>");
+}
+function recTapItem(id) {
+  var q = (typeof practiceQuestionById === "function") ? practiceQuestionById(id) : null;
+  var a = null;
+  DB.attempts.forEach(function (x) { if (x.k === "item:" + id) { if (!a || x.seq > a.seq) a = x; } });
+  if (!q) return;
+  recSelected = { kind: "item", id: id };
+  recSheetOpen("問題文",
+    "<div style='font-weight:800;'>" + escHtml(q.subject || "") + " " + escHtml(q.category || "") + (q.week_label ? "｜" + escHtml(q.week_label) : "") + "</div>" +
+    "<div style='margin-top:4px;'>" + escHtml(q.prompt || "") + "</div>" +
+    "<div style='margin-top:6px;'>答え：" + escHtml(practiceAnswerText(q)) + "</div>" +
+    (q.explanation ? "<div style='margin-top:4px;'>" + escHtml(q.explanation) + "</div>" : "") +
+    (a ? "<div style='margin-top:6px;'>" + (a.status === "correct" ? "○ できた" : "× できなかった") + "（" + fmtDateJP(a.date) + "）</div>" : ""));
+}
+function recTapMaterial(mid, no) {
+  var m = null;
+  (typeof SB_MATERIALS !== "undefined" && SB_MATERIALS ? SB_MATERIALS : []).forEach(function (x) { if (x.id === mid) m = x; });
+  if (!m) return;
+  var r = prMatLatest(m, no);
+  recSelected = { kind: "material", id: mid, no: no };
+  recSheetOpen("教材の記録",
+    "<div style='font-weight:800;'>" + escHtml(m.title || "") + " " + no + "番</div>" +
+    (r ? "<div style='margin-top:4px;'>" + (r.status === "correct" ? "○ 解けた" : "× 解けなかった") + (r.critical ? "（★クリティカル）" : "") + "（" + fmtDateJP(r.date) + "）</div>" : "") +
+    "<div style='margin-top:6px;'>この問題の問題文は、テキストで確認してください。</div>");
+}
 
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
