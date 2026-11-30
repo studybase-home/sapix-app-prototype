@@ -2560,13 +2560,14 @@ function sbApplyGameData(res) {
       var latestIdByUnit = {};
       judged.forEach(function (p) { latestIdByUnit[p.unit_key] = Number(p.id); });
       var okCount = 0;
+      var okIds = [];
       var warns = [];
       var todos = [];
       var unvers = [];
       judged.forEach(function (p) {
         if (p.parent_ack_at) return;
         var me = Array.isArray(p.marking_errors) ? p.marking_errors : [];
-        if (p.status === "verified" && me.length === 0) { okCount++; return; }
+        if (p.status === "verified" && me.length === 0) { okCount++; okIds.push(Number(p.id)); return; }
         if (latestIdByUnit[p.unit_key] > Number(p.id)) return;
         var parsed = sbParseUnitLabel(p.unit_label);
         if (me.length > 0) warns.push({ subject: parsed.subject, name: parsed.name, problems: me.join("、") });
@@ -2574,6 +2575,7 @@ function sbApplyGameData(res) {
         else if (p.status === "unverifiable") unvers.push({ subject: parsed.subject, name: parsed.name, text: "写真が確認できませんでした" });
       });
       RESULT_OK_COUNT = okCount;
+      RESULT_OK_IDS = okIds;
       RESULT_WARNS = warns;
       RESULT_TODOS = todos;
       RESULT_UNVERIFIABLES = unvers;
@@ -3356,6 +3358,9 @@ function sbQueueDeclareUnit(unitKey, unitLabel) {
   if (unitLabel) payload.unit_label = unitLabel;
   return sbQueueOp("declare_unit", payload);
 }
+function sbQueueUndeclareUnit(unitKey) {
+  return sbQueueOp("undeclare_unit", { unit_key: unitKey });
+}
 
 /* サーバー側の「テキストを読む」クイズを取得する（正解の列は取得しない。
    採点は RPC submit_read_quiz が行う）。取れなければ null。 */
@@ -3391,6 +3396,28 @@ function sbExchangeCoinItem(itemKey) {
   var client = sbInit();
   if (!client) return Promise.resolve({ data: null, error: { message: "Supabaseへ接続できません" } });
   return client.rpc("exchange_coin_item", { p_item_key: itemKey });
+}
+
+/* 結果パネルの「確認した」をサーバーへ保存する（RPC ack_photo_results）。
+   対象は未確認の完了写真（verified・答え合わせミスなし）の id 一覧。
+   RPC 側の上限は1回50件のため、超える場合は分割して順に呼ぶ。
+   全て成功したら true、1件でも失敗したら false を返す。 */
+function sbAckPhotoResults(photoIds) {
+  if (!sbWritesEnabled()) return Promise.resolve(false);
+  var client = sbInit();
+  if (!client) return Promise.resolve(false);
+  var chunks = [];
+  for (var i = 0; i < photoIds.length; i += 50) chunks.push(photoIds.slice(i, i + 50));
+  var chain = Promise.resolve(true);
+  chunks.forEach(function (chunk) {
+    chain = chain.then(function (ok) {
+      if (!ok) return false;
+      return client.rpc("ack_photo_results", { p_photo_ids: chunk }).then(function (res) {
+        return !!(res && !res.error);
+      }, function () { return false; });
+    });
+  });
+  return chain;
 }
 
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
@@ -4275,6 +4302,7 @@ function renderStampCal() {
 
 /* ===== 確認の結果パネル＋宿題（スナップショット） ===== */
 var RESULT_OK_COUNT = 5;
+var RESULT_OK_IDS = [];
 var RESULT_WARNS = [
   { subject: "理科", name: "デイリーステップ4", problems: "問1、問2、問3、問4、問5" },
   { subject: "理科", name: "デイリーステップ2", problems: "問9" },
@@ -7682,8 +7710,9 @@ function hwAggregateVerdict(deps, unitKeys) {
   return { status: best.latestStatus, hasMarkingErrors: hasMarkingErrors };
 }
 
-/* 「読んだ」報告の端末側の上書き（サーバーに undeclare の口が無いため、
-   取り消しは端末内の表示にだけ効かせる。報告は declare_unit で送る）。 */
+/* 「読んだ」報告の端末側の上書き（取り消しは undeclare_unit でサーバーへも
+   送るが、SB_DECLARED_UNITS はログイン時の初期同期でしか更新されないため、
+   その場の表示は端末内の上書きで即時に効かせる。報告は declare_unit で送る）。 */
 var HW_DECLARED_KEY = "sapixHwDeclaredV1";
 var HW_UNDECLARED_KEY = "sapixHwUndeclaredV1";
 function hwLocalKeySet(storageKey) {
@@ -8638,6 +8667,7 @@ document.addEventListener("click", function (ev) {
   }
   if ((el = t.closest("[data-hw2-unreport]"))) {
     var unit2 = el.getAttribute("data-unit");
+    sbQueueUndeclareUnit(unit2);
     var set3 = hwLocalKeySet(HW_UNDECLARED_KEY); set3.add(unit2); hwSaveKeySet(HW_UNDECLARED_KEY, set3);
     var set4 = hwLocalKeySet(HW_DECLARED_KEY); if (set4.has(unit2)) { set4.delete(unit2); hwSaveKeySet(HW_DECLARED_KEY, set4); }
     HW2_QUIZ.openKey = null; HW2_QUIZ.quiz = null; HW2_QUIZ.result = null;
@@ -9191,9 +9221,27 @@ function renderResultPanel() {
   }
   var ackBtn = document.getElementById("btn-ack-result");
   if (ackBtn) ackBtn.addEventListener("click", function () {
-    DB.resultAcked = true;
-    saveDb(DB);
-    renderResultPanel();
+    /* 書き込み有効で、確認対象の写真 id が同期で分かっているときは、
+       サーバーへ ack_photo_results で保存できてから行を消す。
+       失敗したら行は消さずに残す（ボタンは押せる状態へ戻す）。
+       それ以外（書き込み停止中・スナップショット表示で id 不明）は
+       従来どおり端末内だけで確認済みにする。 */
+    if (!sbWritesEnabled() || RESULT_OK_IDS.length === 0) {
+      DB.resultAcked = true;
+      saveDb(DB);
+      renderResultPanel();
+      return;
+    }
+    ackBtn.disabled = true;
+    sbAckPhotoResults(RESULT_OK_IDS.slice()).then(function (ok) {
+      if (ok) {
+        DB.resultAcked = true;
+        saveDb(DB);
+        renderResultPanel();
+      } else {
+        ackBtn.disabled = false;
+      }
+    });
   });
   box.querySelectorAll("[data-todo-photo]").forEach(function (btn) {
     btn.addEventListener("click", function () {
