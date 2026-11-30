@@ -11299,44 +11299,38 @@ document.getElementById("btn-undo-close").addEventListener("click", function () 
 (function () {
   var panel = document.getElementById("diag-panel");
   function log(t) { var d = document.createElement("div"); d.textContent = t; panel.appendChild(d); }
-  function withTimeout(p, ms, label) {
-    return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error(label + " timeout")); }, ms); })]);
+  window.addEventListener("error", function (e) { log("window error: " + e.message); });
+  window.addEventListener("unhandledrejection", function (e) { log("unhandled rejection: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason))); });
+  document.addEventListener("click", function (e) { log("click captured: #" + (e.target && e.target.id ? e.target.id : "(no id)")); }, true);
+  function state(tag) {
+    var sa = document.getElementById("screen-app");
+    var sl = document.getElementById("screen-login");
+    var ek = document.getElementById("error-kid");
+    log(tag + " state: screen-app=" + (sa && sa.classList.contains("active")) + " screen-login=" + (sl && sl.classList.contains("active")) + " error-kid shown=" + (ek && ek.classList.contains("show")) + " lock=" + lockRemainingSec());
   }
   window.addEventListener("load", function () {
     setTimeout(function () {
-      try {
-        log("== 診断結果2 ==");
-        log("supabase library: " + (typeof window.supabase));
-        log("sbEnabled: " + sbEnabled());
-        log("navigator.locks: " + (typeof navigator !== "undefined" && navigator.locks ? "あり" : "なし"));
-        log("loginId used: " + currentKidLoginId());
-        log("lock remaining sec: " + lockRemainingSec());
-        sbInit();
-        var email = currentKidLoginId() + "@sapix-app.local";
-        var bA = document.createElement("button");
-        bA.textContent = "テストA 通常クライアント";
-        bA.style.cssText = "display:block;margin-top:8px;padding:10px 16px;font-size:15px;background:#2563eb;color:#fff;border:none;border-radius:8px;";
-        bA.addEventListener("click", function () {
-          log("-- テストA 開始 --");
-          withTimeout(sbClient.auth.signInWithPassword({ email: email, password: "0214##sapix" }), 12000, "A").then(function (res) {
-            if (res.error) log("A error: " + res.error.message + " (" + res.error.status + ")");
-            else log("A OK: " + (res.data.user && res.data.user.email));
-          }).catch(function (e) { log("A timeout/throw: " + e.message); });
-        });
-        panel.appendChild(bA);
-        var bB = document.createElement("button");
-        bB.textContent = "テストB ロックなしクライアント";
-        bB.style.cssText = "display:block;margin-top:8px;padding:10px 16px;font-size:15px;background:#059669;color:#fff;border:none;border-radius:8px;";
-        bB.addEventListener("click", function () {
-          log("-- テストB 開始 --");
-          var clientB = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { lock: function (name, timeout, fn) { return fn(); }, storageKey: "sb-diag-b", persistSession: false } });
-          withTimeout(clientB.auth.signInWithPassword({ email: email, password: "0214##sapix" }), 12000, "B").then(function (res) {
-            if (res.error) log("B error: " + res.error.message + " (" + res.error.status + ")");
-            else log("B OK: " + (res.data.user && res.data.user.email));
-          }).catch(function (e) { log("B timeout/throw: " + e.message); });
-        });
-        panel.appendChild(bB);
-      } catch (e) { log("diag error: " + e.message); }
+      log("== 診断結果3 ==");
+      var b1 = document.createElement("button");
+      b1.textContent = "実ボタンをプログラムから押す";
+      b1.style.cssText = "display:block;margin-top:8px;padding:10px 16px;font-size:15px;background:#2563eb;color:#fff;border:none;border-radius:8px;";
+      b1.addEventListener("click", function () {
+        document.getElementById("pin-input").value = "0214";
+        log("-- 実ボタン .click() 実行 --");
+        document.getElementById("btn-login-kid").click();
+        setTimeout(function () { state("3秒後"); }, 3000);
+      });
+      panel.appendChild(b1);
+      var b2 = document.createElement("button");
+      b2.textContent = "attemptLogin直接実行";
+      b2.style.cssText = "display:block;margin-top:8px;padding:10px 16px;font-size:15px;background:#059669;color:#fff;border:none;border-radius:8px;";
+      b2.addEventListener("click", function () {
+        log("-- attemptLogin 直接実行 --");
+        try { attemptLogin("kid", "0214", "error-kid"); log("attemptLogin 呼び出し自体は完了"); }
+        catch (e) { log("attemptLogin threw: " + e.message); }
+        setTimeout(function () { state("3秒後"); }, 3000);
+      });
+      panel.appendChild(b2);
     }, 600);
   });
 })();
