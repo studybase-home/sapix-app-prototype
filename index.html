@@ -1170,6 +1170,147 @@
   .tp-lists-desc { margin: 4px 0 0; font-size: 12px; color: #9a7b5f; line-height: 1.65; }
   .tp-lists-h3 { font-size: 13px; font-weight: 800; color: #4a3728; margin: 16px 0 0; }
   .tp-lists-h4 { font-size: 12px; font-weight: 800; color: #4a3728; margin: 10px 0 0; }
+
+/* ===== 練習（旧 PracticeView + ScopePractice の作り替え） ===== */
+.pr-h1 { font-size: 20px; font-weight: 800; color: var(--ink); }
+.pr-banner-parent { margin-top: 6px; background: #fffbeb; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; color: #92400e; }
+.pr-banner-kid { margin-top: 6px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 800; color: #1f2a44; }
+.pr-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pr-subj-chip { min-height: 36px; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.pr-subj-chip.on { color: #fff; border-color: transparent; }
+.pr-cat-chip { min-height: 32px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--dim); cursor: pointer; }
+.pr-cat-chip.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
+.pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
+.pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.pr-scope-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 10px 12px; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(31,42,68,.06); }
+.pr-scope-main { flex: 1; min-width: 0; }
+.pr-scope-name { display: block; font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-scope-sub { display: block; font-size: 11px; font-weight: 700; color: var(--dim); margin-top: 2px; }
+.pr-scope-bar { display: block; height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 4px; }
+.pr-scope-bar > span { display: block; height: 100%; border-radius: 999px; background: #10b981; }
+.pr-scope-arrow { font-size: 15px; font-weight: 800; color: var(--dim); }
+.pr-empty-card { margin-top: 12px; }
+.pr-back-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pr-back-btn { min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 6px 14px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.pr-scope-cat { border-radius: 999px; background: var(--bg); padding: 2px 10px; font-size: 11px; font-weight: 700; color: var(--dim); }
+.pr-scope-week { font-size: 12px; font-weight: 800; color: var(--ink); }
+.pr-scope-count { font-size: 11px; font-weight: 700; color: var(--dim); }
+.pr-guide { margin-top: 12px; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 12px; padding: 10px 12px; }
+.pr-guide-title { font-size: 14px; font-weight: 800; color: #1f2a44; }
+.pr-guide-body { font-size: 12px; line-height: 1.6; color: #5b6a8c; margin-top: 2px; }
+.pr-focus-note { margin-top: 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 800; color: #92400e; }
+.pr-photo-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.pr-photo-label { font-size: 12px; font-weight: 800; color: var(--ink); }
+.pr-toggle-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.pr-view-toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.pr-view-toggle button { min-height: 36px; padding: 6px 16px; font-size: 12px; font-weight: 800; border: none; background: #fff; color: var(--ink); cursor: pointer; }
+.pr-view-toggle button.on { background: #1f2a44; color: #fff; }
+.pr-showall-btn { min-height: 32px; border-radius: 999px; padding: 4px 14px; font-size: 11px; font-weight: 800; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.pr-showall-btn.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.pr-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.pr-row { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 1px 2px rgba(31,42,68,.06); }
+.pr-row.wrong { border-color: #fca5a5; background: #fef2f2; }
+.pr-row.correct { border-color: #6ee7b7; background: #ecfdf5; }
+.pr-row.focus { border-color: #fb923c; background: #fffbeb; box-shadow: 0 0 0 3px #fdba74; }
+.pr-row-head { display: flex; align-items: flex-start; gap: 8px; }
+.pr-num { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--bg); color: var(--dim); font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.pr-row.wrong .pr-num, .pr-row.correct .pr-num, .pr-row.focus .pr-num { background: rgba(255,255,255,.8); color: #1f2a44; }
+.pr-row-main { flex: 1; min-width: 0; }
+.pr-row-title { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.pr-row-prompt { white-space: pre-wrap; font-size: 13px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+.pr-row-prompt.parent { font-size: 12px; font-weight: 400; margin-top: 2px; }
+.pr-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.pr-diff { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; background: #d1fae5; color: #047857; }
+.pr-diff.std { background: #e0f2fe; color: #0369a1; }
+.pr-diff.hard { background: #dc2626; color: #fff; font-weight: 800; }
+.pr-status { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; }
+.pr-status.ok { background: #d1fae5; color: #047857; }
+.pr-status.ng { background: #fee2e2; color: #b91c1c; }
+.pr-test-name { font-size: 11px; font-weight: 700; color: #ea580c; }
+.pr-stat-line { font-size: 11px; color: var(--dim); }
+.pr-row.wrong .pr-stat-line, .pr-row.correct .pr-stat-line, .pr-row.focus .pr-stat-line { color: #5b6a8c; }
+.pr-focus-chip { border-radius: 999px; background: #f97316; color: #fff; padding: 2px 8px; font-size: 11px; font-weight: 800; }
+.pr-next-points { border-radius: 999px; background: #ffedd5; color: #9a3412; padding: 2px 8px; font-size: 11px; font-weight: 800; }
+.pr-awarded { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; color: #fff; }
+.pr-awarded.ok { background: #10b981; }
+.pr-awarded.ng { background: #ef4444; }
+.pr-answered-chip { border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; color: #fff; }
+.pr-answered-chip.ok { background: #10b981; }
+.pr-answered-chip.ng { background: #ef4444; }
+.pr-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.pr-mini-btn { min-height: 32px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.pr-mini-btn.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.pr-mark-btn { min-height: 32px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; cursor: pointer; background: #fff; }
+.pr-mark-btn.ok { border: 2px solid #10b981; color: #047857; }
+.pr-mark-btn.ok.on { background: #10b981; color: #fff; }
+.pr-mark-btn.ng { border: 1px solid #fca5a5; color: #dc2626; }
+.pr-mark-btn.ng.on { background: #ef4444; color: #fff; border-color: #ef4444; }
+.pr-speak-btn { min-height: 32px; border-radius: 999px; border: 2px solid #38bdf8; background: #f0f9ff; padding: 4px 12px; font-size: 11px; font-weight: 800; color: #0369a1; cursor: pointer; }
+.pr-answer-box { margin-top: 8px; border-radius: 12px; background: var(--bg); padding: 10px; }
+.pr-row.wrong .pr-answer-box, .pr-row.correct .pr-answer-box, .pr-row.focus .pr-answer-box { background: rgba(255,255,255,.8); }
+.pr-answer-text { white-space: pre-wrap; font-size: 12px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+.pr-explain-text { white-space: pre-wrap; font-size: 12px; line-height: 1.6; color: var(--dim); margin-top: 2px; }
+.pr-wrong-extra { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.pr-crit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pr-crit-btn { min-height: 32px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; border: 2px solid #fb923c; background: #fff; color: #ea580c; cursor: pointer; }
+.pr-crit-btn.on { background: #f97316; color: #fff; }
+.pr-crit-note { font-size: 11px; font-weight: 700; color: #5b6a8c; }
+.pr-choice-row { display: flex; gap: 8px; margin-top: 8px; }
+.pr-choice-btn { flex: 1; min-height: 44px; border-radius: 12px; padding: 8px 12px; font-size: 17px; font-weight: 800; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.pr-choice-btn.picked-ok { background: #10b981; color: #fff; border-color: #10b981; }
+.pr-choice-btn.picked-ng { background: #ef4444; color: #fff; border-color: #ef4444; }
+.pr-choice-btn.answer-shown { background: #d1fae5; color: #065f46; box-shadow: 0 0 0 2px #10b981 inset; }
+.pr-choice-btn.faded { opacity: .6; color: var(--dim); border-width: 1px; }
+.pr-choice-result { margin-top: 8px; border-radius: 12px; background: var(--bg); padding: 10px; }
+.pr-choice-verdict { font-size: 14px; font-weight: 800; }
+.pr-choice-verdict.ok { color: #059669; }
+.pr-choice-verdict.ng { color: #ef4444; }
+.pr-reveal-btn { margin-top: 6px; min-height: 32px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 4px 14px; font-size: 11px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.pr-choice-note { font-size: 11px; font-weight: 700; color: var(--dim); margin-top: 2px; }
+.pr-choice-points { font-size: 11px; font-weight: 800; color: #ea580c; margin-top: 2px; }
+.pr-sticky { position: sticky; bottom: 8px; z-index: 10; margin-top: 12px; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(31,42,68,.15); }
+.pr-sticky-count { text-align: center; font-size: 12px; font-weight: 800; color: var(--ink); }
+.pr-bulk-btn { margin-top: 8px; width: 100%; min-height: 44px; border: none; border-radius: 12px; background: #f97316; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 4px rgba(31,42,68,.2); }
+.pr-done-box { border-radius: 12px; background: #ecfdf5; border: 2px solid #6ee7b7; padding: 10px 12px; text-align: center; }
+.pr-done-title { font-size: 14px; font-weight: 800; color: #047857; }
+.pr-done-sub { font-size: 11px; font-weight: 700; line-height: 1.6; color: #1f2a44; margin-top: 2px; }
+.pr-done-points { font-size: 11px; font-weight: 800; line-height: 1.6; color: #ea580c; margin-top: 2px; }
+.pr-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.pr-nav-btn { min-height: 40px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 6px 16px; font-size: 12px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.pr-nav-btn:disabled { opacity: .4; }
+.pr-nav-pos { font-size: 12px; font-weight: 800; color: var(--ink); }
+.pr-nav-bar { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 8px; }
+.pr-nav-bar > span { display: block; height: 100%; border-radius: 999px; background: #10b981; }
+.pr-single-card { margin-top: 8px; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgba(31,42,68,.06); }
+.pr-single-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+.pr-single-card.correct { border-color: #6ee7b7; background: #ecfdf5; }
+.pr-single-card.focus { border-color: #fb923c; background: #fffbeb; box-shadow: 0 0 0 3px #fdba74; }
+.pr-single-title { font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.pr-single-prompt { white-space: pre-wrap; font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.pr-single-prompt.parent { font-size: 14px; font-weight: 400; line-height: 1.6; margin-top: 4px; }
+.pr-single-answer-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+.pr-single-marks { display: flex; gap: 8px; margin-top: 12px; }
+.pr-single-mark { flex: 1; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; background: #fff; }
+.pr-single-mark.ok { border: 2px solid #10b981; color: #047857; }
+.pr-single-mark.ok.on { background: #10b981; color: #fff; }
+.pr-single-mark.ng { border: 2px solid #f87171; color: #dc2626; }
+.pr-single-mark.ng.on { background: #ef4444; color: #fff; }
+.pr-single-marknote { margin-top: 6px; text-align: center; font-size: 11px; font-weight: 700; color: #5b6a8c; }
+.pr-mat-card { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; margin-top: 10px; }
+.pr-mat-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pr-mat-title { font-size: 13px; font-weight: 800; color: var(--ink); flex: 1; min-width: 120px; }
+.pr-mat-chip { border-radius: 999px; background: var(--bg); padding: 2px 8px; font-size: 11px; font-weight: 700; color: var(--dim); }
+.pr-mat-count { font-size: 11px; font-weight: 700; color: var(--dim); }
+.pr-mat-open-btn { min-height: 30px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 3px 12px; font-size: 11px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.pr-mat-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pr-mat-no { min-width: 38px; min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 800; color: var(--ink); cursor: pointer; padding: 4px 6px; }
+.pr-mat-no.ok { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+.pr-mat-no.ng { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+.pr-mat-no.sel { box-shadow: 0 0 0 3px #fdba74; border-color: #fb923c; }
+.pr-mat-record { margin-top: 10px; border-radius: 12px; background: var(--bg); padding: 10px; }
+.pr-mat-record-title { font-size: 12px; font-weight: 800; color: var(--ink); }
+.pr-mat-record-btns { display: flex; gap: 8px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -1456,29 +1597,10 @@
 
     <!-- ===== 練習 ===== -->
     <div class="tab-panel" id="tab-practice">
-      <div class="card">
-        <h2 id="practice-title">✏️ 言葉ナビ 四字熟語（意味から）</h2>
-        <div class="q-progress" id="q-progress">1／10問</div>
-        <div class="session-points" id="session-points">今日ためたポイント：0点</div>
-        <div style="text-align:center"><span class="q-points" id="q-points">+10点</span></div>
-        <div class="q-prompt" id="q-prompt"></div>
-        <button class="go-btn" id="btn-show-answer">こたえを見る</button>
-        <div class="q-answer" id="q-answer"></div>
-        <div class="ox-row" id="ox-row">
-          <button class="ox-btn ox-o" id="btn-o">○</button>
-          <button class="ox-btn ox-x" id="btn-x">×</button>
-        </div>
-        <div class="q-feedback" id="q-feedback"></div>
-        <button class="go-btn" id="btn-next-q" style="display:none">つぎへ ▶</button>
-      </div>
-      <div class="card">
-        <h2>📖 練習できる範囲</h2>
-        <div id="practice-ranges"></div>
-        <p class="snapshot-note">範囲の一覧は11月29日時点のスナップショットです。「つぎに解くと +○点」は、今日その問題を解いた回数から計算しています（同じ問題の繰り返しは逓減します）。</p>
-      </div>
+      <div id="practice-main"></div>
+      <div id="practice-materials"></div>
     </div>
 
-    <!-- ===== スケ ===== -->
     <div class="tab-panel" id="tab-schedule">
       <div class="card">
         <h2>毎週の授業</h2>
@@ -3890,8 +4012,8 @@ function renderApp() {
   var rdcp = document.getElementById("review-due-count-parent");
   if (rdcp) rdcp.textContent = state.reviewDue + "件";
 
-  document.getElementById("session-points").textContent =
-    "今日ためたポイント：" + todayItemPoints() + "点";
+  var spEl = document.getElementById("session-points");
+  if (spEl) spEl.textContent = "今日ためたポイント：" + todayItemPoints() + "点";
   renderUndoBar();
 }
 
@@ -4583,7 +4705,8 @@ function renderQuestion() {
   fb.textContent = "";
   document.getElementById("btn-next-q").style.display = "none";
 }
-document.getElementById("btn-show-answer").addEventListener("click", function () {
+var btnShowAnswer = document.getElementById("btn-show-answer");
+if (btnShowAnswer) btnShowAnswer.addEventListener("click", function () {
   if (MODE !== "kid") return;
   var q = practiceQuestions()[qIndex];
   var ans = document.getElementById("q-answer");
@@ -4614,9 +4737,12 @@ function answerCurrent(result) {
   var st = computeGameState(DB);
   document.getElementById("hero-points-line").textContent = "がんばりポイント " + st.points + "点（直近7日間）";
 }
-document.getElementById("btn-o").addEventListener("click", function () { answerCurrent("correct"); });
-document.getElementById("btn-x").addEventListener("click", function () { answerCurrent("wrong"); });
-document.getElementById("btn-next-q").addEventListener("click", function () {
+var btnO = document.getElementById("btn-o");
+if (btnO) btnO.addEventListener("click", function () { answerCurrent("correct"); });
+var btnX = document.getElementById("btn-x");
+if (btnX) btnX.addEventListener("click", function () { answerCurrent("wrong"); });
+var btnNextQ = document.getElementById("btn-next-q");
+if (btnNextQ) btnNextQ.addEventListener("click", function () {
   if (qIndex + 1 >= practiceQuestions().length) {
     qIndex = 0;
     renderApp();
@@ -4626,71 +4752,703 @@ document.getElementById("btn-next-q").addEventListener("click", function () {
     renderQuestion();
   }
 });
-function renderPracticeRanges() {
-  var box = document.getElementById("practice-ranges");
-  if (!box) return;
-  if (sbPracticeQuestions && sbPracticeQuestions.length > 0 && sbAllPracticeQuestions && sbAllPracticeQuestions.length > 0) {
-    /* Supabase の items で差し替え: 取得できた全グループ（教科・分類・週）を
-       範囲一覧に並べ、選んだグループの問題を項目IDつきで練習できる。
-       選択中のグループは問題一覧（つぎに解くと +○点つき）まで展開する。 */
-    var groups = sbPracticeGroupsList();
-    var activeKey = sbSelectedPracticeGroupKey;
-    /* 既定範囲が専用キーのときは、その範囲を先頭の仮想グループとして扱う */
-    var displayGroups = groups.slice();
-    if (activeKey === SB_DEFAULT_GROUP_KEY) {
-      var scopedQs = sbQuestionsForGroupKey(SB_DEFAULT_GROUP_KEY, sbAllPracticeQuestions);
-      if (scopedQs.length > 0) {
-        displayGroups = [{ key: SB_DEFAULT_GROUP_KEY, subject: "国語", category: "言葉ナビ", week_label: "42A-30", questions: scopedQs }].concat(
-          groups.filter(function (g) {
-            return !(g.subject === "国語" && g.category === "言葉ナビ" && String(g.week_label || "").indexOf("42A-30") >= 0);
-          })
-        );
+/* ===== 練習（旧 PracticeView + ScopePractice の作り替え） =====
+   旧アプリの構成: 見出し＋モード別の案内バナー → 教科チップ →
+   種類チップ → 範囲を選ぼう（範囲リスト）または範囲内の練習
+   （ヘッダー・案内バナー・写真入口・表示切替・リスト/単問・
+   まとめて記録の固定バー）→ 教材の問題セクション。
+   親の ItemForm（問題の追加・編集・削除）は、items への書き込み
+   経路が独立サイトに無いため実装していない。 */
+var prSubject = "すべて";
+var prCategory = "すべて";
+var prSelectedKey = null;
+var prFocusItemId = null;
+var prStartSingle = false;
+var prViewMode = "list";
+var prSingleIndex = 0;
+var prShowAll = false;
+var prOpenIds = {};
+var prWrongIds = {};
+var prCorrectIds = {};
+var prCriticalIds = {};
+var prMistakeTypes = {};
+var prChoiceAnswers = {};
+var prChoicePoints = {};
+var prChoiceRevealed = {};
+var prBulkPoints = null;
+var prDoneSummary = null;
+var prAdoptedGroupKey = null;
+var prMatOpen = {};
+var prMatSel = {};
+var prMatCritical = {};
+var prMatMistake = {};
+var PR_SUBJECTS = ["算数", "国語", "理科", "社会"];
+
+function prQuestionsAll() {
+  if (typeof sbAllPracticeQuestions !== "undefined" && sbAllPracticeQuestions && sbAllPracticeQuestions.length > 0) return sbAllPracticeQuestions;
+  return practiceQuestions();
+}
+function prParseWeekNo(text) {
+  var m = String(text || "").match(/(?:D|No\.?|第|-)\s*(\d{1,2})(?:\s*回)?/);
+  if (m) { var n = Number(m[1]); if (n >= 15 && n <= 40) return n; }
+  return null;
+}
+function prItemStats(id) {
+  var key = "item:" + id;
+  var st = { attempts: 0, corrects: 0, wrongs: 0, criticals: 0, lastStatus: null, lastDate: null, todayCorrects: 0, todayWrongs: 0 };
+  var today = todayStr();
+  var lastSeq = -1;
+  DB.attempts.forEach(function (a) {
+    if (a.k !== key) return;
+    st.attempts++;
+    if (a.status === "correct") st.corrects++; else if (a.status === "wrong") st.wrongs++;
+    if (a.critical) st.criticals++;
+    if (a.date === today) { if (a.status === "correct") st.todayCorrects++; else if (a.status === "wrong") st.todayWrongs++; }
+    if ((a.seq || 0) >= lastSeq) { lastSeq = a.seq || 0; st.lastStatus = a.status; st.lastDate = a.date; }
+  });
+  return st;
+}
+function prScopes() {
+  var map = {}, list = [];
+  prQuestionsAll().forEach(function (q) {
+    if (prSubject !== "すべて" && q.subject !== prSubject) return;
+    if (prCategory !== "すべて" && q.category !== prCategory) return;
+    var key = sbPracticeGroupKey(q.subject, q.category, q.week_label);
+    if (!map[key]) { map[key] = { key: key, subject: q.subject, category: q.category, weekLabel: q.week_label || "", items: [] }; list.push(map[key]); }
+    map[key].items.push(q);
+  });
+  list.sort(function (a, b) {
+    var sa = PR_SUBJECTS.indexOf(a.subject), sb2 = PR_SUBJECTS.indexOf(b.subject);
+    if (sa !== sb2) return sa - sb2;
+    var wa = prParseWeekNo(a.weekLabel); if (wa == null) wa = -1;
+    var wb = prParseWeekNo(b.weekLabel); if (wb == null) wb = -1;
+    if (wa !== wb) return wb - wa;
+    if (a.category !== b.category) return a.category < b.category ? -1 : 1;
+    return a.weekLabel < b.weekLabel ? 1 : -1;
+  });
+  return list;
+}
+function prScopeByKey(key) {
+  var all = prScopes();
+  for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i];
+  // フィルターで見えなくなっている場合も、選択中の範囲は引けるようにする
+  var map = {};
+  prQuestionsAll().forEach(function (q) {
+    var k = sbPracticeGroupKey(q.subject, q.category, q.week_label);
+    if (!map[k]) map[k] = { key: k, subject: q.subject, category: q.category, weekLabel: q.week_label || "", items: [] };
+    map[k].items.push(q);
+  });
+  return map[key] || null;
+}
+function prCategories() {
+  var seen = {}, out = [];
+  prQuestionsAll().forEach(function (q) {
+    if (prSubject !== "すべて" && q.subject !== prSubject) return;
+    if (!seen[q.category]) { seen[q.category] = true; out.push(q.category); }
+  });
+  return out;
+}
+function prResetMarks() {
+  prWrongIds = {}; prCorrectIds = {}; prCriticalIds = {}; prMistakeTypes = {};
+  prOpenIds = {}; prShowAll = false; prBulkPoints = null; prDoneSummary = null;
+  prChoiceRevealed = {};
+}
+function prSetSubject(s) {
+  prSubject = s; prCategory = "すべて"; prSelectedKey = null; prFocusItemId = null; prStartSingle = false;
+  renderApp();
+}
+function prSetCategory(c) {
+  prCategory = c; prSelectedKey = null; prFocusItemId = null; prStartSingle = false;
+  renderApp();
+}
+function prOpenScope(key) {
+  prSelectedKey = key;
+  prAdoptedGroupKey = key;
+  if (typeof sbSelectedPracticeGroupKey !== "undefined") sbSelectedPracticeGroupKey = key;
+  prResetMarks();
+  prViewMode = "list"; prSingleIndex = 0;
+  renderApp();
+}
+function prCloseScope() {
+  prSelectedKey = null; prFocusItemId = null; prStartSingle = false;
+  renderApp();
+}
+function prDiffBadge(d) {
+  if (d === "★★★") return "<span class='pr-diff hard'>★★★ 難</span>";
+  if (d === "標準") return "<span class='pr-diff std'>標準</span>";
+  return "<span class='pr-diff'>基礎</span>";
+}
+function prStatusBadge(st) {
+  if (!st || !st.lastStatus) return "<span class='pr-status'>まだ</span>";
+  return st.lastStatus === "correct" ? "<span class='pr-status ok'>○ できた</span>" : "<span class='pr-status ng'>× できなかった</span>";
+}
+function prTestName(q) {
+  if (q.test_id == null || typeof SCORES_DATA === "undefined") return null;
+  for (var i = 0; i < SCORES_DATA.length; i++) if (SCORES_DATA[i].id === q.test_id) return SCORES_DATA[i].name;
+  return null;
+}
+function prStatLine(st) {
+  if (!st || st.attempts === 0) return "";
+  return "<span class='pr-stat-line'>これまで" + st.attempts + "回（○" + st.corrects + "・×" + st.wrongs + (st.criticals > 0 ? "・★" + st.criticals : "") + "）</span>";
+}
+function prNextChip(q, st) {
+  var bp = prBulkPoints && prBulkPoints[q.id];
+  if (bp) return "<span class='pr-awarded " + (bp.status === "correct" ? "ok" : "ng") + "'>+" + bp.points + "点</span>";
+  return "<span class='pr-next-points'>正解で +" + nextPointsFor(DB, "item:" + q.id, "correct") + "点</span>";
+}
+function prKotobaReading(q) {
+  var m = /（([^（）]+)）/.exec(q.answer || "");
+  if (m && m[1] && m[1].trim()) return m[1].trim();
+  var e = /読み[:：]\s*([^。．\s]+)/.exec(q.explain || "");
+  if (e && e[1] && e[1].trim()) return e[1].trim();
+  return null;
+}
+function prSpeak(id) {
+  var q = practiceQuestionById(id);
+  if (!q) return;
+  var reading = prKotobaReading(q);
+  if (!reading) return;
+  try {
+    var synth = window.speechSynthesis;
+    if (!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(reading);
+    u.lang = "ja-JP";
+    synth.speak(u);
+  } catch (e) { /* 読み上げが使えない端末では何もしない */ }
+}
+function prChoiceOrderFor(q) {
+  var flip = ((q.id * 1103515245 + 12345) >> 16) % 2 === 0;
+  return flip ? [q.choices[1], q.choices[0]] : q.choices.slice();
+}
+function prPickedFor(q) {
+  var local = prChoiceAnswers[q.id];
+  if (local) return local.picked;
+  if (!q.choices || q.choices.length !== 2) return null;
+  var st = prItemStats(q.id);
+  if (st.lastStatus && st.lastDate === todayStr()) return st.lastStatus === "correct" ? q.choices[0] : q.choices[1];
+  return null;
+}
+function prPickChoice(id, word) {
+  if (MODE !== "kid") return;
+  var q = practiceQuestionById(id);
+  if (!q || !q.choices || q.choices.length !== 2) return;
+  if (prPickedFor(q) != null) return;
+  var correct = word === q.choices[0];
+  prChoiceAnswers[id] = { picked: word, correct: correct };
+  var pts = recordAttempt(DB, "item:" + id, "item", correct ? "correct" : "wrong");
+  prChoicePoints[id] = pts;
+  renderApp();
+}
+function prPickChoiceByIdx(id, idx) {
+  var q = practiceQuestionById(id);
+  if (!q) return;
+  prPickChoice(id, prChoiceOrderFor(q)[idx]);
+}
+function prRevealChoice(id) { prChoiceRevealed[id] = true; renderApp(); }
+function prToggleOpen(id) { prOpenIds[id] = !prOpenIds[id]; renderApp(); }
+function prToggleShowAll() { prShowAll = !prShowAll; renderApp(); }
+function prToggleWrong(id) {
+  prDoneSummary = null; prBulkPoints = null;
+  if (prWrongIds[id]) { delete prWrongIds[id]; delete prCriticalIds[id]; }
+  else { prWrongIds[id] = true; delete prCorrectIds[id]; }
+  renderApp();
+}
+function prToggleCorrect(id) {
+  prDoneSummary = null; prBulkPoints = null;
+  if (prCorrectIds[id]) delete prCorrectIds[id];
+  else { prCorrectIds[id] = true; delete prWrongIds[id]; delete prCriticalIds[id]; }
+  renderApp();
+}
+function prToggleCritical(id) {
+  if (prCriticalIds[id]) delete prCriticalIds[id]; else prCriticalIds[id] = true;
+  renderApp();
+}
+function prSetMistake(id, t) {
+  if (prMistakeTypes[id] === t) delete prMistakeTypes[id]; else prMistakeTypes[id] = t;
+  renderApp();
+}
+function prBulkRecord() {
+  var scope = prScopeByKey(prSelectedKey);
+  if (!scope) return;
+  var writable = scope.items.filter(function (q) { return !q.choices || q.choices.length !== 2; });
+  var pointsMap = {}, total = 0, fullTotal = 0, wrong = 0, recovered = 0;
+  writable.forEach(function (q) {
+    var isWrong = !!prWrongIds[q.id];
+    if (isWrong) wrong++;
+    else if (prItemStats(q.id).wrongs > 0) recovered++;
+    var pts = recordAttempt(DB, "item:" + q.id, "item", isWrong ? "wrong" : "correct", {
+      critical: isWrong && !!prCriticalIds[q.id],
+      mistakeType: isWrong ? (prMistakeTypes[q.id] || null) : null
+    });
+    pointsMap[q.id] = { points: pts, status: isWrong ? "wrong" : "correct" };
+    total += pts;
+    fullTotal += isWrong ? 3 : 10;
+  });
+  prBulkPoints = pointsMap;
+  prDoneSummary = { correct: writable.length - wrong, wrong: wrong, recovered: recovered, pointsTotal: total, pointsFullTotal: fullTotal };
+  prWrongIds = {}; prCorrectIds = {}; prCriticalIds = {}; prMistakeTypes = {};
+  renderApp();
+}
+function prSetViewMode(m) {
+  prViewMode = m;
+  if (m === "single" && prFocusItemId != null) {
+    var scope = prScopeByKey(prSelectedKey);
+    if (scope) scope.items.forEach(function (q, i) { if (q.id === prFocusItemId) prSingleIndex = i; });
+  }
+  renderApp();
+}
+function prNavSingle(d) {
+  var scope = prScopeByKey(prSelectedKey);
+  if (!scope) return;
+  prSingleIndex = Math.max(0, Math.min(scope.items.length - 1, prSingleIndex + d));
+  renderApp();
+}
+function prMarkCorrectSingle(id) {
+  prDoneSummary = null; prBulkPoints = null;
+  prCorrectIds[id] = true; delete prWrongIds[id]; delete prCriticalIds[id];
+  var scope = prScopeByKey(prSelectedKey);
+  if (scope && prSingleIndex < scope.items.length - 1) prSingleIndex++;
+  renderApp();
+}
+function prMarkWrongSingle(id) {
+  prDoneSummary = null; prBulkPoints = null;
+  if (!prWrongIds[id]) prWrongIds[id] = true;
+  delete prCorrectIds[id];
+  renderApp();
+}
+function prPhotoEntry() {
+  var scope = prScopeByKey(prSelectedKey);
+  if (!scope) return;
+  var unitKey = "scope:" + scope.subject + "|" + scope.category + "|" + scope.weekLabel;
+  var label = scope.subject + " " + scope.category + (scope.weekLabel ? "｜" + scope.weekLabel : "");
+  selectPhotoUnit(unitKey, label, true);
+  selectPhotoItem(label);
+  renderPhotoItems();
+  renderPhotos();
+  showScreen("screen-photo");
+}
+function prAnswerBoxHtml(q, onLight) {
+  var h = "<div class='pr-answer-box'>";
+  if (q.answer) h += "<p class='pr-answer-text'>こたえ：" + escHtml(q.answer) + "</p>";
+  if (q.explain) h += "<p class='pr-explain-text'>" + escHtml(q.explain) + "</p>";
+  if (!q.answer && !q.explain) h += "<p class='pr-explain-text'>答えはまだ登録されていません。</p>";
+  return h + "</div>";
+}
+function prMistakePickerHtml(current, onclickFn) {
+  var h = "<div class='rv-type-picker'><span class='rv-type-label'>間違いの型も選ぼう（任意）</span>";
+  RV_MISTAKE_TYPES.forEach(function (t) {
+    h += "<button type='button' class='rv-type-btn" + (current === t ? " on" : "") + "' onclick='" + onclickFn + "(\"" + t + "\")'>" + t + "</button>";
+  });
+  return h + "</div>";
+}
+function prWrongExtraHtml(q, name) {
+  var h = "<div class='pr-wrong-extra'><div class='pr-crit-row'>" +
+    "<button type='button' class='pr-crit-btn" + (prCriticalIds[q.id] ? " on" : "") + "' onclick='prToggleCritical(" + q.id + ")'>★クリティカル" + (prCriticalIds[q.id] ? " ON" : "") + "</button>" +
+    "<span class='pr-crit-note'>テスト前に絶対復習したい間違いには★を付けよう</span></div>";
+  if (q.subject === "算数") h += prMistakePickerHtml(prMistakeTypes[q.id] || null, "prSetMistake(" + q.id + ", ");
+  return h + "</div>";
+}
+function prChoiceHtml(q, name) {
+  var ordered = prChoiceOrderFor(q);
+  var picked = prPickedFor(q);
+  var answered = picked != null;
+  var correctWord = q.choices[0];
+  var isCorrect = answered && picked === correctWord;
+  var revealed = !!prChoiceRevealed[q.id];
+  var h = "<div class='pr-choice-row'>";
+  ordered.forEach(function (word, wi) {
+    var cls = "pr-choice-btn";
+    if (answered && word === picked && isCorrect) cls += " picked-ok";
+    else if (answered && word === picked) cls += " picked-ng";
+    else if (answered && revealed && word === correctWord) cls += " answer-shown";
+    else if (answered) cls += " faded";
+    h += "<button type='button' class='" + cls + "'" + (answered || MODE !== "kid" ? " disabled" : "") +
+      " onclick='prPickChoiceByIdx(" + q.id + ", " + wi + ")'>" + escHtml(word) +
+      (answered && revealed && word === correctWord ? " ○" : "") +
+      (answered && word === picked && !isCorrect ? " ×" : "") + "</button>";
+  });
+  h += "</div>";
+  if (answered) {
+    h += "<div class='pr-choice-result'><p class='pr-choice-verdict " + (isCorrect ? "ok" : "ng") + "'>" + (isCorrect ? "○ せいかい！" : "× ざんねん…") + "</p>";
+    if (revealed) {
+      if (!isCorrect) h += "<p class='pr-answer-text'>せいかいは「" + escHtml(correctWord) + "」だよ</p>";
+      if (q.explain) h += "<p class='pr-explain-text'>" + escHtml(q.explain) + "</p>";
+    } else {
+      h += "<button type='button' class='pr-reveal-btn' onclick='prRevealChoice(" + q.id + ")'>答え・解説を見る</button>";
+    }
+    h += "<p class='pr-choice-note'>" + (isCorrect ? "記録したよ。この調子！" : "記録したよ。×の問題はリベンジ戦（復習リスト）に入るよ。") + "</p>";
+    var pts = prChoicePoints[q.id];
+    if (pts != null && pts < (isCorrect ? 10 : 3)) {
+      h += "<p class='pr-choice-points'>" + (pts === 0
+        ? "がんばりポイント +0点（おなじ問題を今日何度も解いたので、ポイントは入らなかったよ）"
+        : "がんばりポイント +" + pts + "点（おなじ問題をくり返し解いたので、少しだけだよ）") + "</p>";
+    }
+    h += "</div>";
+  }
+  return h;
+}
+function prRowHtml(q, idx, scope) {
+  var st = prItemStats(q.id);
+  var isChoice = q.choices && q.choices.length === 2;
+  var picked = isChoice ? prPickedFor(q) : null;
+  var answeredCorrect = picked != null && picked === q.choices[0];
+  var answeredWrong = picked != null && picked !== q.choices[0];
+  var isWrong = !!prWrongIds[q.id], isCorrect = !!prCorrectIds[q.id];
+  var isFocus = prFocusItemId === q.id;
+  var answerOpen = !isChoice && (prShowAll || !!prOpenIds[q.id]);
+  var cls = "pr-row" + (isFocus ? " focus" : isWrong || answeredWrong ? " wrong" : isCorrect || answeredCorrect ? " correct" : "");
+  var name = MODE === "parent" ? q.title : (idx + 1) + "番";
+  var tn = prTestName(q);
+  var h = "<div class='" + cls + "' id='pr-row-" + q.id + "'><div class='pr-row-head'>" +
+    "<span class='pr-num'>" + (idx + 1) + "</span><div class='pr-row-main'>";
+  if (MODE === "parent") h += "<p class='pr-row-title'>" + escHtml(q.title || "") + "</p>";
+  h += "<p class='pr-row-prompt" + (MODE === "parent" ? " parent" : "") + "'>" + escHtml(q.prompt || "") + "</p>";
+  h += "<div class='pr-badges'>" + prDiffBadge(q.difficulty) + prStatusBadge(st) +
+    (tn ? "<span class='pr-test-name'>" + escHtml(tn) + "対策</span>" : "") +
+    prStatLine(st) +
+    (isFocus ? "<span class='pr-focus-chip'>⭐ クエストの問題</span>" : "") +
+    (MODE === "kid" ? (isChoice && picked != null ? "" : prNextChip(q, st)) : "") +
+    "</div></div>";
+  h += "<div class='pr-row-side'>";
+  if (scope.category === "言葉ナビ" && prKotobaReading(q)) {
+    h += "<button type='button' class='pr-speak-btn' onclick='prSpeak(" + q.id + ")'>🔊 発音</button>";
+  }
+  if (isChoice) {
+    if (picked != null) h += "<span class='pr-answered-chip " + (answeredCorrect ? "ok" : "ng") + "'>" + (answeredCorrect ? "○ 回答済み" : "× 回答済み") + "</span>";
+  } else {
+    h += "<button type='button' class='pr-mini-btn" + (answerOpen ? " on" : "") + "' onclick='prToggleOpen(" + q.id + ")'>答え</button>";
+    if (MODE === "kid") {
+      h += "<button type='button' class='pr-mark-btn ok" + (isCorrect ? " on" : "") + "' onclick='prToggleCorrect(" + q.id + ")'>" + (isCorrect ? "○ できた" : "○だった") + "</button>";
+      h += "<button type='button' class='pr-mark-btn ng" + (isWrong ? " on" : "") + "' onclick='prToggleWrong(" + q.id + ")'>" + (isWrong ? "× できなかった" : "×だった") + "</button>";
+    }
+  }
+  h += "</div></div>";
+  if (isChoice) h += prChoiceHtml(q, name);
+  if (answerOpen) h += prAnswerBoxHtml(q, isWrong || isCorrect || isFocus || answeredCorrect || answeredWrong);
+  if (MODE === "kid" && isWrong) h += prWrongExtraHtml(q, name);
+  return h + "</div>";
+}
+function prSingleHtml(scope) {
+  var items = scope.items;
+  var idx = Math.min(prSingleIndex, Math.max(0, items.length - 1));
+  var q = items[idx];
+  if (!q) return "";
+  var st = prItemStats(q.id);
+  var isChoice = q.choices && q.choices.length === 2;
+  var picked = isChoice ? prPickedFor(q) : null;
+  var answeredCorrect = picked != null && picked === q.choices[0];
+  var answeredWrong = picked != null && picked !== q.choices[0];
+  var isWrong = !!prWrongIds[q.id], isCorrect = !!prCorrectIds[q.id];
+  var isFocus = prFocusItemId === q.id;
+  var answerOpen = !isChoice && !!prOpenIds[q.id];
+  var name = MODE === "parent" ? q.title : (idx + 1) + "番";
+  var tn = prTestName(q);
+  var h = "<div class='pr-nav-row'>" +
+    "<button type='button' class='pr-nav-btn' " + (idx === 0 ? "disabled" : "") + " onclick='prNavSingle(-1)'>← まえへ</button>" +
+    "<span class='pr-nav-pos'>" + (idx + 1) + "／" + items.length + "問目</span>" +
+    "<button type='button' class='pr-nav-btn' " + (idx >= items.length - 1 ? "disabled" : "") + " onclick='prNavSingle(1)'>つぎへ →</button></div>" +
+    "<div class='pr-nav-bar'><span style='width:" + (items.length ? ((idx + 1) / items.length) * 100 : 0) + "%'></span></div>";
+  h += "<div class='pr-single-card" + (isFocus ? " focus" : isWrong || answeredWrong ? " wrong" : isCorrect || answeredCorrect ? " correct" : "") + "'>";
+  if (MODE === "parent") h += "<p class='pr-single-title'>" + escHtml(q.title || "") + "</p>";
+  h += "<p class='pr-single-prompt" + (MODE === "parent" ? " parent" : "") + "'>" + escHtml(q.prompt || "") + "</p>";
+  if (scope.category === "言葉ナビ" && prKotobaReading(q)) {
+    h += "<div style='margin-top:8px'><button type='button' class='pr-speak-btn' onclick='prSpeak(" + q.id + ")'>🔊 発音</button></div>";
+  }
+  h += "<div class='pr-badges'>" + prDiffBadge(q.difficulty) + prStatusBadge(st) +
+    (tn ? "<span class='pr-test-name'>" + escHtml(tn) + "対策</span>" : "") + prStatLine(st) +
+    (isFocus ? "<span class='pr-focus-chip'>⭐ クエストの問題</span>" : "") +
+    (MODE === "kid" ? (isChoice && picked != null ? "" : prNextChip(q, st)) : "") +
+    (isChoice && picked != null ? "<span class='pr-answered-chip " + (answeredCorrect ? "ok" : "ng") + "'>" + (answeredCorrect ? "○ 回答済み" : "× 回答済み") + "</span>" : "") +
+    "</div>";
+  if (isChoice) {
+    h += prChoiceHtml(q, name);
+  } else {
+    h += "<div class='pr-single-answer-row'><button type='button' class='pr-mini-btn" + (answerOpen ? " on" : "") + "' onclick='prToggleOpen(" + q.id + ")'>答え</button></div>";
+    if (answerOpen) h += prAnswerBoxHtml(q, isWrong || isCorrect || isFocus || answeredCorrect || answeredWrong);
+    if (MODE === "kid") {
+      h += "<div class='pr-single-marks'>" +
+        "<button type='button' class='pr-single-mark ok" + (isCorrect ? " on" : "") + "' onclick='prMarkCorrectSingle(" + q.id + ")'>○ できた</button>" +
+        "<button type='button' class='pr-single-mark ng" + (isWrong ? " on" : "") + "' onclick='prMarkWrongSingle(" + q.id + ")'>× できなかった</button></div>";
+      if (isCorrect || isWrong) {
+        h += "<p class='pr-single-marknote'>" + (isCorrect
+          ? "○を付けたよ。下の「まとめて記録する」を押すと記録されます。"
+          : "×を付けたよ。下の「まとめて記録する」を押すと記録されます。") + "</p>";
+      }
+      if (isWrong) h += prWrongExtraHtml(q, name);
+    }
+  }
+  return h + "</div>";
+}
+function prStickyHtml(scope) {
+  var writable = scope.items.filter(function (q) { return !q.choices || q.choices.length !== 2; });
+  var choiceItems = scope.items.filter(function (q) { return q.choices && q.choices.length === 2; });
+  var h = "";
+  if (choiceItems.length > 0 && writable.length === 0) {
+    var answered = choiceItems.filter(function (q) { return prPickedFor(q) != null; });
+    var ok = answered.filter(function (q) { return prPickedFor(q) === q.choices[0]; }).length;
+    h += "<div class='pr-sticky'><p class='pr-sticky-count'>" +
+      (answered.length === choiceItems.length
+        ? "🎉 全部答えたよ！ ○" + ok + "問 ・ ×" + (answered.length - ok) + "問（タップした時点で記録済み）"
+        : "2択：" + answered.length + "／" + choiceItems.length + "問 回答済み（○" + ok + "・×" + (answered.length - ok) + "）タップした時点で記録されるよ") +
+      "</p></div>";
+    return h;
+  }
+  if (writable.length === 0) return "";
+  h += "<div class='pr-sticky'>";
+  if (prDoneSummary) {
+    var ds = prDoneSummary;
+    h += "<div class='pr-done-box'><p class='pr-done-title'>" +
+      (ds.wrong === 0 ? "🎉 全部できた！パーフェクト！" : "記録したよ！ ○" + ds.correct + "問 ・ ×" + ds.wrong + "問") + "</p>" +
+      "<p class='pr-done-sub'>" +
+      (ds.recovered > 0 ? "前は間違えた問題を " + ds.recovered + "問 取り戻した！リベンジ成功！ " : "") +
+      (ds.wrong > 0 ? "×の問題はリベンジ戦（復習リスト）に入ったよ。再戦して取り戻そう。" : "この調子！記録した分だけ、テストで点が取れるようになるよ。") + "</p>";
+    if (ds.pointsTotal < ds.pointsFullTotal) {
+      h += "<p class='pr-done-points'>がんばりポイントは +" + ds.pointsTotal + "点だったよ（おなじ問題をくり返し解いた分は、ポイントが少なくなっているよ。各問題の「+○点」の目印を見てね）</p>";
+    }
+    h += "</div>";
+  } else {
+    var wrongCount = Object.keys(prWrongIds).length;
+    var correctCount = Object.keys(prCorrectIds).length;
+    h += "<p class='pr-sticky-count'>○ " + (writable.length - wrongCount) + "問 ・ × " + wrongCount + "問で記録します" +
+      (correctCount > 0 ? "（自分で○を付けた " + correctCount + "問を含む）" : "") +
+      (choiceItems.length > 0 ? "（2択" + choiceItems.length + "問はタップで記録済み・対象外）" : "") + "</p>" +
+      "<button type='button' class='pr-bulk-btn' onclick='prBulkRecord()'>" +
+      (wrongCount === 0 ? "⭐ まとめて記録する（全部○）" : "まとめて記録する（×" + wrongCount + "問）") + "</button>";
+  }
+  return h + "</div>";
+}
+function prScopeHtml(scope) {
+  var isKanji = scope.category === "漢字";
+  var allChoice = scope.items.length > 0 && scope.items.every(function (q) { return q.choices && q.choices.length === 2; });
+  var hasChoice = scope.items.some(function (q) { return q.choices && q.choices.length === 2; });
+  var h = "<div class='pr-back-row'>" +
+    "<button type='button' class='pr-back-btn' onclick='prCloseScope()'>← 範囲を選び直す</button>" +
+    "<span class='hw-subject subj-" + scope.subject + "'>" + scope.subject + "</span>" +
+    "<span class='pr-scope-cat'>" + escHtml(scope.category) + "</span>" +
+    (scope.weekLabel ? "<span class='pr-scope-week'>" + escHtml(scope.weekLabel) + "</span>" : "") +
+    "<span class='pr-scope-count'>全" + scope.items.length + "問</span></div>";
+  if (MODE === "kid") {
+    if (allChoice) {
+      h += "<div class='pr-guide'><p class='pr-guide-title'>2つの単語から選ぼう</p>" +
+        "<p class='pr-guide-body'>問題文を読んで、正しいと思う単語をタップしてね。タップした時点で正解かどうかが分かって、そのまま記録されるよ。ノートに書く必要はないよ。</p></div>";
+    } else if (prStartSingle) {
+      h += "<div class='pr-guide'><p class='pr-guide-title'>ポイントチェックの問題に答えよう</p>" +
+        "<p class='pr-guide-body'>問題が1問ずつ出てくるよ。やったポイントを思い出しながら、できた問題には○、できなかった問題には×を付けて、最後に「まとめて記録する」を押してね。全部記録すると、宿題のポイントチェックが終わったことになるよ。写真はとらなくてOKだよ。" +
+        (hasChoice ? "2択の問題は、単語をタップした時点で記録されます。" : "") + "</p></div>";
+    } else {
+      h += "<div class='pr-guide'><p class='pr-guide-title'>" + (isKanji ? "読み・言葉を見て、ノートに漢字を書くドリルだよ" : "できた問題には ○ を付けよう") + "</p>" +
+        "<p class='pr-guide-body'>問題をノートにまとめて書こう。答え合わせをしたら、できた問題には○、できなかった問題には×を付けて、最後に「まとめて記録する」を押してください。印を付けなかった問題は○だったものとして記録します。終わったら、下のカメラマークから写真をとってね。写真で確認してもらうのが正式な記録になるよ。" +
+        (hasChoice ? "2択の問題は、単語をタップした時点で記録されます。" : "") + "</p></div>";
+    }
+    if (prFocusItemId != null && !prStartSingle) {
+      h += "<p class='pr-focus-note'>⭐ クエストの問題は、オレンジの枠で光っている行だよ。その行を記録するとクエストが進むよ。</p>";
+    }
+  }
+  if (MODE === "kid" && !prStartSingle) {
+    h += "<div class='pr-photo-row'><span class='pr-photo-label'>写真で確認</span>" +
+      "<button type='button' class='hw-camera-btn' onclick='prPhotoEntry()'>📷</button></div>";
+  }
+  h += "<div class='pr-toggle-row'><div class='pr-view-toggle'>" +
+    "<button type='button' class='" + (prViewMode === "list" ? "on" : "") + "' onclick='prSetViewMode(\"list\")'>一気に見る</button>" +
+    "<button type='button' class='" + (prViewMode === "single" ? "on" : "") + "' onclick='prSetViewMode(\"single\")'>1つずつ見る</button></div>" +
+    (prViewMode === "list" && !allChoice
+      ? "<button type='button' class='pr-showall-btn" + (prShowAll ? " on" : "") + "' onclick='prToggleShowAll()'>" + (prShowAll ? "全部の答えを隠す" : "全部の答えを見る") + "</button>"
+      : "") + "</div>";
+  if (prViewMode === "single") {
+    h += prSingleHtml(scope);
+  } else {
+    h += "<div class='pr-rows'>" + scope.items.map(function (q, i) { return prRowHtml(q, i, scope); }).join("") + "</div>";
+  }
+  if (MODE === "kid") h += prStickyHtml(scope);
+  return h;
+}
+function prScopeListHtml(scopes) {
+  var h = "<p class='pr-section-title'>範囲を選ぼう</p>" +
+    "<p class='pr-note'>週と種類のまとまり（範囲）ごとに、問題がリストで一気に並びます。</p><div class='pr-scope-list'>";
+  scopes.forEach(function (sc) {
+    var done = sc.items.filter(function (q) { return prItemStats(q.id).lastStatus === "correct"; }).length;
+    var pct = sc.items.length ? Math.round((done / sc.items.length) * 100) : 0;
+    var label = sc.weekLabel
+      ? (sc.weekLabel.indexOf(sc.category) >= 0 ? sc.weekLabel : sc.weekLabel + " " + sc.category)
+      : sc.category;
+    h += "<button type='button' class='pr-scope-row' onclick='prOpenScope(this.getAttribute(\"data-key\"))' data-key='" + escHtml(sc.key) + "'>" +
+      "<span class='hw-subject subj-" + sc.subject + "'>" + sc.subject + "</span>" +
+      "<span class='pr-scope-main'><span class='pr-scope-name'>" + escHtml(label) + "</span>" +
+      "<span class='pr-scope-sub'>全" + sc.items.length + "問 ・ できた " + done + "問" + (done === sc.items.length && sc.items.length > 0 ? " ・ 制覇！🎉" : "") + "</span>" +
+      "<span class='pr-scope-bar'><span style='width:" + pct + "%'></span></span></span>" +
+      "<span class='pr-scope-arrow'>→</span></button>";
+  });
+  return h + "</div>";
+}
+/* ---- 教材セクション（練習タブ内） ---- */
+function prMatLatest(m, no) {
+  var rec = null;
+  (typeof SB_MATERIAL_RECORDS !== "undefined" && SB_MATERIAL_RECORDS ? SB_MATERIAL_RECORDS : []).forEach(function (r) {
+    if (r.material_id === m.id && r.problem_no === no && (!rec || String(r.recorded_on) >= String(rec.recorded_on))) rec = r;
+  });
+  var out = rec ? { status: rec.status, critical: !!rec.critical, mistakeType: rec.mistake_type || null, date: rec.recorded_on } : null;
+  DB.attempts.forEach(function (a) {
+    if (a.k === "material:" + m.id + ":" + no && (!out || String(a.date) >= String(out.date || ""))) {
+      out = { status: a.status, critical: !!a.critical, mistakeType: a.mistakeType || null, date: a.date };
+    }
+  });
+  return out;
+}
+function prMatDiff(m, no) {
+  var found = null;
+  (typeof SB_MATERIAL_DIFFS !== "undefined" && SB_MATERIAL_DIFFS ? SB_MATERIAL_DIFFS : []).forEach(function (d) {
+    if (d.material_id === m.id && d.problem_no === no) found = d.difficulty;
+  });
+  return found;
+}
+function prMatToggle(id) { prMatOpen[id] = !prMatOpen[id]; renderApp(); }
+function prMatSelect(id, no) {
+  if (prMatSel[id] === no) delete prMatSel[id]; else prMatSel[id] = no;
+  renderApp();
+}
+function prMatToggleCritical(id) {
+  var no = prMatSel[id];
+  var k = id + ":" + no;
+  prMatCritical[k] = !prMatCritical[k];
+  renderApp();
+}
+function prMatSetMistake(id, t) {
+  var no = prMatSel[id];
+  var k = id + ":" + no;
+  if (prMatMistake[k] === t) delete prMatMistake[k]; else prMatMistake[k] = t;
+  renderApp();
+}
+function prMatRecord(id, status) {
+  var no = prMatSel[id];
+  if (no == null) return;
+  var k = id + ":" + no;
+  recordAttempt(DB, "material:" + id + ":" + no, "review", status, {
+    critical: status === "wrong" && !!prMatCritical[k],
+    mistakeType: status === "wrong" ? (prMatMistake[k] || null) : null
+  });
+  delete prMatSel[id];
+  renderApp();
+}
+function prMaterialsHtml() {
+  var mats = (typeof SB_MATERIALS !== "undefined" && SB_MATERIALS ? SB_MATERIALS : []).slice()
+    .sort(function (a, b) { return String(b.week_label || "") < String(a.week_label || "") ? -1 : 1; });
+  var h = "<p class='pr-section-title'>教材の問題（ノートで解く）</p>";
+  if (mats.length === 0) {
+    h += "<div class='card pr-empty-card'><p class='small-note'>教材はまだ登録されていません。毎週の教材（A教材・B教材）が届いたら、" +
+      (MODE === "parent" ? "おうちの人が登録します。問題数だけ入れれば、番号ごとに「解けた・解けなかった」を記録できます。" : "おうちの人に登録してもらおう。") + "</p></div>";
+    return h;
+  }
+  mats.forEach(function (m) {
+    var done = 0;
+    for (var n = 1; n <= (m.problem_count || 0); n++) {
+      var lat = prMatLatest(m, n);
+      if (lat && lat.status === "correct") done++;
+    }
+    var open = !!prMatOpen[m.id];
+    h += "<div class='pr-mat-card'><div class='pr-mat-head'>" +
+      "<span class='hw-subject subj-" + m.subject + "'>" + m.subject + "</span>" +
+      "<span class='pr-mat-title'>" + escHtml(m.title || "") + "</span>" +
+      "<span class='pr-mat-chip'>" + escHtml(m.material_type || "") + "</span>" +
+      (m.week_label ? "<span class='pr-mat-chip'>" + escHtml(m.week_label) + "</span>" : "") +
+      (m.difficulty ? prDiffBadge(m.difficulty) : "") +
+      "<span class='pr-mat-count'>できた " + done + "／" + (m.problem_count || 0) + "問</span>" +
+      "<button type='button' class='pr-mat-open-btn' onclick='prMatToggle(" + m.id + ")'>" + (open ? "▲ とじる" : "▼ ひらく") + "</button></div>";
+    if (open) {
+      h += "<div class='pr-mat-grid'>";
+      for (var no = 1; no <= (m.problem_count || 0); no++) {
+        var l2 = prMatLatest(m, no);
+        h += "<button type='button' class='pr-mat-no" + (l2 ? (l2.status === "correct" ? " ok" : " ng") : "") + (prMatSel[m.id] === no ? " sel" : "") +
+          "' onclick='prMatSelect(" + m.id + ", " + no + ")'>" + no + (l2 && l2.critical ? "★" : "") + "</button>";
+      }
+      h += "</div>";
+      var sel = prMatSel[m.id];
+      if (sel != null) {
+        var diff = prMatDiff(m, sel);
+        var cur = prMatLatest(m, sel);
+        h += "<div class='pr-mat-record'><p class='pr-mat-record-title'>" + escHtml(m.title || "") + " " + sel + "番" +
+          (diff ? "　" + prDiffBadge(diff) : "") +
+          (cur ? "　いまの記録：" + (cur.status === "correct" ? "○ 解けた" : "× 解けなかった") : "　まだ記録なし") + "</p>";
+        if (MODE === "kid") {
+          h += "<div class='pr-mat-record-btns'>" +
+            "<button type='button' class='pr-mark-btn ok' style='flex:1' onclick='prMatRecord(" + m.id + ", \"correct\")'>○ 解けた</button>" +
+            "<button type='button' class='pr-mark-btn ng' style='flex:1' onclick='prMatRecord(" + m.id + ", \"wrong\")'>× 解けなかった</button></div>";
+          var k = m.id + ":" + sel;
+          h += "<div class='pr-wrong-extra'><div class='pr-crit-row'>" +
+            "<button type='button' class='pr-crit-btn" + (prMatCritical[k] ? " on" : "") + "' onclick='prMatToggleCritical(" + m.id + ")'>★クリティカル" + (prMatCritical[k] ? " ON" : "") + "</button>" +
+            "<span class='pr-crit-note'>×で記録するときに付けられます</span></div>";
+          if (m.subject === "算数") h += prMistakePickerHtml(prMatMistake[k] || null, "prMatSetMistake(" + m.id + ", ");
+          h += "</div>";
+        } else {
+          h += "<p class='small-note'>おうちの人モードでは記録できません。記録は虎太郎モードで付けます。</p>";
+        }
+        h += "</div>";
       }
     }
-    if (displayGroups.length === 0) displayGroups = [{ key: activeKey, subject: sbPracticeQuestions[0].subject || "", category: sbPracticeQuestions[0].category || "", week_label: sbPracticeQuestions[0].week_label || "", questions: sbPracticeQuestions }];
-    var rhtml = "";
-    displayGroups.forEach(function (g) {
-      var isActive = (g.key === activeKey) || (activeKey === null && displayGroups.length === 1);
-      var label = g.category === "言葉ナビ" && g.subject === "国語"
-        ? "📚 言葉ナビ 四字熟語（上巻 P.111〜114）"
-        : "📖 " + g.subject + " " + g.category + (g.week_label ? "（" + g.week_label + "）" : "");
-      if (isActive) {
-        rhtml += "<div class='range-row'><span>" + label + "</span><span class='range-active-badge'>練習中・全" + g.questions.length + "問</span></div>";
-        g.questions.forEach(function (q, i) {
-          var pts = nextPointsFor(DB, "item:" + q.id, "correct");
-          rhtml += "<div class='range-row'><span>" + (i + 1) + ". " + (q.word || q.title || q.prompt) + "</span>" +
-            "<span class='next-points'>つぎに解くと +" + pts + "点</span></div>";
-        });
-      } else {
-        rhtml += "<div class='range-row'><span>" + label + "</span>" +
-          "<span class='next-points'>全" + g.questions.length + "問</span>" +
-          "<button type='button' class='range-select-btn' data-group-key='" + g.key + "'>この範囲を練習する</button></div>";
-      }
-    });
-    box.innerHTML = rhtml;
-    /* 範囲選択ボタンへイベントを付ける（DOMが実在する環境のみ） */
-    try {
-      if (box.querySelectorAll) {
-        var btns = box.querySelectorAll("[data-group-key]");
-        for (var bi = 0; bi < btns.length; bi++) {
-          (function (btn) {
-            btn.addEventListener("click", function () { sbSelectPracticeGroup(btn.getAttribute("data-group-key")); });
-          })(btns[bi]);
-        }
-      }
-    } catch (e) { /* スタブ環境では sbSelectPracticeGroup を直接呼べるので問題ない */ }
-    return;
-  }
-  var html = "<div class='range-row'><span>📚 言葉ナビ 四字熟語（上巻 P.111〜114）</span><span class='next-points'>全" + QUESTIONS.length + "問</span></div>";
-  QUESTIONS.forEach(function (q, i) {
-    var pts = nextPointsFor(DB, "item:" + q.id, "correct");
-    html += "<div class='range-row'><span>" + (i + 1) + ". " + q.word + "</span>" +
-      "<span class='next-points'>つぎに解くと +" + pts + "点</span></div>";
+    h += "</div>";
   });
-  html += "<div class='range-row'><span>🔬 理科 430-30 確認問題（全6問）</span><span class='next-points'>宿題タブで確認</span></div>";
-  html += "<div class='range-row'><span>🌏 社会 440-30 かくにん問題（全13問）</span><span class='next-points'>宿題タブで確認</span></div>";
-  box.innerHTML = html;
+  return h;
 }
+function renderPractice() {
+  var main = document.getElementById("practice-main");
+  if (!main) return;
+  // ピッカー・宿題ボード等から sbSelectPracticeGroup で選ばれた範囲を取り込む
+  if (typeof sbSelectedPracticeGroupKey !== "undefined" && sbSelectedPracticeGroupKey &&
+      sbSelectedPracticeGroupKey !== prAdoptedGroupKey) {
+    var adopted = prScopeByKey(sbSelectedPracticeGroupKey);
+    if (adopted) {
+      prSelectedKey = adopted.key;
+      prAdoptedGroupKey = adopted.key;
+      prSubject = adopted.subject;
+      prCategory = "すべて";
+      prResetMarks();
+      prStartSingle = !!window.__prStartSingle;
+      prViewMode = prStartSingle ? "single" : "list";
+      prSingleIndex = 0;
+      if (prStartSingle && prFocusItemId != null) {
+        adopted.items.forEach(function (q, i) { if (q.id === prFocusItemId) prSingleIndex = i; });
+      }
+    }
+    window.__prStartSingle = false;
+  }
+  var h = "<h1 class='pr-h1'>れんしゅう</h1>";
+  if (MODE === "parent") {
+    h += "<p class='pr-banner-parent'>おうちの人モードでは問題に答えることはできません。記録は虎太郎モードで付けます。</p>";
+  } else {
+    h += "<p class='pr-banner-kid'>範囲を選ぶと問題が一気に並ぶよ。画面を見ながらノートにまとめて書いて、あとから答え合わせと記録をしよう！ ⭐</p>";
+  }
+  h += "<div class='pr-chip-row'>" + ["すべて"].concat(PR_SUBJECTS).map(function (s) {
+    var on = prSubject === s;
+    var style = on && s !== "すべて" ? " style='background:" + (SUBJECT_COLORS[s] || "#1f2a44") + "'" : "";
+    var cls = "pr-subj-chip" + (on ? " on" : "");
+    if (on && s === "すべて") style = " style='background:#1f2a44'";
+    return "<button type='button' class='" + cls + "'" + style + " onclick='prSetSubject(\"" + s + "\")'>" + s + "</button>";
+  }).join("") + "</div>";
+  var cats = prCategories();
+  if (cats.length > 0) {
+    h += "<div class='pr-chip-row'>" + ["すべて"].concat(cats).map(function (c) {
+      return "<button type='button' class='pr-cat-chip" + (prCategory === c ? " on" : "") + "' onclick='prSetCategory(\"" + escHtml(c) + "\")'>" + escHtml(c) + "</button>";
+    }).join("") + "</div>";
+  }
+  var scope = prSelectedKey ? prScopeByKey(prSelectedKey) : null;
+  if (scope) {
+    h += prScopeHtml(scope);
+  } else {
+    var scopes = prScopes();
+    if (scopes.length === 0) {
+      h += "<div class='card pr-empty-card'><p class='small-note'>この条件の問題はまだありません。テキスト（漢字・言葉ナビ・ポイントチェック・デイリーステップなど）が届いたら、" +
+        (MODE === "parent" ? "おうちの人が問題を追加します。" : "おうちの人に追加してもらおう。") + "</p></div>";
+    } else {
+      h += prScopeListHtml(scopes);
+    }
+  }
+  main.innerHTML = h;
+  var mats = document.getElementById("practice-materials");
+  if (mats) mats.innerHTML = prMaterialsHtml();
+}
+/* 互換名: 既存の呼び出し（renderApp・グループ選択）はこちらを呼ぶ */
+function renderPracticeRanges() { renderPractice(); }
+
 
 /* ===== 記録タブ ===== */
 function renderRecords(state) {
@@ -5913,14 +6671,22 @@ function renderPastTestReview() {
 function goPracticeItem(itemId) {
   var q = practiceQuestionById(itemId);
   if (!q) { showTab("practice"); return; }
-  goPracticeCategory(q.subject, q.category);
+  prSubject = q.subject;
+  prCategory = "すべて";
+  prSelectedKey = sbPracticeGroupKey(q.subject, q.category, q.week_label);
+  prAdoptedGroupKey = prSelectedKey;
+  if (typeof sbSelectedPracticeGroupKey !== "undefined") sbSelectedPracticeGroupKey = prSelectedKey;
+  prFocusItemId = itemId;
+  prStartSingle = false;
+  prResetMarks();
+  prViewMode = "list";
+  prSingleIndex = 0;
+  renderApp();
+  showTab("practice");
   setTimeout(function () {
-    if (typeof practiceQuestions !== "function" || typeof renderQuestion !== "function") return;
-    var list = practiceQuestions();
-    var idx = -1;
-    list.forEach(function (x, i) { if (x.id === itemId) idx = i; });
-    if (idx >= 0) { qIndex = idx; renderQuestion(); }
-  }, 30);
+    var el = document.getElementById("pr-row-" + itemId);
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, 60);
 }
 document.addEventListener("click", function (ev) {
   var t = ev.target;
@@ -8684,7 +9450,7 @@ document.addEventListener("click", function (ev) {
       if (g.subject === "理科" && (g.category || "").indexOf("ポイントチェック") >= 0) picked = g.key;
     });
   }
-  if (picked && typeof sbSelectPracticeGroup === "function") sbSelectPracticeGroup(picked);
+  if (picked && typeof sbSelectPracticeGroup === "function") { window.__prStartSingle = true; sbSelectPracticeGroup(picked); }
   showTab("practice");
 });
 /* 間違いの型（material_records をサーバーから集計） */
