@@ -1386,6 +1386,25 @@ div.kf-cell { cursor: default; }
 .tp-hw-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
 .tp-hw-main { flex: 1; font-size: 12px; font-weight: 700; }
 .tp-intro { font-size: 12px; color: var(--dim); line-height: 1.7; margin: 0 0 6px; }
+
+.photo-done-banner { position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 60; max-width: 448px; margin: 0 auto; background: #10b981; border-radius: 24px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.35); display: none; }
+.photo-done-title { text-align: center; font-size: 15px; font-weight: 800; color: #fff; margin: 0; line-height: 1.5; }
+.photo-done-name { text-align: center; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.95); margin: 4px 0 0; line-height: 1.6; }
+.photo-done-close { display: block; margin: 8px auto 0; min-height: 36px; border: none; border-radius: 999px; background: rgba(255,255,255,.25); color: #fff; font-size: 12px; font-weight: 800; padding: 6px 20px; cursor: pointer; font-family: inherit; }
+.usb-badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 10px; font-weight: 800; color: #fff; margin: 2px 2px 2px 0; }
+.usb-done { background: #10b981; }
+.usb-pending { background: #f59e0b; }
+.usb-wait { background: #0ea5e9; }
+.usb-unchecked { background: #f97316; }
+.usb-unchecked-solid { background: #f97316; }
+.usb-unverifiable { background: #6b7280; }
+.uds-box { margin-top: 12px; border: 2px dashed var(--border); background: var(--surface); border-radius: 16px; padding: 12px; }
+.uds-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.uds-title { font-size: 12px; font-weight: 800; }
+.uds-sentence { font-size: 12px; color: var(--dim); line-height: 1.7; margin: 4px 0 0; }
+.uds-photos { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.uds-photo-row { display: flex; align-items: center; gap: 8px; }
+.uds-when { font-size: 11px; color: var(--dim); }
 .pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
 .pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -1938,7 +1957,13 @@ div.kf-cell { cursor: default; }
     </div>
     <div class="card">
       <h2>🖼️ とった写真</h2>
+      <div id="photo-unit-section"></div>
       <div class="photo-grid" id="photo-grid"></div>
+      <div id="photo-done-banner" class="photo-done-banner" role="status">
+        <p class="photo-done-title">✅ 写真のアップロードが完了したよ！</p>
+        <p class="photo-done-name" id="photo-done-name"></p>
+        <button type="button" class="photo-done-close" onclick="hidePhotoDoneBanner()" aria-label="アップロード完了のお知らせを閉じる">とじる</button>
+      </div>
       <div class="photo-empty" id="photo-empty">まだ写真がありません</div>
     </div>
     <button class="nav-btn nav-logout" id="btn-photo-back">🏠 もどる</button>
@@ -8290,6 +8315,7 @@ function hw2AutoRowHtml(a, item) {
       var singleLabel = item.photoUnitLabel || (item.name + "（" + a.lessonDate + "の授業に向けた宿題）");
       var declare = !!item.photoUnitKey && (item.photoUnitKey.indexOf("homework:") === 0 || item.photoUnitKey.indexOf("scope:") === 0);
       html += hw2CameraButtonHtml(singleKey, singleLabel, declare);
+      if (MODE === "parent") html += sbUnitStateBadgesHtml(singleKey);
     }
   }
   html += hwCheckButtonHtml(a.lessonDate, { subject: a.subject, name: item.name }, done);
@@ -9451,7 +9477,12 @@ document.getElementById("photo-input").addEventListener("change", function (ev) 
         if (!blob) return { ok: false };
         return sbUploadProofPhoto(itemName, blob);
       }).then(function (res) {
-        if (res && res.ok) { saveLocal(res.path); return; }
+        if (res && res.ok) {
+          saveLocal(res.path);
+          var doneLabel = (typeof SB_PHOTO_UNIT !== "undefined" && SB_PHOTO_UNIT && SB_PHOTO_UNIT.unitLabel) || itemName;
+          showPhotoDoneBanner(doneLabel);
+          return;
+        }
         alert("写真を送れなかったよ。オンラインに戻ってから、もう一度撮ってね。");
       }, function () {
         alert("写真を送れなかったよ。オンラインに戻ってから、もう一度撮ってね。");
@@ -9465,6 +9496,7 @@ document.getElementById("photo-input").addEventListener("change", function (ev) 
 document.getElementById("btn-to-photo").addEventListener("click", function () {
   renderPhotoItems();
   renderPhotos();
+  if (typeof renderPhotoUnitSection === "function") renderPhotoUnitSection();
   showScreen("screen-photo");
 });
 document.getElementById("btn-photo-back").addEventListener("click", function () {
@@ -10159,7 +10191,7 @@ function renderRecords(state) {
       for (var no = 1; no <= (m.problem_count || 0); no++) { var r0 = prMatLatest(m, no); if (r0) { if (r0.status === "correct") okCount++; else ngCount++; } }
       h += "<p class='rec-scope-head'><span class='hw-subject' style='background:" + SUBJECT_COLORS[m.subject] + ";'>" + m.subject + "</span>" +
         "<span class='rec-scope-name'>" + escHtml(m.material_type || "") + "｜" + escHtml(m.title || "") + (m.week_label ? "（" + escHtml(m.week_label) + "）" : "") + "</span>" +
-        "<span class='rec-scope-count'>○ " + okCount + "こ" + (ngCount > 0 ? "<span class='rec-day-wrong'>× " + ngCount + "こ</span>" : "") + "</span></p><div class='rec-grid mats'>";
+        "<span class='rec-scope-count'>○ " + okCount + "こ" + (ngCount > 0 ? "<span class='rec-day-wrong'>× " + ngCount + "こ</span>" : "") + "</span>" + sbUnitStateBadgesHtml("material:" + m.id) + "</p><div class='rec-grid mats'>";
       for (var no2 = 1; no2 <= (m.problem_count || 0); no2++) {
         var r = prMatLatest(m, no2);
         h += recCellHtml(no2 + "番", r ? r.status : null, r ? !!r.critical : false, r ? recShortDate(r.date) : null,
@@ -11095,6 +11127,89 @@ function renderDailyHwStatus() {
   }).join("");
   html += "<p class='tp-more'>詳しいボードは「宿題」タブにあります。</p>";
   box.innerHTML = html;
+}
+
+
+/* ===== 写真・結果パネルの残り（バッチG） =====
+   P3: 撮影完了バナー（旧 UnitPhotoEntry の完了バナー。6秒で消える・とじるボタン）。
+   P6: 単位ごとの写真・判定状態（旧 UnitStateBadges／UnitDoneSection／ProofStatusChip）。
+   写真のサムネイルは proof_photos の初期同期に storage_path が含まれないため
+   出さず、状態チップと日時だけを出す。 */
+var PHOTO_BANNER_TIMER = null;
+function showPhotoDoneBanner(label) {
+  var banner = document.getElementById("photo-done-banner");
+  if (!banner) return;
+  var nameEl = document.getElementById("photo-done-name");
+  if (nameEl) nameEl.textContent = "「" + label + "」の写真が届きました。確認が終わると完了になるよ。";
+  banner.style.display = "block";
+  if (PHOTO_BANNER_TIMER) clearTimeout(PHOTO_BANNER_TIMER);
+  PHOTO_BANNER_TIMER = setTimeout(function () { hidePhotoDoneBanner(); }, 6000);
+}
+function hidePhotoDoneBanner() {
+  var banner = document.getElementById("photo-done-banner");
+  if (banner) banner.style.display = "none";
+  if (PHOTO_BANNER_TIMER) { clearTimeout(PHOTO_BANNER_TIMER); PHOTO_BANNER_TIMER = null; }
+}
+function sbProofUnitSummary(unitKey) {
+  var rows = (typeof SB_HW_PHOTOS !== "undefined" && SB_HW_PHOTOS) || [];
+  var mine = rows.filter(function (r) { return String(r.unit_key) === String(unitKey); });
+  if (!mine.length && !((typeof SB_DECLARED_UNITS !== "undefined" && SB_DECLARED_UNITS) || []).includes(unitKey)) return null;
+  var pending = 0, unchecked = 0, verified = false;
+  mine.forEach(function (r) {
+    if (r.status === "pending") pending += 1;
+    else if (r.status === "unchecked") unchecked += 1;
+    else if (r.status === "verified") verified = true;
+  });
+  return {
+    total: mine.length, pending: pending, unchecked: unchecked, verified: verified,
+    declared: ((typeof SB_DECLARED_UNITS !== "undefined" && SB_DECLARED_UNITS) || []).includes(unitKey),
+    photos: mine
+  };
+}
+function sbUnitStateBadgesHtml(unitKey) {
+  var u = sbProofUnitSummary(unitKey);
+  if (!u) return "";
+  var html = "";
+  if (u.verified) html += "<span class='usb-badge usb-done'>🏁 終わった（写真で確認済み）</span>";
+  if (!u.verified && u.pending > 0) html += "<span class='usb-badge usb-pending'>🕐 確認待ち</span>";
+  if (u.declared && u.total === 0) html += "<span class='usb-badge usb-wait'>🕐 写真待ち</span>";
+  if (!u.verified && u.unchecked > 0) html += "<span class='usb-badge usb-unchecked'>⚠️ 丸付けなし</span>";
+  return html;
+}
+function sbProofStatusChipHtml(status) {
+  if (status === "verified") return "<span class='usb-badge usb-done'>✅ 写真で確認済み</span>";
+  if (status === "unchecked") return "<span class='usb-badge usb-unchecked-solid'>丸付けなし</span>";
+  if (status === "unverifiable") return "<span class='usb-badge usb-unverifiable'>確認できませんでした</span>";
+  return "<span class='usb-badge usb-pending'>確認待ち</span>";
+}
+function sbUnitDoneSectionHtml(unitKey) {
+  var u = sbProofUnitSummary(unitKey);
+  var sentence;
+  if (u && u.verified) sentence = "写真で「やった＋答え合わせ済み」が確認できています（終わった単位です）。";
+  else if (u && u.pending > 0) sentence = "写真が届いています。確認待ちです（毎晩の確認で判定されます）。";
+  else if (u && u.unchecked > 0) sentence = "やったことは写真で確認できましたが、丸付けなしの写真があります。";
+  else if (u && u.declared) sentence = "「やった」宣言済みです。写真待ちです。";
+  else sentence = "まだ「やった」宣言がありません。";
+  var html = "<div class='uds-box'><div class='uds-head'><span class='uds-title'>🖼️ 写真で確認</span>" +
+    sbUnitStateBadgesHtml(unitKey) + "</div>" +
+    "<p class='uds-sentence'>" + sentence + "</p>";
+  if (u && u.photos.length) {
+    html += "<div class='uds-photos'>" + u.photos.map(function (p) {
+      var when = p.created_at ? fmtDateJP(String(p.created_at).slice(0, 10)) : "";
+      return "<div class='uds-photo-row'>" + sbProofStatusChipHtml(p.status) +
+        (when ? "<span class='uds-when'>" + when + "</span>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  return html + "</div>";
+}
+function renderPhotoUnitSection() {
+  var box = document.getElementById("photo-unit-section");
+  if (!box) return;
+  if (MODE !== "parent" || typeof SB_PHOTO_UNIT === "undefined" || !SB_PHOTO_UNIT) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = sbUnitDoneSectionHtml(SB_PHOTO_UNIT.unitKey);
 }
 
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
