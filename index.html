@@ -1324,6 +1324,54 @@ span.sl-cell-skip, span.sl-cell-future { background: #f1f5f9; }
 .sl-detail-close { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .sl-detail-meta { font-size: 11px; color: var(--dim); margin: 4px 0 8px; }
 .sl-detail-note { font-size: 12px; line-height: 1.7; background: #f8fafc; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+
+.kf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kf-head h2 { margin: 0; }
+.kf-nav { display: flex; align-items: center; gap: 4px; }
+.kf-nav-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); font-size: 16px; font-weight: 700; cursor: pointer; color: var(--text); }
+.kf-date { min-width: 96px; text-align: center; font-size: 13px; font-weight: 700; }
+.kf-period { font-size: 12px; color: var(--dim); margin: 4px 0 0; line-height: 1.6; }
+.kf-banner { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.kf-banner-title { font-size: 14px; font-weight: 800; color: #1f2a44; margin: 0; }
+.kf-banner-text { font-size: 12px; color: #5b6a8c; line-height: 1.6; margin: 2px 0 0; }
+.kf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.kf-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; border-radius: 16px; padding: 8px 4px; text-align: center; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit; }
+div.kf-cell { cursor: default; }
+.kf-wrong { background: #ef4444; color: #fff; border-color: #ef4444; }
+.kf-correct { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.kf-heat1 { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.kf-heat2 { background: #fecaca; color: #7f1d1d; border-color: #fca5a5; }
+.kf-heat3 { background: #fca5a5; color: #450a0a; border-color: #f87171; }
+.kf-no { font-size: 15px; font-weight: 800; line-height: 1; }
+.kf-mark { font-size: 14px; font-weight: 800; margin-top: 4px; line-height: 1; }
+.kf-correct .kf-mark { color: #059669; }
+.kf-crit { font-size: 9px; font-weight: 800; color: #ea580c; margin-top: 2px; }
+.kf-wrong .kf-crit { color: #ffedd5; }
+.kf-pat { font-size: 9px; font-weight: 700; color: #dc2626; margin-top: 2px; }
+.kf-crit-box { background: var(--bg); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.kf-crit-title { font-size: 12px; font-weight: 800; margin: 0; }
+.kf-crit-note { font-size: 11px; color: var(--dim); margin: 2px 0 0; }
+.kf-crit-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.kf-crit-btn { min-height: 40px; border-radius: 999px; padding: 0 12px; font-size: 11px; font-weight: 800; border: 2px solid #fb923c; background: var(--surface); color: #ea580c; cursor: pointer; }
+.kf-crit-btn.on { background: #f97316; color: #fff; }
+.kf-wrong-line { font-size: 11px; font-weight: 700; color: #dc2626; margin: 8px 0 0; }
+.kf-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.kf-bulk-btn { min-height: 48px; width: 100%; border: none; border-radius: 12px; background: #f97316; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #c2410c; font-family: inherit; }
+.kf-cheer { border-radius: 16px; padding: 12px; text-align: center; }
+.kf-cheer-perfect { background: #fffbeb; border: 2px solid #fcd34d; }
+.kf-cheer-done { background: #ecfdf5; border: 2px solid #6ee7b7; }
+.kf-cheer-title { font-size: 17px; font-weight: 800; color: #ea580c; margin: 0; }
+.kf-cheer-title2 { font-size: 15px; font-weight: 800; color: #047857; margin: 0; }
+.kf-cheer-text { font-size: 12px; font-weight: 700; color: #1f2a44; line-height: 1.6; margin: 4px 0 0; }
+.kf-progress-note { font-size: 11px; color: var(--dim); text-align: center; margin: 0; }
+.kf-parent-done { font-size: 12px; font-weight: 800; color: #059669; text-align: center; margin: 10px 0 0; }
+.kf-photo { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.kf-photo-label { font-size: 12px; font-weight: 800; }
+.kf-fold { display: flex; align-items: center; gap: 8px; }
+.kf-fold-text { flex: 1; font-size: 14px; font-weight: 800; color: #1f2a44; line-height: 1.5; }
+.kf-open-btn { min-height: 36px; border: none; border-radius: 999px; background: #f97316; color: #fff; font-size: 12px; font-weight: 800; padding: 0 14px; cursor: pointer; flex: none; }
+.kf-fold-row { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.kf-close-btn { min-height: 36px; border: none; border-radius: 999px; background: var(--surface); color: #ea580c; font-size: 12px; font-weight: 800; padding: 0 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
 .pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -1576,11 +1624,7 @@ span.sl-cell-skip, span.sl-cell-future { background: #f1f5f9; }
         <div id="today-todo-rows"></div>
       </div>
 
-      <div class="card" id="kiso-card">
-        <h2>🏃 基礎トレ（今日の分）</h2>
-        <div class="kiso-grid" id="kiso-grid"></div>
-        <p class="kiso-help">はじめは全部○。まちがえた問題だけタップして×にしてね。もう一度タップすると○にもどるよ。★は長押しで付け外し（クリティカルなミス用）。</p>
-      </div>
+      <div class="card" id="kiso-card"></div>
 
       <div class="card quest-targets-card">
         <h2>⚔️ 今日のクエスト</h2>
@@ -3594,7 +3638,7 @@ function nextPointsFor(db, k, status) {
 }
 function recordAttempt(db, k, kind, status, opts) {
   var pts = kind === "kiso" ? (status === "correct" ? 2 : 1) : nextPointsFor(db, k, status);
-  var att = { k: k, kind: kind, date: todayStr(), status: status, seq: db.seq++ };
+  var att = { k: k, kind: kind, date: (opts && opts.date) || todayStr(), status: status, seq: db.seq++ };
   if (opts && opts.critical) att.critical = true;
   if (opts && opts.mistakeType) att.mistakeType = opts.mistakeType;
   /* 「もどす」用に、適用前の状態の控えを取ってから記録する */
@@ -10679,6 +10723,184 @@ function slOpenDetail(key) {
 function slCloseDetail() {
   var box = document.getElementById("slot-detail");
   if (box) { box.style.display = "none"; box.innerHTML = ""; }
+}
+
+/* ===== 基礎トレ: 旧 KisoCard＋QuestKisoFold の方式へ作り替え（バッチF前半） =====
+   ・日付移動（‹ ›）つき。表示日の記録は attempts から日付ごとに再構成する。
+   ・子の操作: 番号タップで × の選択／解除を即記録（recordAttempt に opts.date を渡す）。
+     選ばなかった問題は「完了する」ボタンで ○ として一括記録する。
+   ・★クリティカルは × の問題だけに付けられる（旧 KisoCard と同じ行UI）。
+   ・その日の10問が全部記録済みなら、クエスト内と同じ折りたたみ要約になる。
+   ・写真入口は UnitPhotoEntry 相当（unitKey = kiso:日付）。 */
+var KISO_DATE = null;
+var KISO_FOLD_OPEN = false;
+function kisoShownDate() { return KISO_DATE || todayStr(); }
+function kisoRecordOn(date, no) {
+  var best = null;
+  DB.attempts.forEach(function (a) {
+    if (a.kind === "kiso" && a.k === "kiso:" + no && a.date === date) {
+      if (!best || a.seq > best.seq) best = a;
+    }
+  });
+  if (!best) return null;
+  return { status: best.status, critical: !!best.critical || !!(DB.kisoCritical && DB.kisoCritical[date + ":" + no]) };
+}
+function kisoPeriodWrongs(periodStart, no) {
+  var wrongs = 0;
+  var seen = {};
+  DB.attempts.forEach(function (a) {
+    if (a.kind !== "kiso" || a.k !== "kiso:" + no) return;
+    if (kisoPeriodStartOf(a.date) !== periodStart) return;
+    var prev = seen[a.date];
+    if (!prev || a.seq > prev.seq) seen[a.date] = a;
+  });
+  Object.keys(seen).forEach(function (d) { if (seen[d].status === "wrong") wrongs += 1; });
+  return wrongs;
+}
+function kisoHeatCls(wrongs) {
+  if (wrongs >= 3) return "kf-heat3";
+  if (wrongs === 2) return "kf-heat2";
+  if (wrongs === 1) return "kf-heat1";
+  return "";
+}
+function kisoSetRecord(no, status, critical) {
+  var date = kisoShownDate();
+  if (!DB.kisoCritical) DB.kisoCritical = {};
+  DB.kisoCritical[date + ":" + no] = !!critical;
+  recordAttempt(DB, "kiso:" + no, "kiso", status, { date: date, critical: !!critical });
+  renderApp();
+}
+function kisoToggleWrong(no) {
+  var rec = kisoRecordOn(kisoShownDate(), no);
+  if (rec && rec.status === "wrong") kisoSetRecord(no, "correct", false);
+  else kisoSetRecord(no, "wrong", rec ? rec.critical : false);
+}
+function kisoToggleCritical(no) {
+  var rec = kisoRecordOn(kisoShownDate(), no);
+  if (!rec || rec.status !== "wrong") return;
+  kisoSetRecord(no, "wrong", !rec.critical);
+}
+function kisoBulkComplete() {
+  var date = kisoShownDate();
+  for (var no = 1; no <= 10; no++) {
+    if (!kisoRecordOn(date, no)) {
+      recordAttempt(DB, "kiso:" + no, "kiso", "correct", { date: date, critical: false });
+    }
+  }
+  renderApp();
+}
+function kisoShiftDate(delta) {
+  KISO_DATE = addDaysStr(kisoShownDate(), delta);
+  renderApp();
+}
+function kisoPhotoEntry() {
+  var date = kisoShownDate();
+  var label = "基礎トレ " + fmtDateJP(date);
+  selectPhotoUnit("kiso:" + date, label, true);
+  selectPhotoItem(label);
+  renderPhotoItems();
+  renderPhotos();
+  showScreen("screen-photo");
+}
+function renderKisoGrid() {
+  var card = document.getElementById("kiso-card");
+  if (!card) return;
+  var date = kisoShownDate();
+  var isKid = MODE === "kid";
+  var byNo = {};
+  var doneCount = 0, wrongNos = [];
+  for (var no = 1; no <= 10; no++) {
+    var rec = kisoRecordOn(date, no);
+    byNo[no] = rec;
+    if (rec) { doneCount += 1; if (rec.status === "wrong") wrongNos.push(no); }
+  }
+  /* 折りたたみ（今日の分が全部終わったら要約だけ出す。旧 QuestKisoFold と同じ。
+     折りたたみは子モードのクエスト内だけの出し分けで、親モードでは常に全容を見せる） */
+  if (isKid && date === todayStr() && doneCount === 10 && !KISO_FOLD_OPEN) {
+    card.innerHTML = "<div class='kf-fold'>" +
+      "<span class='kf-fold-text'>" + (wrongNos.length === 0
+        ? "⭐ 基礎トレ：全問○で完了！🎉"
+        : "⭐ 基礎トレ：10問ぜんぶ記録した！（×" + wrongNos.length + "問はふくしゅうで直そう）") + "</span>" +
+      "<button type='button' class='kf-open-btn' onclick='KISO_FOLD_OPEN=true; renderKisoGrid();'>開く</button></div>";
+    return;
+  }
+  var period = kisoPeriodStartOf(date);
+  var periodLabel = (typeof sbPeriodLabel === "function") ? sbPeriodLabel(period) : period;
+  var patLabel = (typeof SB_KISO_PERIOD_LABELS !== "undefined" && SB_KISO_PERIOD_LABELS && SB_KISO_PERIOD_LABELS[period]) || "";
+  var html = "<div class='kf-head'><h2>基礎トレ（朝の10問）</h2>" +
+    "<div class='kf-nav'>" +
+    "<button type='button' class='kf-nav-btn' aria-label='前の日' onclick='kisoShiftDate(-1)'>‹</button>" +
+    "<span class='kf-date'>" + fmtDateJP(date) + "</span>" +
+    "<button type='button' class='kf-nav-btn' aria-label='次の日' onclick='kisoShiftDate(1)'>›</button>" +
+    "</div></div>";
+  if (isKid && date === todayStr() && doneCount === 10) {
+    html += "<div class='kf-fold-row'><button type='button' class='kf-close-btn' onclick='KISO_FOLD_OPEN=false; renderKisoGrid();'>折りたたむ</button></div>";
+  }
+  html += "<p class='kf-period'>パターン期間：" + escHtml(periodLabel) + (patLabel ? "「" + escHtml(patLabel) + "」" : "") + " ／ 記録済み " + doneCount + "／10問</p>";
+  if (isKid) {
+    html += "<div class='kf-banner'><p class='kf-banner-title'>基本は全部 ○ です</p>" +
+      "<p class='kf-banner-text'>×だった問題だけタップして選んでください。選ばなかった問題は○だったものとして記録します。</p></div>";
+  } else {
+    html += "<p class='kf-period'>基本は全部○として記録し、×だった問題だけを選ぶ形です。×は " + wrongNos.length + "問" +
+      (wrongNos.length > 0 ? "（" + wrongNos.join("・") + "番）" : "") + "です。</p>";
+  }
+  html += "<div class='kf-grid' role='group' aria-label='バツだった問題を選ぶ'>";
+  for (var n = 1; n <= 10; n++) {
+    (function (no) {
+      var rec = byNo[no];
+      var isWrong = rec && rec.status === "wrong";
+      var isCorrect = rec && rec.status === "correct";
+      var pw = kisoPeriodWrongs(period, no);
+      var heat = kisoHeatCls(pw);
+      var cls = "kf-cell" + (isWrong ? " kf-wrong" : heat ? " " + heat : isCorrect ? " kf-correct" : "");
+      var inner = "<span class='kf-no'>" + no + "番</span>" +
+        "<span class='kf-mark" + (isCorrect ? " kf-mark-ok" : "") + "'>" + (isWrong ? (isKid ? "× バツ" : "×") : isCorrect ? "○" : (isKid ? "○" : "○（未記録）")) + "</span>" +
+        (rec && rec.critical ? "<span class='kf-crit'>★クリティカル</span>" : "") +
+        (pw > 0 && !isWrong ? "<span class='kf-pat'>パターン×" + pw + "</span>" : "");
+      if (isKid) {
+        html += "<button type='button' class='" + cls + "' aria-label='" + no + "番 バツだった' aria-pressed='" + (isWrong ? "true" : "false") + "' onclick='kisoToggleWrong(" + no + ")'>" + inner + "</button>";
+      } else {
+        html += "<div class='" + cls + "'>" + inner + "</div>";
+      }
+    })(n);
+  }
+  html += "</div>";
+  if (isKid && wrongNos.length > 0) {
+    html += "<div class='kf-crit-box'><p class='kf-crit-title'>×だった問題：" + wrongNos.join("・") + "番</p>" +
+      "<p class='kf-crit-note'>クリティカルな間違い（絶対に復習したいもの）があれば ★ を付けてください。</p><div class='kf-crit-btns'>";
+    wrongNos.forEach(function (no) {
+      var rec = byNo[no];
+      html += "<button type='button' class='kf-crit-btn" + (rec.critical ? " on" : "") + "' aria-label='" + no + "番 クリティカルな間違い' aria-pressed='" + (rec.critical ? "true" : "false") + "' onclick='kisoToggleCritical(" + no + ")'>" + no + "番 ★クリティカル" + (rec.critical ? " ON" : "") + "</button>";
+    });
+    html += "</div></div>";
+  }
+  if (!isKid && wrongNos.length > 0) {
+    var anyCrit = wrongNos.some(function (no) { return byNo[no].critical; });
+    html += "<p class='kf-wrong-line'>×：" + wrongNos.join("・") + "番" + (anyCrit ? " ／ ★クリティカルあり" : "") + "</p>";
+  }
+  if (isKid) {
+    html += "<div class='kf-actions'>" +
+      "<button type='button' class='kf-bulk-btn' onclick='kisoBulkComplete()'>" +
+      (wrongNos.length === 0 ? "⭐ バツなし・全部○で完了する" : "選んだ×（" + wrongNos.length + "問）以外を○にして完了する") + "</button>";
+    if (doneCount === 10 && wrongNos.length === 0) {
+      html += "<div class='kf-cheer kf-cheer-perfect'><p class='kf-cheer-title'>🎉 全問正解！パーフェクト！</p>" +
+        "<p class='kf-cheer-text'>基礎トレ全問正解は、テストの計算で点を落とさない力になるよ。すごい！</p></div>";
+    }
+    if (doneCount === 10 && wrongNos.length > 0) {
+      html += "<div class='kf-cheer kf-cheer-done'><p class='kf-cheer-title2'>10問ぜんぶ記録できたね！おつかれさま ⭐</p>" +
+        "<p class='kf-cheer-text'>×" + wrongNos.length + "問は復習リストに入ったよ。直しておくと、テストでその分、点が取れるようになるよ。</p></div>";
+    }
+    if (doneCount > 0 && doneCount < 10) {
+      html += "<p class='kf-progress-note'>いま " + doneCount + "／10問 記録済み。上の「完了する」を押すと、残りも○で記録されます。</p>";
+    }
+    html += "</div>";
+    html += "<div class='kf-photo'><span class='kf-photo-label'>写真で確認</span>" +
+      "<button type='button' class='hw2-cam' onclick='kisoPhotoEntry()' aria-label='基礎トレの写真を撮る' title='基礎トレの写真を撮る'>📷</button></div>";
+  }
+  if (!isKid && doneCount === 10) {
+    html += "<p class='kf-parent-done'>この日は10問ぜんぶ記録済みです（×" + wrongNos.length + "問）</p>";
+  }
+  card.innerHTML = html;
 }
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
