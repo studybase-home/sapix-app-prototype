@@ -4854,6 +4854,21 @@ function renderQuestion() {
   if (qIndex >= list.length) qIndex = 0;
   var q = list[qIndex];
   qAnswered = false;
+  /* 単問表示用の要素は練習タブ作り替えでDOMから無くなった（現在の練習画面は
+     範囲リスト側が自前で描画する）。要素が無い環境では表示更新自体をスキップ
+     する。無防備に触ると null 落ちし、ログイン直後の enterApp まで止めて
+     しまうため、ここで必ず存在を確認してから触る。 */
+  var progressEl = document.getElementById("q-progress");
+  var sessionEl = document.getElementById("session-points");
+  var ptsEl = document.getElementById("q-points");
+  var promptEl = document.getElementById("q-prompt");
+  var ans = document.getElementById("q-answer");
+  var showAnswerBtn = document.getElementById("btn-show-answer");
+  var oxRowEl = document.getElementById("ox-row");
+  var fb = document.getElementById("q-feedback");
+  var nextBtnEl = document.getElementById("btn-next-q");
+  if (!progressEl || !sessionEl || !ptsEl || !promptEl || !ans ||
+      !showAnswerBtn || !oxRowEl || !fb || !nextBtnEl) return;
   var titleEl = document.getElementById("practice-title");
   if (titleEl) {
     if (sbPracticeQuestions && sbPracticeQuestions.length > 0) {
@@ -4864,10 +4879,9 @@ function renderQuestion() {
       titleEl.textContent = "✏️ 言葉ナビ 四字熟語（意味から）";
     }
   }
-  document.getElementById("q-progress").textContent = (qIndex + 1) + "／" + list.length + "問";
-  document.getElementById("session-points").textContent = "今日ためたポイント：" + todayItemPoints() + "点";
+  progressEl.textContent = (qIndex + 1) + "／" + list.length + "問";
+  sessionEl.textContent = "今日ためたポイント：" + todayItemPoints() + "点";
   var pts = nextPointsFor(DB, "item:" + q.id, "correct");
-  var ptsEl = document.getElementById("q-points");
   if (pts > 0) {
     ptsEl.textContent = "せいかいすると +" + pts + "点";
     ptsEl.classList.remove("zero");
@@ -4875,16 +4889,14 @@ function renderQuestion() {
     ptsEl.textContent = "+0点（ポイントは入らないよ）";
     ptsEl.classList.add("zero");
   }
-  document.getElementById("q-prompt").textContent = q.prompt;
-  var ans = document.getElementById("q-answer");
+  promptEl.textContent = q.prompt;
   ans.classList.remove("show");
   ans.innerHTML = "";
-  document.getElementById("btn-show-answer").style.display = MODE === "kid" ? "block" : "none";
-  document.getElementById("ox-row").classList.remove("show");
-  var fb = document.getElementById("q-feedback");
+  showAnswerBtn.style.display = MODE === "kid" ? "block" : "none";
+  oxRowEl.classList.remove("show");
   fb.classList.remove("show");
   fb.textContent = "";
-  document.getElementById("btn-next-q").style.display = "none";
+  nextBtnEl.style.display = "none";
 }
 var btnShowAnswer = document.getElementById("btn-show-answer");
 if (btnShowAnswer) btnShowAnswer.addEventListener("click", function () {
@@ -5765,9 +5777,12 @@ function enterApp(mode) {
   document.getElementById("parent-readonly-note").style.display = mode === "parent" ? "block" : "none";
   reviewIndex = 0;
   qIndex = 0;
-  renderApp();
-  renderQuestion();
+  /* 画面遷移を描画より先に行い、描画側で例外が出てもログイン完了
+     （アプリ画面への遷移）が阻害されないようにする。描画は1つずつ
+     try/catch で包み、片方の失敗がもう片方やタブ表示に波及しない形にする。 */
   showScreen("screen-app");
+  try { renderApp(); } catch (e) { /* 描画失敗でもログインは成立させる */ }
+  try { renderQuestion(); } catch (e) { /* 同上 */ }
   showTab("today");
 }
 
