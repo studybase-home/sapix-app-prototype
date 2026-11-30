@@ -1317,6 +1317,21 @@ span.sl-cell-reg, span.sl-cell-full, span.sl-cell-partial { color: #fff; }
 span.sl-cell-todo { background: #fee2e2; }
 span.sl-cell-skip, span.sl-cell-future { background: #f1f5f9; }
 .sl-detail-card { background: var(--surface); border: 2px solid #1f2a44; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.sl-photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.sl-photo-thumb { border: 2px solid #d9c9a8; border-radius: 10px; padding: 0; background: #fff; cursor: pointer; overflow: hidden; }
+.sl-photo-thumb img { display: block; width: 120px; height: 120px; object-fit: cover; }
+.sl-photo-loading { font-size: 12px; color: #4a3728; }
+.sl-photo-lightbox { position: fixed; inset: 0; background: rgba(31,42,68,.88); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; }
+.sl-photo-lightbox img { max-width: 96%; max-height: 84%; border-radius: 10px; background: #fff; }
+.sl-photo-close { background: #fff; color: #1f2a44; border: 2px solid #1f2a44; border-radius: 999px; padding: 8px 18px; font-weight: 800; cursor: pointer; }
+.mt-form { border: 2px dashed #d9c9a8; border-radius: 14px; padding: 12px; margin-top: 12px; background: #fffdf7; color: #4a3728; }
+.mt-form label { display: block; font-size: 12px; font-weight: 700; color: #4a3728; margin-top: 8px; }
+.mt-form input, .mt-form select, .mt-form textarea { width: 100%; box-sizing: border-box; border: 1.5px solid #d9c9a8; border-radius: 8px; padding: 8px; font-size: 14px; color: #1f2a44; background: #fff; }
+.mt-form-msg { font-size: 12px; color: #b91c1c; margin-top: 8px; }
+.mt-form-ok { font-size: 12px; color: #047857; margin-top: 8px; }
+.mt-diff-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.mt-diff-label { font-size: 12px; font-weight: 700; color: #4a3728; }
+
 .sl-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .sl-detail-title { font-size: 13px; font-weight: 800; line-height: 1.5; }
 .sl-detail-close { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; flex: none; }
@@ -1543,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261201-1</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261201-2</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -2313,6 +2328,11 @@ var SB_MATERIAL_DIFFS = null;      /* material_problem_difficulties の行 */
 var SB_ITEM_FIGURES = null;        /* item_id -> [storage_path,...]（item_figures） */
 var SB_GRADUATED_COUNT = null;     /* review_states.graduated_on／graduated から数えた卒業数 */
 var SB_ITEMS_TEST_ID_COUNT = 0;    /* test_id を持つ items の件数（取得確認用） */
+var SB_MATERIAL_SLOTS = null;      /* material_slots の行 */
+var SB_SLOT_SCANS = null;          /* slot_scans の行 */
+var SB_SLOT_PHOTOS = null;         /* slot_photos の行 */
+var SB_SLOT_BY_KEY = null;         /* slot_key -> slot_photos の行配列 */
+var SB_SLOT_PHOTO_URLS = {};       /* slot_photos.id -> 署名付きURL */
 
 /* テーブルをページングしながら全件取得する（item_attempts は7,500件超の
    ため、PostgREST の1回上限に当たらないよう range で刻む）。
@@ -2345,6 +2365,21 @@ function sbParseUnitLabel(label) {
   return { subject: "", name: main.replace(/\s+$/, "") };
 }
 
+function sbEnsureSlotPhotoUrls() {
+  var client = sbInit();
+  if (!client || !client.storage || !SB_SLOT_PHOTOS || SB_SLOT_PHOTOS.length === 0) return Promise.resolve(false);
+  var paths = SB_SLOT_PHOTOS.map(function (r) { return String(r.storage_path || ""); }).filter(function (x) { return !!x; });
+  if (paths.length === 0) return Promise.resolve(false);
+  return client.storage.from("slot-photos").createSignedUrls(paths, 3600).then(function (res) {
+    if (res && !res.error && res.data) {
+      var byPath = {};
+      res.data.forEach(function (d) { if (d && d.path && d.signedUrl) byPath[d.path] = d.signedUrl; });
+      SB_SLOT_PHOTOS.forEach(function (r) { var u = byPath[String(r.storage_path || "")]; if (u) SB_SLOT_PHOTO_URLS[Number(r.id)] = u; });
+      return true;
+    }
+    return false;
+  }, function () { return false; });
+}
 function sbLoadGameData() {
   var client = sbInit();
   if (!client || sbGameSynced) return;
@@ -2373,7 +2408,10 @@ function sbLoadGameData() {
     ["materials", "id,week_label,subject,material_type,title,problem_count,difficulty,note", ["id"]],
     ["material_records", "material_id,problem_no,status,critical,mistake_type,recorded_on", ["material_id", "problem_no"]],
     ["material_problem_difficulties", "material_id,problem_no,difficulty", ["material_id", "problem_no"]],
-    ["item_figures", "item_id,storage_path,sort_order", ["item_id", "sort_order"]]
+    ["item_figures", "item_id,storage_path,sort_order", ["item_id", "sort_order"]],
+    ["material_slots", "id,slot_key", ["id"]],
+    ["slot_scans", "slot_id,status,note", ["slot_id"]],
+    ["slot_photos", "id,slot_id,storage_path,created_at", ["id"]]
   ];
   Promise.all(specs.map(function (s) { return sbFetchTable(client, s[0], s[1], s[2]); }))
     .then(function (results) {
@@ -2420,6 +2458,9 @@ function sbApplyGameData(res) {
   var materialRecordRows = rows("material_records");
   var materialDiffRows = rows("material_problem_difficulties");
   var figureRows = rows("item_figures");
+  var slotDefRows = rows("material_slots");
+  var slotScanRows = rows("slot_scans");
+  var slotPhotoRows = rows("slot_photos");
   var declarationRows = rows("unit_declarations");
   var readQuizDefRows = rows("read_quizzes");
   var readQuizQuestionRows = rows("read_quiz_questions");
@@ -2820,6 +2861,32 @@ function sbApplyGameData(res) {
       SB_ITEMS_TEST_ID_COUNT = sbRemoteItems.filter(function (r) { return r && r.test_id != null; }).length;
     }
   } catch (e) {}
+
+  if (slotDefRows) { try { SB_MATERIAL_SLOTS = slotDefRows; } catch (e) {} }
+  if (slotScanRows) { try { SB_SLOT_SCANS = slotScanRows; } catch (e) {} }
+  if (slotPhotoRows) {
+    try {
+      SB_SLOT_PHOTOS = slotPhotoRows;
+      var keyBySlotId = {};
+      (slotDefRows || []).forEach(function (r) { keyBySlotId[Number(r.id)] = String(r.slot_key || ""); });
+      var byKey = {};
+      slotPhotoRows.forEach(function (r) {
+        var k = keyBySlotId[Number(r.slot_id)];
+        if (!k) return;
+        if (!byKey[k]) byKey[k] = [];
+        byKey[k].push(r);
+      });
+      SB_SLOT_BY_KEY = byKey;
+      applied = true;
+      sbEnsureSlotPhotoUrls().then(function (ok) {
+        if (!ok) return;
+        try {
+          if (typeof renderSlots === "function") renderSlots();
+          if (window.__slCurrentKey && typeof slOpenDetail === "function") slOpenDetail(window.__slCurrentKey);
+        } catch (e) {}
+      });
+    } catch (e) { /* この部分だけ失敗として他は続ける */ }
+  }
 
   if (supportRows && supportRows.length > 0) {
     try {
@@ -5325,6 +5392,7 @@ function prRowHtml(q, idx, scope) {
     }
   }
   h += "</div></div>";
+  if (MODE === "parent") h += itemParentButtonsHtml(q);
   if (isChoice) h += prChoiceHtml(q, name);
   if (answerOpen) h += prAnswerBoxHtml(q, isWrong || isCorrect || isFocus || answeredCorrect || answeredWrong);
   if (MODE === "kid" && isWrong) h += prWrongExtraHtml(q, name);
@@ -5482,6 +5550,265 @@ function prScopeListHtml(scopes) {
   });
   return h + "</div>";
 }
+/* ===== 問題・教材の登録／編集フォーム（おうちの人モードのみ） =====
+   書き込みは宿題セット編集と同じ直接書き込み方式（親ロールの認証付きREST）。
+   削除は学習記録が付いているものは実行せず、理由を表示する。 */
+var ITEM_CATEGORIES = {
+  "算数": ["類題", "計算ドリル", "その他"],
+  "国語": ["漢字", "言葉ナビ", "知の冒険", "コトノハ", "その他"],
+  "理科": ["ポイントチェック", "表の確認", "その他"],
+  "社会": ["デイリーステップ", "重要単語", "その他"]
+};
+var ITEM_SUBJECTS = ["算数", "国語", "理科", "社会"];
+var ITEM_DIFFICULTIES = ["基礎", "標準", "★★★"];
+var itemFormShow = false;
+var itemFormEditId = null;
+var itemFormMsg = "";
+var itemFormOk = "";
+var itemDeleteConfirmId = null;
+var MAT_TYPES = ["A教材", "B教材", "テキスト", "その他"];
+var matFormShow = false;
+var matFormMsg = "";
+var matFormOk = "";
+var matDeleteConfirmId = null;
+var matMsgTargetId = null;
+
+function itemRawById(id) {
+  var found = null;
+  (typeof sbRemoteItems !== "undefined" && sbRemoteItems ? sbRemoteItems : []).forEach(function (r) { if (Number(r.id) === Number(id)) found = r; });
+  return found;
+}
+function itemHasRecords(id) {
+  var st = prItemStats(id);
+  return st && st.attempts > 0;
+}
+function itemFormValidate(p) {
+  if (!p.title || p.title.length < 1 || p.title.length > 120) return "タイトルは1〜120字で入れてください。";
+  if (!p.prompt || p.prompt.length < 1 || p.prompt.length > 4000) return "問題文は1〜4000字で入れてください。";
+  if (!p.category || p.category.length < 1 || p.category.length > 40) return "種類を選んでください。";
+  if ((p.answer || "").length > 4000) return "こたえは4000字までです。";
+  if ((p.explanation || "").length > 4000) return "解説・ポイントは4000字までです。";
+  if ((p.week_label || "").length > 40) return "週・回は40字までです。";
+  return null;
+}
+function itemRebuildPractice() {
+  if (typeof sbRemoteItems === "undefined" || !sbRemoteItems) return;
+  var mapped = sbMapItemsToPractice(sbRemoteItems);
+  sbAllPracticeQuestions = mapped;
+  sbPracticeGroups = sbBuildPracticeGroups(mapped);
+}
+function itemFormOpenNew() { itemFormShow = true; itemFormEditId = null; itemFormMsg = ""; itemFormOk = ""; renderPractice(); }
+function itemFormOpenEdit(id) { itemFormShow = true; itemFormEditId = Number(id); itemFormMsg = ""; itemFormOk = ""; renderPractice(); }
+function itemFormCancel() { itemFormShow = false; itemFormEditId = null; renderPractice(); }
+function itemFormOnSubject() {
+  var subjEl = document.getElementById("itf-subject");
+  var catEl = document.getElementById("itf-category");
+  if (!subjEl || !catEl) return;
+  var cats = ITEM_CATEGORIES[subjEl.value] || ["その他"];
+  catEl.innerHTML = cats.map(function (c) { return "<option value='" + escHtml(c) + "'>" + escHtml(c) + "</option>"; }).join("");
+}
+function itemFormSectionHtml() {
+  if (MODE !== "parent") return "";
+  var h = "";
+  if (itemFormMsg) h += "<p class='mt-form-msg'>" + escHtml(itemFormMsg) + "</p>";
+  if (itemFormOk) h += "<p class='mt-form-ok'>" + escHtml(itemFormOk) + "</p>";
+  if (!itemFormShow) {
+    return h + "<div class='mt-form'><button type='button' class='pr-mat-open-btn' onclick='itemFormOpenNew()'>＋ 問題を追加</button></div>";
+  }
+  var cur = itemFormEditId != null ? itemRawById(itemFormEditId) : null;
+  var subj = cur ? String(cur.subject || "算数") : "算数";
+  var cats = (ITEM_CATEGORIES[subj] || ["その他"]).slice();
+  if (cur && cur.category && cats.indexOf(String(cur.category)) < 0) cats.push(String(cur.category));
+  var cat = cur ? String(cur.category || cats[0]) : cats[0];
+  var diff = cur ? String(cur.difficulty || "基礎") : "基礎";
+  var tests = (typeof SCORES_DATA !== "undefined" && SCORES_DATA) ? SCORES_DATA : [];
+  h += "<div class='mt-form'><p class='pr-mat-record-title'>" + (cur ? "問題を編集" : "問題を追加") + "</p>" +
+    "<label>教科</label><select id='itf-subject' onchange='itemFormOnSubject()'>" + ITEM_SUBJECTS.map(function (x) { return "<option value='" + x + "'" + (x === subj ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>" +
+    "<label>種類</label><select id='itf-category'>" + cats.map(function (x) { return "<option value='" + escHtml(x) + "'" + (x === cat ? " selected" : "") + ">" + escHtml(x) + "</option>"; }).join("") + "</select>" +
+    "<label>タイトル</label><input id='itf-title' value='" + escHtml(cur ? cur.title || "" : "") + "'>" +
+    "<label>問題文</label><textarea id='itf-prompt' rows='3'>" + escHtml(cur ? cur.prompt || "" : "") + "</textarea>" +
+    "<label>こたえ</label><textarea id='itf-answer' rows='2'>" + escHtml(cur ? cur.answer || "" : "") + "</textarea>" +
+    "<label>解説・ポイント（任意）</label><textarea id='itf-explanation' rows='2'>" + escHtml(cur ? cur.explanation || "" : "") + "</textarea>" +
+    "<label>難易度</label><select id='itf-difficulty'>" + ITEM_DIFFICULTIES.map(function (x) { return "<option value='" + x + "'" + (x === diff ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>" +
+    "<label>週・回（任意）</label><input id='itf-week' value='" + escHtml(cur ? cur.week_label || "" : "") + "'>" +
+    "<label>対策するテスト（任意）</label><select id='itf-test'><option value=''>指定なし</option>" + tests.map(function (t) { return "<option value='" + t.id + "'" + (cur && Number(cur.test_id) === Number(t.id) ? " selected" : "") + ">" + escHtml(t.name || "") + "</option>"; }).join("") + "</select>" +
+    "<div class='mt-diff-row'><button type='button' class='pr-mat-open-btn' onclick='itemFormSave()'>保存する</button>" +
+    "<button type='button' class='pr-mat-open-btn' onclick='itemFormCancel()'>やめる</button></div></div>";
+  return h;
+}
+function itemFormSave() {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { itemFormMsg = "ログインすると保存できます。"; itemFormOk = ""; renderPractice(); return; }
+  function v(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+  var testVal = v("itf-test");
+  var payload = {
+    subject: v("itf-subject"), category: v("itf-category"), title: v("itf-title").trim(),
+    prompt: v("itf-prompt"), answer: v("itf-answer"), explanation: v("itf-explanation"),
+    difficulty: v("itf-difficulty") || "基礎", week_label: v("itf-week").trim(),
+    test_id: testVal === "" ? null : Number(testVal)
+  };
+  var err = itemFormValidate(payload);
+  if (err) { itemFormMsg = err; itemFormOk = ""; renderPractice(); return; }
+  var done = function (res) {
+    if (res && res.error) { itemFormMsg = "保存できませんでした：" + res.error.message; itemFormOk = ""; renderPractice(); return; }
+    if (itemFormEditId != null) {
+      var old = itemRawById(itemFormEditId);
+      var row = { id: itemFormEditId, subject: payload.subject, category: payload.category, title: payload.title, prompt: payload.prompt, answer: payload.answer, explanation: payload.explanation, choices: old ? old.choices : null, week_label: payload.week_label, difficulty: payload.difficulty, sort_order: old ? old.sort_order : 0, test_id: payload.test_id };
+      if (typeof sbRemoteItems !== "undefined" && sbRemoteItems) {
+        for (var i = 0; i < sbRemoteItems.length; i++) if (Number(sbRemoteItems[i].id) === Number(row.id)) sbRemoteItems[i] = row;
+      }
+      itemFormOk = "変更しました ✓";
+    } else {
+      var nid = res && res.data && res.data[0] ? res.data[0].id : null;
+      if (nid != null && typeof sbRemoteItems !== "undefined" && sbRemoteItems) {
+        sbRemoteItems.push({ id: nid, subject: payload.subject, category: payload.category, title: payload.title, prompt: payload.prompt, answer: payload.answer, explanation: payload.explanation, choices: null, week_label: payload.week_label, difficulty: payload.difficulty, sort_order: 0, test_id: payload.test_id });
+      }
+      itemFormOk = "追加しました ✓";
+    }
+    itemFormMsg = ""; itemFormShow = false; itemFormEditId = null;
+    itemRebuildPractice();
+    renderPractice(); renderApp();
+  };
+  if (itemFormEditId != null) {
+    client.from("items").update(payload).eq("id", itemFormEditId).then(done, function () { itemFormMsg = "保存できませんでした。"; renderPractice(); });
+  } else {
+    client.from("items").insert(payload).select("id").then(done, function () { itemFormMsg = "保存できませんでした。"; renderPractice(); });
+  }
+}
+function itemDelete(id) {
+  id = Number(id);
+  if (itemHasRecords(id)) {
+    itemFormMsg = "この問題には学習記録が付いているため削除できません（記録は資産として残します）。";
+    itemFormOk = ""; itemDeleteConfirmId = null; renderPractice(); return;
+  }
+  if (itemDeleteConfirmId !== id) { itemDeleteConfirmId = id; itemFormMsg = ""; renderPractice(); return; }
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { itemFormMsg = "ログインすると削除できます。"; renderPractice(); return; }
+  client.from("item_figures").delete().eq("item_id", id).then(function () {
+    client.from("items").delete().eq("id", id).then(function (res) {
+      if (res && res.error) { itemFormMsg = "削除できませんでした：" + res.error.message; renderPractice(); return; }
+      if (typeof sbRemoteItems !== "undefined" && sbRemoteItems) {
+        for (var i = sbRemoteItems.length - 1; i >= 0; i--) if (Number(sbRemoteItems[i].id) === id) sbRemoteItems.splice(i, 1);
+      }
+      itemDeleteConfirmId = null; itemFormMsg = ""; itemFormOk = "削除しました ✓";
+      itemRebuildPractice();
+      renderPractice(); renderApp();
+    }, function () { itemFormMsg = "削除できませんでした。"; renderPractice(); });
+  }, function () { itemFormMsg = "削除できませんでした。"; renderPractice(); });
+}
+function itemParentButtonsHtml(q) {
+  if (MODE !== "parent") return "";
+  return "<div class='mt-diff-row'><button type='button' class='pr-mat-open-btn' onclick='itemFormOpenEdit(" + q.id + ")'>編集</button>" +
+    "<button type='button' class='pr-mat-open-btn' onclick='itemDelete(" + q.id + ")'>" + (itemDeleteConfirmId === Number(q.id) ? "本当に削除する" : "削除") + "</button></div>";
+}
+function matFormValidate(p) {
+  if (!p.title || p.title.length < 1 || p.title.length > 120) return "教材名・範囲は1〜120字で入れてください。";
+  if (!Number.isInteger(p.problem_count) || p.problem_count < 1 || p.problem_count > 200) return "問題数は1〜200の整数で入れてください。";
+  if ((p.week_label || "").length > 40) return "週・回は40字までです。";
+  return null;
+}
+function matHasRecords(id) {
+  id = Number(id);
+  var has = false;
+  (typeof SB_MATERIAL_RECORDS !== "undefined" && SB_MATERIAL_RECORDS ? SB_MATERIAL_RECORDS : []).forEach(function (r) { if (Number(r.material_id) === id) has = true; });
+  if (!has && typeof DB !== "undefined" && DB && DB.attempts) {
+    DB.attempts.forEach(function (a) { if (String(a.k || "").indexOf("material:" + id + ":") === 0) has = true; });
+  }
+  return has;
+}
+function matFormOpenNew() { matFormShow = true; matFormMsg = ""; matFormOk = ""; renderPractice(); }
+function matFormCancel() { matFormShow = false; renderPractice(); }
+function matFormSectionHtml() {
+  if (MODE !== "parent") return "";
+  var h = "";
+  if (matFormMsg && matMsgTargetId == null) h += "<p class='mt-form-msg'>" + escHtml(matFormMsg) + "</p>";
+  if (matFormOk) h += "<p class='mt-form-ok'>" + escHtml(matFormOk) + "</p>";
+  if (!matFormShow) {
+    return h + "<div class='mt-form'><button type='button' class='pr-mat-open-btn' onclick='matFormOpenNew()'>＋ 教材を追加</button></div>";
+  }
+  h += "<div class='mt-form'><p class='pr-mat-record-title'>教材を追加</p>" +
+    "<label>教科</label><select id='mtf-subject'>" + ITEM_SUBJECTS.map(function (x) { return "<option value='" + x + "'" + (x === "算数" ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>" +
+    "<label>教材の種類</label><select id='mtf-type'>" + MAT_TYPES.map(function (x) { return "<option value='" + x + "'" + (x === "B教材" ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>" +
+    "<label>教材名・範囲</label><input id='mtf-title' value=''>" +
+    "<label>週・回（任意）</label><input id='mtf-week' value=''>" +
+    "<label>問題数</label><input id='mtf-count' type='number' min='1' max='200' value='10'>" +
+    "<label>難易度（教材全体の目安）</label><select id='mtf-difficulty'>" + ITEM_DIFFICULTIES.map(function (x) { return "<option value='" + x + "'>" + x + "</option>"; }).join("") + "</select>" +
+    "<div class='mt-diff-row'><button type='button' class='pr-mat-open-btn' onclick='matFormSave()'>保存する</button>" +
+    "<button type='button' class='pr-mat-open-btn' onclick='matFormCancel()'>やめる</button></div></div>";
+  return h;
+}
+function matFormSave() {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { matFormMsg = "ログインすると保存できます。"; matMsgTargetId = null; renderPractice(); return; }
+  function v(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+  var payload = {
+    week_label: v("mtf-week").trim(), subject: v("mtf-subject"), material_type: v("mtf-type"),
+    title: v("mtf-title").trim(), problem_count: Number(v("mtf-count")), difficulty: v("mtf-difficulty") || "基礎", note: ""
+  };
+  var err = matFormValidate(payload);
+  if (err) { matFormMsg = err; matMsgTargetId = null; matFormOk = ""; renderPractice(); return; }
+  client.from("materials").insert(payload).select("id").then(function (res) {
+    if (res && res.error) { matFormMsg = "保存できませんでした：" + res.error.message; matMsgTargetId = null; renderPractice(); return; }
+    var nid = res && res.data && res.data[0] ? res.data[0].id : null;
+    if (nid != null) {
+      if (typeof SB_MATERIALS === "undefined" || !SB_MATERIALS) SB_MATERIALS = [];
+      SB_MATERIALS.push({ id: nid, week_label: payload.week_label, subject: payload.subject, material_type: payload.material_type, title: payload.title, problem_count: payload.problem_count, difficulty: payload.difficulty, note: "" });
+    }
+    matFormMsg = ""; matFormOk = "追加しました ✓"; matFormShow = false;
+    renderPractice(); renderApp();
+  }, function () { matFormMsg = "保存できませんでした。"; matMsgTargetId = null; renderPractice(); });
+}
+function matDelete(id) {
+  id = Number(id);
+  if (matHasRecords(id)) {
+    matFormMsg = "この教材には学習記録が付いているため削除できません（記録は資産として残します）。";
+    matMsgTargetId = id; matFormOk = ""; matDeleteConfirmId = null; renderPractice(); return;
+  }
+  if (matDeleteConfirmId !== id) { matDeleteConfirmId = id; matFormMsg = ""; matMsgTargetId = null; renderPractice(); return; }
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { matFormMsg = "ログインすると削除できます。"; matMsgTargetId = null; renderPractice(); return; }
+  var chain = function (table) { return client.from(table).delete().eq("material_id", id); };
+  chain("material_records").then(function () {
+    return chain("material_problem_difficulties");
+  }).then(function () {
+    return chain("material_problems");
+  }).then(function () {
+    return client.from("materials").delete().eq("id", id);
+  }).then(function (res) {
+    if (res && res.error) { matFormMsg = "削除できませんでした：" + res.error.message; matMsgTargetId = id; renderPractice(); return; }
+    if (typeof SB_MATERIALS !== "undefined" && SB_MATERIALS) {
+      for (var i = SB_MATERIALS.length - 1; i >= 0; i--) if (Number(SB_MATERIALS[i].id) === id) SB_MATERIALS.splice(i, 1);
+    }
+    if (typeof SB_MATERIAL_DIFFS !== "undefined" && SB_MATERIAL_DIFFS) {
+      for (var j = SB_MATERIAL_DIFFS.length - 1; j >= 0; j--) if (Number(SB_MATERIAL_DIFFS[j].material_id) === id) SB_MATERIAL_DIFFS.splice(j, 1);
+    }
+    matDeleteConfirmId = null; matFormMsg = ""; matMsgTargetId = null; matFormOk = "削除しました ✓";
+    renderPractice(); renderApp();
+  }, function () { matFormMsg = "削除できませんでした。"; matMsgTargetId = id; renderPractice(); });
+}
+function prMatSetDiff(id, no, diff) {
+  var client = (typeof sbInit === "function") ? sbInit() : null;
+  if (!client) { matFormMsg = "ログインすると変更できます。"; matMsgTargetId = Number(id); renderPractice(); return; }
+  client.from("material_problem_difficulties").upsert({ material_id: Number(id), problem_no: Number(no), difficulty: diff }, { onConflict: "material_id,problem_no" }).then(function (res) {
+    if (res && res.error) { matFormMsg = "難易度を保存できませんでした：" + res.error.message; matMsgTargetId = Number(id); renderPractice(); return; }
+    if (typeof SB_MATERIAL_DIFFS === "undefined" || !SB_MATERIAL_DIFFS) SB_MATERIAL_DIFFS = [];
+    var found = false;
+    SB_MATERIAL_DIFFS.forEach(function (d) { if (Number(d.material_id) === Number(id) && Number(d.problem_no) === Number(no)) { d.difficulty = diff; found = true; } });
+    if (!found) SB_MATERIAL_DIFFS.push({ material_id: Number(id), problem_no: Number(no), difficulty: diff });
+    matFormMsg = ""; matMsgTargetId = null;
+    renderPractice(); renderApp();
+  }, function () { matFormMsg = "難易度を保存できませんでした。"; matMsgTargetId = Number(id); renderPractice(); });
+}
+function prMatSetDiffIdx(id, no, idx) { var d = ITEM_DIFFICULTIES[Number(idx)]; if (d) prMatSetDiff(id, no, d); }
+function matDiffButtonsHtml(m, sel) {
+  var cur = prMatDiff(m, sel);
+  var h = "<div class='mt-diff-row'><span class='mt-diff-label'>" + sel + "番の難易度" + (cur ? "（いま：" + escHtml(cur) + "）" : "") + "</span>";
+  ITEM_DIFFICULTIES.forEach(function (d, idx) {
+    h += "<button type='button' class='pr-mat-open-btn' onclick='prMatSetDiffIdx(" + m.id + ", " + sel + ", " + idx + ")'>" + d + "</button>";
+  });
+  return h + "</div>";
+}
+
 /* ---- 教材セクション（練習タブ内） ---- */
 function prMatLatest(m, no) {
   var rec = null;
@@ -5538,6 +5865,7 @@ function prMaterialsHtml() {
   if (mats.length === 0) {
     h += "<div class='card pr-empty-card'><p class='small-note'>教材はまだ登録されていません。毎週の教材（A教材・B教材）が届いたら、" +
       (MODE === "parent" ? "おうちの人が登録します。問題数だけ入れれば、番号ごとに「解けた・解けなかった」を記録できます。" : "おうちの人に登録してもらおう。") + "</p></div>";
+    if (MODE === "parent") h += matFormSectionHtml();
     return h;
   }
   mats.forEach(function (m) {
@@ -5554,7 +5882,9 @@ function prMaterialsHtml() {
       (m.week_label ? "<span class='pr-mat-chip'>" + escHtml(m.week_label) + "</span>" : "") +
       (m.difficulty ? prDiffBadge(m.difficulty) : "") +
       "<span class='pr-mat-count'>できた " + done + "／" + (m.problem_count || 0) + "問</span>" +
-      "<button type='button' class='pr-mat-open-btn' onclick='prMatToggle(" + m.id + ")'>" + (open ? "▲ とじる" : "▼ ひらく") + "</button></div>";
+      "<button type='button' class='pr-mat-open-btn' onclick='prMatToggle(" + m.id + ")'>" + (open ? "▲ とじる" : "▼ ひらく") + "</button>" +
+      (MODE === "parent" ? "<button type='button' class='pr-mat-open-btn' onclick='matDelete(" + m.id + ")'>" + (matDeleteConfirmId === Number(m.id) ? "本当に削除する" : "削除") + "</button>" : "") + "</div>" +
+      (MODE === "parent" && matFormMsg && matMsgTargetId === Number(m.id) ? "<p class='mt-form-msg'>" + escHtml(matFormMsg) + "</p>" : "");
     if (open) {
       h += "<div class='pr-mat-grid'>";
       for (var no = 1; no <= (m.problem_count || 0); no++) {
@@ -5582,12 +5912,14 @@ function prMaterialsHtml() {
           h += "</div>";
         } else {
           h += "<p class='small-note'>おうちの人モードでは記録できません。記録は虎太郎モードで付けます。</p>";
+          h += matDiffButtonsHtml(m, sel);
         }
         h += "</div>";
       }
     }
     h += "</div>";
   });
+  if (MODE === "parent") h += matFormSectionHtml();
   return h;
 }
 function renderPractice() {
@@ -5618,6 +5950,7 @@ function renderPractice() {
   } else {
     h += "<p class='pr-banner-kid'>範囲を選ぶと問題が一気に並ぶよ。画面を見ながらノートにまとめて書いて、あとから答え合わせと記録をしよう！ ⭐</p>";
   }
+  if (MODE === "parent") h += itemFormSectionHtml();
   h += "<div class='pr-chip-row'>" + ["すべて"].concat(PR_SUBJECTS).map(function (s) {
     var on = prSubject === s;
     var style = on && s !== "すべて" ? " style='background:" + (SUBJECT_COLORS[s] || "#1f2a44") + "'" : "";
@@ -10849,12 +11182,27 @@ function slOpenDetail(key) {
   SLOTS_FULL.forEach(function (s) { if (s.key === key) slot = s; });
   if (!slot) return;
   var pres = SL_CELL_PRES[slCellState(slot)];
+  window.__slCurrentKey = key;
+  var slotPhotos = (typeof SB_SLOT_BY_KEY !== "undefined" && SB_SLOT_BY_KEY && SB_SLOT_BY_KEY[key]) ? SB_SLOT_BY_KEY[key] : [];
+  var photoHtml = "";
+  if (slotPhotos.length > 0) {
+    photoHtml = "<div class='sl-photo-grid'>" + slotPhotos.map(function (ph) {
+      var u = (typeof SB_SLOT_PHOTO_URLS !== "undefined" && SB_SLOT_PHOTO_URLS) ? SB_SLOT_PHOTO_URLS[Number(ph.id)] : null;
+      if (u) return "<button type='button' class='sl-photo-thumb' onclick='slPhotoZoom(this.getAttribute(\"data-url\"))' data-url='" + escHtml(u) + "'><img src='" + escHtml(u) + "' alt='教材の写真'></button>";
+      return "<span class='sl-photo-loading'>写真を読み込み中…</span>";
+    }).join("") + "</div>";
+    var anyMissing = slotPhotos.some(function (ph) { return !(typeof SB_SLOT_PHOTO_URLS !== "undefined" && SB_SLOT_PHOTO_URLS && SB_SLOT_PHOTO_URLS[Number(ph.id)]); });
+    if (anyMissing && typeof sbEnsureSlotPhotoUrls === "function") {
+      sbEnsureSlotPhotoUrls().then(function (ok) { if (ok && window.__slCurrentKey === key) slOpenDetail(key); });
+    }
+  }
   box.style.display = "";
   box.innerHTML = "<div class='sl-detail-card'>" +
     "<div class='sl-detail-head'><span class='sl-detail-title'>" + escHtml(slTitle(slot)) + "</span>" +
     "<button type='button' class='sl-detail-close' onclick='slCloseDetail()'>✕</button></div>" +
     "<p class='sl-detail-meta'>" + fmtDateJP(slDateOf(slot)) + "・状態：" + pres.label + (slot.photos ? "・写真" + slot.photos + "枚" : "") + "</p>" +
     (slot.note ? "<div class='sl-detail-note'>" + escHtml(slot.note).replace(/\n/g, "<br>") + "</div>" : "<p class='sl-note'>メモはありません。</p>") +
+    photoHtml +
     "<p class='sl-note'>状態の変更や写真の追加は、いまはMuse側で取り込みとあわせて行っています。</p>" +
     "</div>";
   box.scrollIntoView({ block: "nearest" });
@@ -10862,6 +11210,20 @@ function slOpenDetail(key) {
 function slCloseDetail() {
   var box = document.getElementById("slot-detail");
   if (box) { box.style.display = "none"; box.innerHTML = ""; }
+  window.__slCurrentKey = null;
+}
+function slPhotoZoom(url) {
+  if (!url) return;
+  slPhotoCloseZoom();
+  var ov = document.createElement("div");
+  ov.id = "sl-photo-lightbox";
+  ov.className = "sl-photo-lightbox";
+  ov.innerHTML = "<img src='" + escHtml(url) + "' alt='教材の写真（拡大）'><button type='button' class='sl-photo-close' onclick='slPhotoCloseZoom()'>とじる</button>";
+  document.body.appendChild(ov);
+}
+function slPhotoCloseZoom() {
+  var ov = document.getElementById("sl-photo-lightbox");
+  if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
 }
 
 /* ===== 基礎トレ: 旧 KisoCard＋QuestKisoFold の方式へ作り替え（バッチF前半） =====
