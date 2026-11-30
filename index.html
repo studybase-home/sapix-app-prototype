@@ -1290,6 +1290,40 @@ button.rec-cell { cursor: pointer; }
 .pv-recent-label { flex: 1; font-size: 12px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pv-recent-mark { font-size: 14px; font-weight: 900; }
 
+
+.sl-intro { font-size: 12px; line-height: 1.7; color: var(--dim); margin: 0 0 6px; }
+.sl-sum-line { font-size: 13px; font-weight: 700; margin: 6px 0 2px; }
+.sl-alert-red { font-size: 12px; font-weight: 800; color: #dc2626; margin: 2px 0; }
+.sl-alert-amber { font-size: 12px; font-weight: 800; color: #d97706; margin: 2px 0; }
+.sl-alert-green { font-size: 12px; font-weight: 800; color: #059669; margin: 2px 0; }
+.sl-sec-title { font-size: 14px; font-weight: 800; margin: 0 0 8px; }
+.sl-note { font-size: 11px; color: var(--dim); line-height: 1.6; margin: 0 0 8px; }
+.sl-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sl-table thead th { background: #1f2a44; color: #fff; font-size: 10px; font-weight: 800; padding: 6px 1px; line-height: 1.3; }
+.sl-table tbody tr { border-top: 1px solid var(--border); }
+.sl-th-row { text-align: left; font-size: 11px; font-weight: 800; padding: 5px 4px; vertical-align: middle; background: var(--surface); }
+.sl-row-sub { font-size: 9px; color: var(--dim); font-weight: 600; }
+.sl-td { padding: 2px; text-align: center; }
+.sl-cell { width: 100%; min-height: 30px; border: none; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px 0; }
+.sl-cell-reg { background: #059669; color: #fff; }
+.sl-cell-full { background: #0284c7; color: #fff; }
+.sl-cell-partial { background: #f59e0b; color: #fff; }
+.sl-cell-todo { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.sl-cell-future { background: var(--surface); color: var(--dim); border: 1px solid var(--border); }
+.sl-cell-skip { background: #f1f5f9; color: #94a3b8; }
+.sl-card { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; background: var(--surface); }
+.sl-card-title { font-size: 12px; font-weight: 700; line-height: 1.5; }
+.sl-card-meta { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.sl-card-state { font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+span.sl-cell-reg, span.sl-cell-full, span.sl-cell-partial { color: #fff; }
+span.sl-cell-todo { background: #fee2e2; }
+span.sl-cell-skip, span.sl-cell-future { background: #f1f5f9; }
+.sl-detail-card { background: var(--surface); border: 2px solid #1f2a44; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.sl-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.sl-detail-title { font-size: 13px; font-weight: 800; line-height: 1.5; }
+.sl-detail-close { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; flex: none; }
+.sl-detail-meta { font-size: 11px; color: var(--dim); margin: 4px 0 8px; }
+.sl-detail-note { font-size: 12px; line-height: 1.7; background: #f8fafc; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 .pr-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 16px; }
 .pr-note { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pr-scope-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -1758,9 +1792,10 @@ button.rec-cell { cursor: pointer; }
     <!-- ===== 教材（おうちの人専用） ===== -->
     <div class="tab-panel" id="tab-slots">
       <div class="card parent">
-        <h2>🗂️ 教材の枠</h2>
-        <div id="slots-list"></div>
-        <p class="snapshot-note">教材枠の状態は11月29日時点のスナップショットです。</p>
+        <h2>教材</h2>
+        <p class="sl-intro">縦が週（D番号と常設の教材）、横が教材種別の表です。セルをタップすると、その教材の詳細（スキャン状況・欠けているページのメモ）が開きます。</p>
+        <p class="sl-intro">入力対象は、前回のテスト範囲（デイリーサピックスD24以降・2026年10月1日以降の授業日分）と、実施済みテストの「テスト問題」の枠です。D20〜D23（2026年9月分）は表の下に「入力対象外」として残し、基礎力トレーニング9月号は表の中で「対象外」と表示します。件数や警告には含めません。</p>
+        <div id="slots-summary"></div>
       </div>
       <div class="card parent">
         <h2>📥 取り込みの依頼</h2>
@@ -1771,6 +1806,14 @@ button.rec-cell { cursor: pointer; }
         </div>
         <p class="small-note" style="text-align:left;" id="slot-request-status"></p>
       </div>
+      <div class="card parent" id="slots-unsorted" style="display:none"></div>
+      <div class="card parent">
+        <h3 class="sl-sec-title">教材表（週 × 教材種別）</h3>
+        <div id="slots-matrix"></div>
+      </div>
+      <div class="card parent" id="slots-testpapers" style="display:none"></div>
+      <div class="card parent" id="slots-leftover" style="display:none"></div>
+      <div id="slot-detail" style="display:none"></div>
     </div>
 
     <!-- ===== 進捗（おうちの人専用） ===== -->
@@ -10445,6 +10488,198 @@ function pvSaveKisoLabel(periodStart) {
 function pvKisoExampleOpen(periodStart, no) { pvKisoExample = { periodStart: periodStart, no: no }; renderProgress(computeGameState(DB)); }
 function pvKisoExampleClose() { pvKisoExample = null; renderProgress(computeGameState(DB)); }
 
+
+/* ===== 教材タブ: 旧 SlotsView の表（週×教材種別）構成へ作り替え（バッチE後半） =====
+   データは端末内の SLOTS_FULL（key=日付:種別 / status / note / photos）。
+   枠の状態変更・写真の追加は書き込み経路が無いため、詳細は閲覧のみ。
+   枠の写真の実体表示は slot_photos の初期同期対象化が前提のため未表示。 */
+var SLOT_COLUMNS2 = [
+  { id: "sansu-b", short: "算数B", full: "算数B教材" },
+  { id: "sansu-a", short: "算数A", full: "算数A教材" },
+  { id: "rika", short: "理科", full: "理科テキスト" },
+  { id: "kokugo", short: "国語", full: "国語テキスト" },
+  { id: "daily-step", short: "社会", full: "デイリーステップ（社会）" },
+  { id: "kiso", short: "基礎トレ", full: "基礎力トレーニング" },
+  { id: "kotoba-navi", short: "言葉ナビ", full: "言葉ナビ" }
+];
+var SLOT_LESSON_COLS = { "sansu-b": 1, "sansu-a": 1, "rika": 1, "kokugo": 1, "daily-step": 1 };
+function slSuffix(slot) { return slot.key.slice(slot.key.indexOf(":") + 1); }
+function slDateOf(slot) { return slot.key.slice(0, slot.key.indexOf(":")); }
+function slTitle(slot) {
+  var note = (slot.note || "").trim();
+  if (note) {
+    var first = note.split("\n")[0].split("。")[0].trim();
+    if (first) return first.length > 60 ? first.slice(0, 60) + "…" : first;
+  }
+  var col = SLOT_COLUMNS2.filter(function (c) { return c.id === slSuffix(slot); })[0];
+  return (col ? col.full : slSuffix(slot)) + "（" + fmtDateJP(slDateOf(slot)) + "）";
+}
+/* D番号はメモ冒頭の教材番号（430-24・41B-30 等）の末尾から取る（先頭3行まで）。
+   日付（2026-11-28 等）を誤って拾わないよう、番号は「3桁」か「2桁＋英字」の形だけを対象にする。 */
+function slDno(slot) {
+  var head = (slot.note || "").split("\n").slice(0, 3).join(" ");
+  var m = /(?:^|[^\d])(\d{3}|\d{2}[A-Z])-(\d{1,2})(?=[「・\s（(]|$)/.exec(head);
+  if (m) { var n = parseInt(m[2], 10); if (n >= 20 && n <= 40) return n; }
+  return null;
+}
+/* 授業日→D番号の対応表。番号が取れた枠をアンカーにし、取れない授業日は
+   「1つのDに授業日2日」の並びで前後のアンカーから補う。 */
+function slBuildDateDno(slots) {
+  var map = {};
+  slots.forEach(function (s) { var d = slDno(s); if (d) map[slDateOf(s)] = d; });
+  var dateSet = {};
+  slots.forEach(function (s) { if (SLOT_LESSON_COLS[slSuffix(s)]) dateSet[slDateOf(s)] = 1; });
+  var dates = Object.keys(dateSet).sort();
+  var curD = null, used = 0;
+  dates.forEach(function (dt) {
+    if (map[dt]) {
+      if (map[dt] !== curD) { curD = map[dt]; used = 1; }
+      else used += 1;
+      return;
+    }
+    if (curD === null) { curD = 24; used = 1; }
+    else if (used >= 2) { curD += 1; used = 1; }
+    else used += 1;
+    map[dt] = curD;
+  });
+  return map;
+}
+function slCellState(slot) {
+  if (slDateOf(slot) < "2026-10-01") return "out";
+  if (slot.status === "partial") return "partial";
+  if ((slot.photos || 0) > 0) return "registered";
+  if (slot.status === "full") return "full";
+  if (slSuffix(slot) === "sansu-a") return "skip";
+  var now = new Date();
+  var home = slDateOf(slot) < todayStr() || (slDateOf(slot) === todayStr() && now.getHours() >= 20);
+  return home ? "todo" : "future";
+}
+var SL_CELL_PRES = {
+  registered: { cls: "sl-cell-reg", main: "◎", label: "完了（写真登録済み）" },
+  full: { cls: "sl-cell-full", main: "◎", label: "完了（スキャン済み・写真はまだ）" },
+  partial: { cls: "sl-cell-partial", main: "△", label: "一部のみ（欠けあり）" },
+  todo: { cls: "sl-cell-todo", main: "未", label: "未（家にあるはず）" },
+  future: { cls: "sl-cell-future", main: "未", label: "未（予定）" },
+  skip: { cls: "sl-cell-skip", main: "—", label: "対象外（取り込まない）" },
+  out: { cls: "sl-cell-skip", main: "—", label: "対象外" }
+};
+function slCardHtml(slot) {
+  var st = slCellState(slot);
+  var pres = SL_CELL_PRES[st];
+  return "<div class='sl-card' onclick='slOpenDetail(\"" + escHtml(slot.key) + "\")'>" +
+    "<div class='sl-card-title'>" + escHtml(slTitle(slot)) + "</div>" +
+    "<div class='sl-card-meta'>" + fmtDateJP(slDateOf(slot)) + "・<span class='" + pres.cls + " sl-card-state'>" + pres.main + " " + pres.label + "</span>" +
+    (slot.photos ? "・写真" + slot.photos + "枚" : "") + "</div></div>";
+}
+function renderSlots() {
+  var sumBox = document.getElementById("slots-summary");
+  var unsBox = document.getElementById("slots-unsorted");
+  var matBox = document.getElementById("slots-matrix");
+  if (!sumBox || !matBox) return;
+  var slots = SLOTS_FULL.slice();
+  var unsorted = null;
+  var target = [];
+  slots.forEach(function (s) {
+    if (s.key === "unsorted" || slSuffix(s) === "unsorted") unsorted = s;
+    else target.push(s);
+  });
+  var inScope = target.filter(function (s) { return slDateOf(s) >= "2026-10-01"; });
+  var nRegistered = inScope.filter(function (s) { return (s.photos || 0) > 0 && s.status !== "partial"; }).length;
+  var nFull = inScope.filter(function (s) { return (s.photos || 0) === 0 && s.status === "full"; }).length;
+  var nPartial = inScope.filter(function (s) { return s.status === "partial"; }).length;
+  var nTodoHome = inScope.filter(function (s) { return slCellState(s) === "todo"; }).length;
+  var nSkip = inScope.filter(function (s) { return slCellState(s) === "skip"; }).length;
+  var nTodoFuture = inScope.length - nRegistered - nFull - nPartial - nTodoHome - nSkip;
+  var sum = "<p class='sl-sum-line'>登録済み " + nRegistered + "件／スキャン済み " + nFull + "件／一部のみ " + nPartial + "件／まだ " + (nTodoHome + nTodoFuture) + "件" +
+    (nSkip > 0 ? "／算数A（取り込まない） " + nSkip + "件" : "") + "</p>";
+  if (nTodoHome > 0) sum += "<p class='sl-alert-red'>家にあるはず（授業日の20時を過ぎた）教材で「まだ」が " + nTodoHome + "件あります。表の赤いセルです。</p>";
+  if (nPartial > 0) sum += "<p class='sl-alert-amber'>一部のみ（欠けあり）が " + nPartial + "件あります。セルを開くと、欠けているページのメモが見られます。</p>";
+  if (nTodoHome === 0 && nPartial === 0 && inScope.length > 0) sum += "<p class='sl-alert-green'>家にあるはずの教材は、スキャン・登録とも完了しています。</p>";
+  sumBox.innerHTML = sum;
+  if (unsBox) {
+    if (unsorted) { unsBox.style.display = ""; unsBox.innerHTML = "<h3 class='sl-sec-title'>仕分け前</h3>" + slCardHtml(unsorted); }
+    else { unsBox.style.display = "none"; unsBox.innerHTML = ""; }
+  }
+  // 週×種別マトリクス
+  var dateDno = slBuildDateDno(target);
+  var byD = {}, standing = [], testPapers = [], leftover = [];
+  target.forEach(function (s) {
+    var suffix = slSuffix(s);
+    if (suffix === "test-paper") { testPapers.push(s); return; }
+    var isCol = SLOT_COLUMNS2.some(function (c) { return c.id === suffix; });
+    if (!isCol) { leftover.push(s); return; }
+    if (SLOT_LESSON_COLS[suffix]) {
+      var dno = slDno(s) || dateDno[slDateOf(s)] || null;
+      if (!dno || dno < 24) { leftover.push(s); return; }
+      if (!byD[dno]) byD[dno] = { label: "D" + dno, dates: {}, cells: {} };
+      byD[dno].dates[slDateOf(s)] = 1;
+      byD[dno].cells[suffix] = s;
+    } else if (suffix === "kiso") {
+      standing.push({ label: slTitle(s).replace("基礎力トレーニング", "基礎トレ"), sub: "", cells: { kiso: s }, group: 0, date: slDateOf(s) });
+    } else if (suffix === "kotoba-navi") {
+      standing.push({ label: "言葉ナビ", sub: "上巻", cells: { "kotoba-navi": s }, group: 1, date: slDateOf(s) });
+    } else leftover.push(s);
+  });
+  var weekRows = Object.keys(byD).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return a - b; }).map(function (k) {
+    var r = byD[k];
+    var dates = Object.keys(r.dates).sort();
+    return { label: r.label, sub: dates.map(function (dt) { var d = strToDate(dt); return (d.getMonth() + 1) + "/" + d.getDate(); }).join("・"), cells: r.cells };
+  });
+  standing.sort(function (a, b) { return a.group !== b.group ? a.group - b.group : (a.date < b.date ? -1 : 1); });
+  var rows = weekRows.concat(standing.map(function (r) { return { label: r.label, sub: r.sub, cells: r.cells }; }));
+  var html = "<table class='sl-table' aria-label='教材のスキャン・登録状況（週×教材種別）'><thead><tr><th class='sl-th-row'>週＼種別</th>" +
+    SLOT_COLUMNS2.map(function (c) { return "<th>" + c.short + "</th>"; }).join("") + "</tr></thead><tbody>";
+  rows.forEach(function (r) {
+    html += "<tr><th class='sl-th-row'>" + escHtml(r.label) + (r.sub ? "<div class='sl-row-sub'>" + escHtml(r.sub) + "</div>" : "") + "</th>";
+    SLOT_COLUMNS2.forEach(function (c) {
+      var s = r.cells[c.id];
+      if (!s) { html += "<td class='sl-td'></td>"; return; }
+      var pres = SL_CELL_PRES[slCellState(s)];
+      html += "<td class='sl-td'><button type='button' class='sl-cell " + pres.cls + "' title='" + escHtml(pres.label) + "' onclick='slOpenDetail(\"" + escHtml(s.key) + "\")'>" + pres.main + "</button></td>";
+    });
+    html += "</tr>";
+  });
+  html += "</tbody></table>";
+  matBox.innerHTML = html;
+  var tpBox = document.getElementById("slots-testpapers");
+  if (tpBox) {
+    if (testPapers.length) {
+      testPapers.sort(function (a, b) { return slDateOf(a) < slDateOf(b) ? 1 : -1; });
+      tpBox.style.display = "";
+      tpBox.innerHTML = "<h3 class='sl-sec-title'>テスト問題（実施済みテスト）</h3>" +
+        "<p class='sl-note'>テスト問題は教材とは種類が違うので、上の表とは分けて置いています。メールで取り込んだスキャンもここに入ります。</p>" +
+        testPapers.map(slCardHtml).join("");
+    } else { tpBox.style.display = "none"; tpBox.innerHTML = ""; }
+  }
+  var lfBox = document.getElementById("slots-leftover");
+  if (lfBox) {
+    if (leftover.length) {
+      lfBox.style.display = "";
+      lfBox.innerHTML = "<h3 class='sl-sec-title'>入力対象外（D20〜D23・2026年9月分）</h3>" + leftover.map(slCardHtml).join("");
+    } else { lfBox.style.display = "none"; lfBox.innerHTML = ""; }
+  }
+}
+function slOpenDetail(key) {
+  var box = document.getElementById("slot-detail");
+  if (!box) return;
+  var slot = null;
+  SLOTS_FULL.forEach(function (s) { if (s.key === key) slot = s; });
+  if (!slot) return;
+  var pres = SL_CELL_PRES[slCellState(slot)];
+  box.style.display = "";
+  box.innerHTML = "<div class='sl-detail-card'>" +
+    "<div class='sl-detail-head'><span class='sl-detail-title'>" + escHtml(slTitle(slot)) + "</span>" +
+    "<button type='button' class='sl-detail-close' onclick='slCloseDetail()'>✕</button></div>" +
+    "<p class='sl-detail-meta'>" + fmtDateJP(slDateOf(slot)) + "・状態：" + pres.label + (slot.photos ? "・写真" + slot.photos + "枚" : "") + "</p>" +
+    (slot.note ? "<div class='sl-detail-note'>" + escHtml(slot.note).replace(/\n/g, "<br>") + "</div>" : "<p class='sl-note'>メモはありません。</p>") +
+    "<p class='sl-note'>状態の変更や写真の追加は、いまはMuse側で取り込みとあわせて行っています。</p>" +
+    "</div>";
+  box.scrollIntoView({ block: "nearest" });
+}
+function slCloseDetail() {
+  var box = document.getElementById("slot-detail");
+  if (box) { box.style.display = "none"; box.innerHTML = ""; }
+}
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
 </script>
