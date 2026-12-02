@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261201-2</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261202-1</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -2046,6 +2046,17 @@ function isLoginIdOpen() {
   return !!(area && area.classList.contains("open"));
 }
 (function initLoginId() {
+  /* URLの ?id= パラメータがあれば最優先で取り込む（ID入りQRコード用）。
+     英数字とハイフンのみ・4〜64文字に合うものだけを端末内に記憶し、
+     取り込んだらアドレスバーにIDを残さないようクエリを取り除く。 */
+  try {
+    var urlParams = new URLSearchParams(location.search);
+    if (urlParams.has("id")) {
+      var urlId = urlParams.get("id") || "";
+      if (/^[A-Za-z0-9-]{4,64}$/.test(urlId)) rememberLoginId(urlId);
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  } catch (e) { /* URLパラメータが使えなくても通常の初期化を続ける */ }
   var saved = savedLoginId();
   var input = document.getElementById("login-id-input");
   if (input) {
