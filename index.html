@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261202-1</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261202-2</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -7948,7 +7948,8 @@ document.addEventListener("click", function (ev) {
 /* ===== 宿題ボードの動的生成（旧サーバー getHomeworkBoard の端末内移植） =====
    宿題ボードは、初期同期で取得した homework_items（宿題セット）＋授業
    パターン（settings.weeklyPattern、無ければ火曜=国語・社会／木曜=
-   算数・理科）＋判定の証拠（練習の記録・教材・写真判定・宣言・読む
+   算数・理科）＋回ごとの項目スキップ（settings.homeworkSkips）＋
+   判定の証拠（練習の記録・教材・写真判定・宣言・読む
    クイズの挑戦状態）から端末内で組み立てる。判定ロジック
    （evaluateHomeworkJudge 系）は旧サーバー（actions.ts）と同一規則。
    データが取れていない間は従来のスナップショット表示にフォールバック
@@ -8354,6 +8355,33 @@ function hwWeeklyPattern() {
   }
   return [{ day: 2, subjects: ["国語", "社会"] }, { day: 4, subjects: ["算数", "理科"] }];
 }
+/* 特定の回だけ宿題項目を出さない指定（settings.homeworkSkips）。
+   形式: {"D31": {"国語": ["読解メソッド"]}}。キーは対象サイクルの
+   D番号（＝締切の授業の1つ前の回）。その回のその教科では、名前が
+   一致する項目をボードに出さず、未完了にも数えない。ops-tools の
+   hw_judge.py も同じ settings を読む（台帳書き出し・確認依頼の
+   完了判定と一致させるため、設定の正本は settings 側に置く）。 */
+function hwSkipNamesFor(lessonDate, subject) {
+  var raw = (typeof SB_SETTINGS_MAP !== "undefined" && SB_SETTINGS_MAP) ? SB_SETTINGS_MAP.homeworkSkips : null;
+  if (!raw) return [];
+  var parsed = raw;
+  if (typeof raw === "string") {
+    try { parsed = JSON.parse(raw); } catch (e) { return []; }
+  }
+  if (!parsed || typeof parsed !== "object") return [];
+  var dNo = null;
+  for (var i = 0; i < HW_LESSON_DAYS.length; i++) {
+    if (HW_LESSON_DAYS[i].date === lessonDate) { dNo = HW_LESSON_DAYS[i].dNo; break; }
+  }
+  if (!dNo) return [];
+  var n = Number(String(dNo).slice(1));
+  if (!n) return [];
+  var bySubject = parsed["D" + (n - 1)];
+  if (!bySubject || typeof bySubject !== "object") return [];
+  var names = bySubject[subject];
+  if (!Array.isArray(names)) return [];
+  return names.filter(function (s) { return typeof s === "string"; });
+}
 function hwLessonDaysInRange(pattern, from, to) {
   var out = [];
   for (var d = from; d <= to; d = addDaysStr(d, 1)) {
@@ -8405,6 +8433,8 @@ function hwBuildBoard(today) {
   hwLessonDaysInRange(pattern, from, to).forEach(function (day) {
     day.subjects.forEach(function (subj) {
       var setItems = itemsBySubject[subj] || [];
+      var skipNames = hwSkipNamesFor(day.date, subj);
+      if (skipNames.length > 0) setItems = setItems.filter(function (it) { return skipNames.indexOf(it.name) < 0; });
       if (setItems.length === 0) return;
       var dueDate = addDaysStr(day.date, -1);
       var items = setItems.map(function (it) {
