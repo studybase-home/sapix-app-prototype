@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261202-2</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261204-1</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -11688,6 +11688,22 @@ function renderPhotoUnitSection() {
 
 /* Supabase のセッションが残っていれば自動で入る（anon key 未設定の間は何もしない） */
 sbRestoreSession();
+
+/* ===== 日付が変わったら自動で読み直す =====
+   HW_TODAY などの基準日は読み込み時に1回だけ決まるため、アプリを開いたまま
+   日付をまたぐと表示が前日のままになる。読み込んだ日付を覚えておき、
+   画面が再び表示されたとき（visibilitychange / pageshow）と5分おきの確認で
+   日付が変わっていたら読み直す。読み直した直後は保持日付＝当日になるので
+   ループにはならない。 */
+var APP_LOADED_DATE = todayStr();
+function appReloadIfDateChanged() {
+  if (todayStr() !== APP_LOADED_DATE) location.reload();
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible") appReloadIfDateChanged();
+});
+window.addEventListener("pageshow", appReloadIfDateChanged);
+setInterval(appReloadIfDateChanged, 5 * 60 * 1000);
 </script>
 <div id="undo-bar" class="undo-bar" style="display:none">
   <span class="undo-notice" id="undo-notice"></span>
