@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-4</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-5</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -9691,11 +9691,24 @@ function findPhotoItem(name) {
    写真画面でもう一度選び直す二度手間にならない。 */
 function selectPhotoItem(name) {
   var found = findPhotoItem(name);
-  if (found) { selectedPhotoItem = found; return; }
+  if (found) { selectedPhotoItem = found; syncPhotoUnitWithSelection(); return; }
   var cleaned = photoNameKey(name);
   if (cleaned) {
     PHOTO_ITEMS.push(cleaned);
     selectedPhotoItem = cleaned;
+    syncPhotoUnitWithSelection();
+  }
+}
+/* 写真画面で選択中の項目と送信先ユニット（SB_PHOTO_UNIT）の連動。
+   SB_PHOTO_UNIT は入口（宿題ボードのカメラボタン等）が「その項目専用」に
+   設定するもので、選択が別の項目へ移ったら指定は効力を失う。そのまま
+   残すと、表示は新しい項目名なのに送信先だけ古い枠の unit_key になる
+   （2026-12-06 朝の写真78〜83で発生）。選択が移った時点でクリアし、
+   送信先は選択中項目の既定キー（sbPhotoUnitKey）に落とす。 */
+function syncPhotoUnitWithSelection() {
+  if (typeof SB_PHOTO_UNIT === "undefined" || !SB_PHOTO_UNIT) return;
+  if (photoNameKey(SB_PHOTO_UNIT.unitLabel) !== photoNameKey(selectedPhotoItem || "")) {
+    SB_PHOTO_UNIT = null;
   }
 }
 
@@ -9745,12 +9758,13 @@ function renderPhotoItems() {
     b.className = "photo-item-chip" + (name === selectedPhotoItem ? " selected" : "");
     b.textContent = name;
     b.addEventListener("click", function () {
-      selectedPhotoItem = name;
+      selectPhotoItem(name);
       renderPhotoItems();
     });
     box.appendChild(b);
   });
   syncPhotoInputState();
+  if (typeof renderPhotoUnitSection === "function") renderPhotoUnitSection();
 }
 function renderPhotos() {
   var list = loadPhotos();
