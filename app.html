@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-3</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-4</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -9022,7 +9022,7 @@ document.addEventListener("click", function (ev) {
     return;
   }
   if ((el = t.closest("[data-hw2-pointcheck]"))) {
-    sbQueueOp({ action: "declare_unit", unit_key: el.getAttribute("data-key"), unit_label: el.getAttribute("data-label") || "" });
+    sbQueueOp("declare_unit", { unit_key: el.getAttribute("data-key"), unit_label: el.getAttribute("data-label") || "" });
     var set = hwLocalKeySet(HW_DECLARED_KEY);
     set.add(el.getAttribute("data-key"));
     hwSaveKeySet(HW_DECLARED_KEY, set);
@@ -9035,7 +9035,7 @@ document.addEventListener("click", function (ev) {
     var lesson = el.getAttribute("data-lesson");
     var done = el.getAttribute("data-done") === "1";
     if (typeof SB_HW_ITEMS_BY_ID !== "undefined" && SB_HW_ITEMS_BY_ID[itemId]) {
-      sbQueueOp({ action: "set_homework_check", lesson_date: lesson, item_id: itemId, done: !done });
+      sbQueueOp("set_homework_check", { lesson_date: lesson, item_id: itemId, done: !done });
       var cRows = (typeof SB_HW_CHECKS !== "undefined" && SB_HW_CHECKS) ? SB_HW_CHECKS : null;
       if (cRows) {
         var fr = null;
@@ -9294,7 +9294,7 @@ document.addEventListener("click", function (ev) {
       var v = stepItem ? stepItem.photoVerdict : null;
       if (!(v && v.status === "verified" && !v.hasMarkingErrors)) return;
     }
-    sbQueueOp({ action: "set_homework_check", lesson_date: lesson, item_id: itemId, done: !done });
+    sbQueueOp("set_homework_check", { lesson_date: lesson, item_id: itemId, done: !done });
     var cRows = (typeof SB_HW_CHECKS !== "undefined" && SB_HW_CHECKS) ? SB_HW_CHECKS : null;
     if (cRows) {
       var fr = null;
@@ -9850,7 +9850,7 @@ function sbUploadProofPhoto(itemName, blob) {
     .then(function (ins) {
       if (ins && ins.error) throw ins.error;
       if (unitOverride && unitOverride.declare) {
-        sbQueueOp({ action: "declare_unit", unit_key: unitOverride.unitKey, unit_label: itemName });
+        sbQueueOp("declare_unit", { unit_key: unitOverride.unitKey, unit_label: itemName });
         sbFlushQueue();
       }
       return { ok: true, path: path };
