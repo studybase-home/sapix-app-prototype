@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261204-1</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-1</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -2873,8 +2873,8 @@ function sbApplyGameData(res) {
     }
   } catch (e) {}
 
-  if (slotDefRows) { try { SB_MATERIAL_SLOTS = slotDefRows; } catch (e) {} }
-  if (slotScanRows) { try { SB_SLOT_SCANS = slotScanRows; } catch (e) {} }
+  if (slotDefRows) { try { SB_MATERIAL_SLOTS = slotDefRows; applied = true; } catch (e) {} }
+  if (slotScanRows) { try { SB_SLOT_SCANS = slotScanRows; applied = true; } catch (e) {} }
   if (slotPhotoRows) {
     try {
       SB_SLOT_PHOTOS = slotPhotoRows;
@@ -11047,9 +11047,9 @@ function pvKisoExampleClose() { pvKisoExample = null; renderProgress(computeGame
 
 
 /* ===== 教材タブ: 旧 SlotsView の表（週×教材種別）構成へ作り替え（バッチE後半） =====
-   データは端末内の SLOTS_FULL（key=日付:種別 / status / note / photos）。
-   枠の状態変更・写真の追加は書き込み経路が無いため、詳細は閲覧のみ。
-   枠の写真の実体表示は slot_photos の初期同期対象化が前提のため未表示。 */
+   データは slEffectiveSlots()（スナップショット SLOTS_FULL に、初期同期で取得した
+   material_slots / slot_scans の到着状態を重ねたもの。key=日付:種別 / status / note / photos）。
+   枠の状態変更・写真の追加は書き込み経路が無いため、詳細は閲覧のみ。 */
 var SLOT_COLUMNS2 = [
   { id: "sansu-b", short: "算数B", full: "算数B教材" },
   { id: "sansu-a", short: "算数A", full: "算数A教材" },
@@ -11128,12 +11128,51 @@ function slCardHtml(slot) {
     "<div class='sl-card-meta'>" + fmtDateJP(slDateOf(slot)) + "・<span class='" + pres.cls + " sl-card-state'>" + pres.main + " " + pres.label + "</span>" +
     (slot.photos ? "・写真" + slot.photos + "枚" : "") + "</div></div>";
 }
+/* 表示用の枠一覧: スナップショット SLOTS_FULL を正とし、初期同期で取得した
+   material_slots / slot_scans があれば到着状態（status・note）を上書きする。
+   スナップショットに無い枠は、到着登録（slot_scans）があるものだけを足すため、
+   新しい回の枠も到着登録だけで表に追いつく（未到着の未来の枠は出ない）。
+   写真枚数は slot_photos の実件数（SB_SLOT_BY_KEY）があればそちらを優先する。 */
+function slEffectiveSlots() {
+  var out = [];
+  var byKey = {};
+  SLOTS_FULL.forEach(function (s) {
+    var c = { key: s.key, status: s.status, note: s.note, photos: s.photos || 0 };
+    out.push(c); byKey[c.key] = c;
+  });
+  var defs = (typeof SB_MATERIAL_SLOTS !== "undefined" && SB_MATERIAL_SLOTS) ? SB_MATERIAL_SLOTS : null;
+  var scans = (typeof SB_SLOT_SCANS !== "undefined" && SB_SLOT_SCANS) ? SB_SLOT_SCANS : null;
+  if (defs && scans) {
+    var keyById = {};
+    defs.forEach(function (r) { keyById[Number(r.id)] = String(r.slot_key || ""); });
+    scans.forEach(function (r) {
+      var key = keyById[Number(r.slot_id)];
+      if (!key) return;
+      var status = String(r.status || "");
+      var note = String(r.note || "");
+      var cur = byKey[key];
+      if (!cur) {
+        if (!status) return;
+        cur = { key: key, status: status, note: note, photos: 0 };
+        out.push(cur); byKey[key] = cur;
+        return;
+      }
+      if (status) cur.status = status;
+      if (note) cur.note = note;
+    });
+  }
+  var photosByKey = (typeof SB_SLOT_BY_KEY !== "undefined" && SB_SLOT_BY_KEY) ? SB_SLOT_BY_KEY : null;
+  if (photosByKey) {
+    out.forEach(function (s) { if (photosByKey[s.key]) s.photos = photosByKey[s.key].length; });
+  }
+  return out;
+}
 function renderSlots() {
   var sumBox = document.getElementById("slots-summary");
   var unsBox = document.getElementById("slots-unsorted");
   var matBox = document.getElementById("slots-matrix");
   if (!sumBox || !matBox) return;
-  var slots = SLOTS_FULL.slice();
+  var slots = slEffectiveSlots();
   var unsorted = null;
   var target = [];
   slots.forEach(function (s) {
@@ -11220,7 +11259,7 @@ function slOpenDetail(key) {
   var box = document.getElementById("slot-detail");
   if (!box) return;
   var slot = null;
-  SLOTS_FULL.forEach(function (s) { if (s.key === key) slot = s; });
+  slEffectiveSlots().forEach(function (s) { if (s.key === key) slot = s; });
   if (!slot) return;
   var pres = SL_CELL_PRES[slCellState(slot)];
   window.__slCurrentKey = key;
