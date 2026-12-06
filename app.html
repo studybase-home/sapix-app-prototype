@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-2</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-3</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -9049,7 +9049,7 @@ document.addEventListener("click", function (ev) {
   }
   if ((el = t.closest("[data-hw2-report]"))) {
     var unit = el.getAttribute("data-unit");
-    sbQueueOp({ action: "declare_unit", unit_key: unit, unit_label: el.getAttribute("data-label") || "" });
+    sbQueueOp("declare_unit", { unit_key: unit, unit_label: el.getAttribute("data-label") || "" });
     var set2 = hwLocalKeySet(HW_DECLARED_KEY); set2.add(unit); hwSaveKeySet(HW_DECLARED_KEY, set2);
     var un = hwLocalKeySet(HW_UNDECLARED_KEY); if (un.has(unit)) { un.delete(unit); hwSaveKeySet(HW_UNDECLARED_KEY, un); }
     sbFlushQueue();
@@ -9131,19 +9131,21 @@ function hw2SubmitQuiz() {
     a.items.forEach(function (it) { if (it.itemId === itemId) found = { a: a, item: it }; });
   });
   if (!found) return;
-  var answers = qz.questions.map(function (q) { return { question_id: q.id, choice: HW2_QUIZ.answers[q.id] || "" }; });
+  var answers = qz.questions.map(function (q) { return { questionId: q.id, choice: HW2_QUIZ.answers[q.id] || "" }; });
   HW2_QUIZ.busy = true;
   renderHomeworkBoard();
   sbSubmitReadQuiz(hwReadUnitKey(lessonDate, itemId), found.a.subject, found.item.readQuizWeekLabel || "", answers).then(function (res) {
     HW2_QUIZ.busy = false;
-    if (!res || !res.ok) { HW2_QUIZ.error = "送信できませんでした。通信状態を確認してください"; renderHomeworkBoard(); return; }
+    /* RPC の戻りは { data: { correctCount, total, passed, results: [{ questionId, correct }] }, error } */
+    var data = (res && !res.error) ? res.data : null;
+    if (!data) { HW2_QUIZ.error = "送信できませんでした。通信状態を確認してください"; renderHomeworkBoard(); return; }
     var marks = {};
-    (res.marks || []).forEach(function (m) { marks[m.question_id] = !!m.correct; });
-    HW2_QUIZ.result = { passed: !!res.passed, correct: res.correct != null ? res.correct : 0, marks: marks };
+    (data.results || []).forEach(function (m) { marks[m.questionId] = !!m.correct; });
+    HW2_QUIZ.result = { passed: !!data.passed, correct: data.correctCount != null ? data.correctCount : 0, marks: marks };
     var unitKey = hwReadUnitKey(lessonDate, itemId);
     SB_READ_QUIZ_ATTEMPTS[unitKey] = { attempts: (found.item.readQuiz ? found.item.readQuiz.attempts : 0) + 1,
-      lastCorrect: res.correct != null ? res.correct : 0, passed: !!res.passed };
-    if (res.passed) { HW2_QUIZ.openKey = null; HW2_QUIZ.quiz = null; HW2_QUIZ.result = null; }
+      lastCorrect: data.correctCount != null ? data.correctCount : 0, passed: !!data.passed };
+    if (data.passed) { HW2_QUIZ.openKey = null; HW2_QUIZ.quiz = null; HW2_QUIZ.result = null; }
     renderApp();
   }).catch(function () {
     HW2_QUIZ.busy = false;
