@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-1</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-2</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -2284,7 +2284,7 @@ function sbLoadRemoteData() {
   Promise.all([
     client.from("tests").select("id,name,test_date,range_text,note").order("test_date", { ascending: true }),
     client.from("scores").select("id,test_id,subject,score,max_score,average_score,deviation,note"),
-    client.from("items").select("id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty,sort_order,test_id").limit(2000)
+    sbFetchTable(client, "items", "id,subject,category,title,prompt,answer,explanation,choices,week_label,difficulty,sort_order,test_id", ["id"])
   ]).then(function (results) {
     var testsRes = results[0], scoresRes = results[1], itemsRes = results[2];
     if (testsRes && !testsRes.error && scoresRes && !scoresRes.error &&
