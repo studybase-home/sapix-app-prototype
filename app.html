@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261206-5</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261207-1</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -8724,7 +8724,8 @@ function hw2AutoRowHtml(a, item) {
   html += "</span>";
   var isPointCheck = a.subject === "理科" && item.name.indexOf("ポイントチェック") >= 0;
   if (isPointCheck) {
-    if (!done) html += "<button type='button' class='hw2-act' data-hw2-pointcheck data-key='" + escHtml(hwPhotoUnitKey(a.lessonDate, item.itemId)) + "' data-label='" + escHtml(item.photoUnitLabel || "") + "'>終わったよ</button>";
+    if (!done) html += "<button type='button' class='hw2-act' data-hw2-pointcheck data-key='" + escHtml(hwPhotoUnitKey(a.lessonDate, item.itemId)) + "' data-label='" + escHtml(item.photoUnitLabel || "") + "'" +
+      (item.practice ? " data-subject='" + escHtml(item.practice.subject) + "' data-category='" + escHtml(item.practice.category) + "' data-week='" + escHtml(item.practice.weekLabel) + "' data-first='" + item.practice.firstItemId + "'" : "") + ">終わったよ</button>";
     else html += "<span class='hw2-done-label'>できた！</span>";
   } else {
     if (item.practice) {
@@ -9027,6 +9028,20 @@ document.addEventListener("click", function (ev) {
     set.add(el.getAttribute("data-key"));
     hwSaveKeySet(HW_DECLARED_KEY, set);
     sbFlushQueue();
+    /* 宣言だけでは判定は変わらないので、その回のポイントチェック問題へ
+       単問モードで進む（結果パネルの data-poiche 経路と同じ遷移）。 */
+    var pcSubject = el.getAttribute("data-subject");
+    if (pcSubject && typeof sbSelectPracticeGroup === "function") {
+      var pcFirst = el.getAttribute("data-first");
+      window.__prStartSingle = true;
+      if (pcFirst) prFocusItemId = Number(pcFirst);
+      if (sbSelectPracticeGroup(sbPracticeGroupKey(pcSubject, el.getAttribute("data-category"), el.getAttribute("data-week")))) {
+        showTab("practice");
+        return;
+      }
+      window.__prStartSingle = false;
+      if (pcFirst) prFocusItemId = null;
+    }
     renderApp();
     return;
   }
