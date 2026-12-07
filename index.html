@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261207-1</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261207-2</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -2505,8 +2505,48 @@ function sbApplyGameData(res) {
         atts.push({ k: "kiso:" + r.problem_no, kind: "kiso", date: String(r.record_date), status: r.status === "wrong" ? "wrong" : "correct", seq: kseq++ });
         if (r.critical) DB.kisoCritical[String(r.record_date) + ":" + r.problem_no] = true;
       });
+      /* 未送信の記録（キューに残っている record 系 op に対応する端末内の
+         attempts）は、サーバー分への置き換えで消えないようマージする。
+         未送信のまま同期しても、練習が画面から消えないようにするため。
+         対応づけは op の payload と attempts の (k, date, status) の一致で
+         行い、サーバーに同内容がある分は二重に数えない。 */
+      var mergedMaxSeq = 0;
+      try {
+        var qst = (typeof sbQueueLoad === "function") ? sbQueueLoad() : null;
+        if (qst && qst.ops && qst.ops.length > 0 && DB.attempts && DB.attempts.length > 0) {
+          var sigOf = function (k, date, status) { return k + "|" + date + "|" + (status === "wrong" ? "wrong" : "correct"); };
+          var pendingCount = {};
+          qst.ops.forEach(function (o) {
+            var p = o.payload || {};
+            var s = null;
+            if (o.action === "record_item_attempt" && p.item_id != null) s = sigOf("item:" + p.item_id, String(p.attempted_on || ""), p.status);
+            else if (o.action === "set_kiso_record" && p.problem_no != null) s = sigOf("kiso:" + p.problem_no, String(p.record_date || ""), p.status);
+            else if (o.action === "set_material_record" && p.material_id != null && p.problem_no != null) s = sigOf("material:" + p.material_id + ":" + p.problem_no, String(p.recorded_on || ""), p.status);
+            else if (o.action === "record_review_result" && p.problem_key) s = sigOf(String(p.problem_key), String(p.date || ""), p.status);
+            if (s) pendingCount[s] = (pendingCount[s] || 0) + 1;
+          });
+          var serverCount = {};
+          var usedSeq = {};
+          atts.forEach(function (a) {
+            var s2 = sigOf(a.k, a.date, a.status);
+            serverCount[s2] = (serverCount[s2] || 0) + 1;
+            usedSeq[a.seq] = true;
+            if (a.seq > mergedMaxSeq) mergedMaxSeq = a.seq;
+          });
+          DB.attempts.forEach(function (a) {
+            var s3 = sigOf(a.k, a.date, a.status);
+            if ((pendingCount[s3] || 0) - (serverCount[s3] || 0) <= 0) return;
+            serverCount[s3] = (serverCount[s3] || 0) + 1;
+            var na = a;
+            if (usedSeq[na.seq]) { mergedMaxSeq += 1; na = Object.assign({}, a, { seq: mergedMaxSeq }); }
+            usedSeq[na.seq] = true;
+            if (na.seq > mergedMaxSeq) mergedMaxSeq = na.seq;
+            atts.push(na);
+          });
+        }
+      } catch (e2) { /* マージだけの失敗として、置き換え自体は続ける */ }
       DB.attempts = atts;
-      DB.seq = kseq;
+      DB.seq = Math.max(kseq, mergedMaxSeq);
       /* 観測ポイントを同期後の値へ合わせておく（ポイントが下がったと
          誤認して「敵のこうげき」パネルが誤発火するのを防ぐ） */
       var syncedPoints = effortPointsLast7FromAttempts(DB.attempts);
@@ -3074,11 +3114,16 @@ function sbMapScores(tests, scores) {
    後送キュー（localStorage の sapixStandaloneQueueV1）へ積み、
    ログイン成功・オンライン復帰・記録直後に client_seq 順へ送る。
    op_id は再送でも同じものを使い、RPC側の冪等（applied_client_ops）で
-   二重適用を防ぐ。送信に失敗したら原則として先頭で止めてキューに残す
-   （形が明らかに不正な検証エラーだけ dead へ隔離し、後続を止めない）。
+   二重適用を防ぐ。送信に失敗した op のうち、再送しても直らない恒久
+   エラー（検証エラー・RPCレベルの生エラー・データ不整合）は dead へ
+   隔離して後続を流し、それ以外は先頭で止めてキューに残す。ただし
+   失敗回数が上限を超えた op は理由を問わず dead へ隔離する（先頭の
+   1件が詰まって後続が全て滞留するのを防ぐため）。
    設計書第5章の本番形は IndexedDB だが、試作版の端末内DBが localStorage
    基盤のため、キューも localStorage でそろえる（移行時の判断として記録）。 */
 var SB_QUEUE_KEY = "sapixStandaloneQueueV1";
+/* 同じ op の失敗がこの回数を超えたら、理由を問わず dead へ隔離する */
+var SB_QUEUE_RETRY_LIMIT = 3;
 var sbQueueState = null;
 var sbFlushing = false;
 
@@ -3118,11 +3163,22 @@ function sbQueueOp(action, payload) {
   return op;
 }
 
-/* 形が明らかに不正な検証エラー（サーバーのデータ状態に依らず直らないもの）か。
-   これだけは dead へ隔離し、それ以外（通信・権限・未移行データ等）は
-   先頭で止めてキューに残す。 */
-function sbIsPermanentOpError(message) {
-  return /未知の action|の形が不正です|status が不正です|problem_no は|payload は JSON|answers は JSON/.test(String(message || ""));
+/* 恒久エラー（同じ payload の再送では直らないもの）か。
+   サーバー側の検証エラーに加えて、RPCレベルの生エラー（Postgres の
+   キャストエラー等の英語メッセージやエラーコード）と、データ不整合を
+   示す「見つかりません」「〜が必要です」系のメッセージも恒久として扱う。
+   恒久エラーは dead へ隔離して後続を流す。それ以外（通信の一時失敗等）
+   は先頭で止めるが、失敗回数が上限を超えた op は sbFlushQueue 側で
+   理由を問わず隔離する。 */
+function sbIsPermanentOpError(message, error) {
+  var msg = String(message || "");
+  if (/未知の action|の形が不正です|status が不正です|problem_no は|payload は JSON|answers は JSON|見つかりません|が必要です/.test(msg)) return true;
+  var code = error && error.code != null ? String(error.code) : "";
+  /* Postgres のデータ例外（22xxx）・整合性制約違反（23xxx）・
+     構文/アクセス系（42xxx）は再送では直らない */
+  if (/^(22|23|42)/.test(code)) return true;
+  if (/invalid input syntax|could not parse|invalid input value|violates .* constraint|null value in column|value too long/i.test(msg)) return true;
+  return false;
 }
 
 function sbFlushQueue() {
@@ -3132,6 +3188,13 @@ function sbFlushQueue() {
   var st = sbQueueLoad();
   if (st.ops.length === 0) return Promise.resolve(true);
   sbFlushing = true;
+  function isolate(op, reason) {
+    st.ops.shift();
+    op.dead_reason = reason;
+    op.dead_at = new Date().toISOString();
+    st.dead.push(op);
+    sbQueueSave();
+  }
   function step() {
     if (st.ops.length === 0) { sbFlushing = false; sbQueueSave(); return true; }
     var op = st.ops[0];
@@ -3143,20 +3206,22 @@ function sbFlushQueue() {
         sbQueueSave();
         return step();
       }
-      var msg = res && res.error ? (res.error.message || "") : "unknown error";
+      var err = res && res.error ? res.error : null;
+      var msg = err ? (err.message || "") : "unknown error";
       op.retry_count = (op.retry_count || 0) + 1;
-      if (sbIsPermanentOpError(msg)) {
-        st.ops.shift();
-        op.dead_reason = msg;
-        st.dead.push(op);
-        sbQueueSave();
+      if (sbIsPermanentOpError(msg, err) || op.retry_count > SB_QUEUE_RETRY_LIMIT) {
+        isolate(op, msg);
         return step();
       }
       sbQueueSave();
       sbFlushing = false;
       return false;
-    }, function () {
+    }, function (e) {
       op.retry_count = (op.retry_count || 0) + 1;
+      if (op.retry_count > SB_QUEUE_RETRY_LIMIT) {
+        isolate(op, "通信エラー: " + (e && e.message ? e.message : String(e || "unknown")));
+        return step();
+      }
       sbQueueSave();
       sbFlushing = false;
       return false;
@@ -9981,10 +10046,7 @@ document.getElementById("btn-photo-back").addEventListener("click", function () 
 
 /* ===== 第3弾の差分対応（おうちの人向けカード・導線の追加） ===== */
 function sbQueuePendingCount() {
-  try {
-    var q = JSON.parse(localStorage.getItem(SB_QUEUE_KEY) || "null");
-    return q && q.pending ? q.pending.length : 0;
-  } catch (e) { return 0; }
+  try { return sbQueueLoad().ops.length; } catch (e) { return 0; }
 }
 function sbAttemptLabel(k) {
   if (k.indexOf("item:") === 0) {
