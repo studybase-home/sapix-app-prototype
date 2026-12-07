@@ -11305,6 +11305,20 @@ document.getElementById("btn-undo-close").addEventListener("click", function () 
 (function () {
   var panel = document.getElementById("diag-panel");
   function log(t) { var d = document.createElement("div"); d.textContent = t; panel.appendChild(d); }
+  function queueState() {
+    try {
+      var q = JSON.parse(localStorage.getItem("sapixStandaloneQueueV1") || "null");
+      if (!q) { log("queue: (記録なし)"); return; }
+      var ops = q.ops || [], dead = q.dead || [];
+      log("queue: 送信待ち " + ops.length + "件 / dead " + dead.length + "件");
+      ops.forEach(function (o, i) {
+        log("  待[" + i + "] seq=" + o.client_seq + " action=" + JSON.stringify(o.action) + " retry=" + (o.retry_count || 0) + " payload=" + JSON.stringify(o.payload));
+      });
+      dead.forEach(function (o, i) {
+        log("  死[" + i + "] seq=" + o.client_seq + " action=" + JSON.stringify(o.action) + " retry=" + (o.retry_count || 0) + " reason=" + (o.dead_reason || "") + " payload=" + JSON.stringify(o.payload));
+      });
+    } catch (e) { log("queue: 読み取り失敗 " + e.message); }
+  }
   window.addEventListener("error", function (e) { log("window error: " + e.message); });
   window.addEventListener("unhandledrejection", function (e) { log("unhandled rejection: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason))); });
   function state(tag) {
@@ -11315,6 +11329,7 @@ document.getElementById("btn-undo-close").addEventListener("click", function () 
   window.addEventListener("load", function () {
     setTimeout(function () {
       log("== 診断結果4（修正版） ==");
+      queueState();
       var b1 = document.createElement("button");
       b1.textContent = "実ボタンをプログラムから押す";
       b1.style.cssText = "display:block;margin-top:8px;padding:10px 16px;font-size:15px;background:#2563eb;color:#fff;border:none;border-radius:8px;";
