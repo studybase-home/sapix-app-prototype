@@ -1558,7 +1558,7 @@ div.kf-cell { cursor: default; }
   <section id="screen-login" class="screen active">
     <h1 class="app-title">📚 SAPIX対策アプリ</h1>
     <p class="subtitle">ログインしてね</p>
-    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261207-2</p>
+    <p style="text-align:center;font-size:10px;color:#94a3b8;margin:2px 0 8px;">ver 20261213-1</p>
 
     <div class="card">
       <p class="login-intro">ログインIDは、この家の人だけが知っている長い合言葉です。いつも使う機械では、IDはもう入っているので、短いパスワードを入れるだけでログインできます。</p>
@@ -3598,7 +3598,7 @@ function effortAttemptPoints(status, nth) {
 }
 function heroStageThreshold(stage) {
   var s = Math.min(25, Math.max(1, Math.floor(stage) || 1));
-  return 100 * (s - 1) * (s - 1);
+  return 60 * (s - 1) * (s - 1);
 }
 function baseStageFromPoints(points) {
   var s = 1;
